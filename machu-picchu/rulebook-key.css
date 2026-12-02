@@ -1,0 +1,18 @@
+.atlas{position:absolute;pointer-events:none}
+.tile-key figure{margin:0;display:grid;justify-items:center;align-content:start;gap:5px}
+.tile-key figcaption{font-size:.9rem;line-height:1.3;text-align:center}
+.key-faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:21rem}
+.key-face{position:relative;display:grid;place-items:center;width:min(100%,3.6rem);aspect-ratio:1;border:1px solid #766c54;border-radius:5px;box-shadow:0 2px 0 #b2a181}
+.key-face>.icon{width:74%;height:74%}
+.key-face[data-icon="t0"],.key-badge.t0{background:repeating-linear-gradient(9deg,#e8c183 0 8px,#e1b87a 9px 10px);color:#584322}
+.key-face[data-icon="t1"],.key-badge.t1{background:repeating-linear-gradient(117deg,#b8ca9a 0 9px,#b0c593 10px 11px);color:#354e35}
+.key-face[data-icon="t2"],.key-badge.t2{background:linear-gradient(135deg,#d6d4c1,#b1b3a4);color:#4b534b}
+.key-face[data-icon="t3"],.key-badge.t3{background:repeating-linear-gradient(-7deg,#a7cccc 0 7px,#9fc6c5 8px 9px);color:#345d62}
+.key-temple{background:radial-gradient(ellipse at 45% 42%,#f8edce 20%,#dcc69a 100%);color:#624a2c}
+.key-tagged>.icon{width:61%;height:61%;transform:translate(-9%,-8%)}
+.key-badge{position:absolute;right:6%;bottom:6%;width:34%;height:34%;display:grid;place-items:center;border:1px solid #645f4270;border-radius:50%}
+.key-badge>.icon{width:93%;height:93%}
+.key-effect{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));align-items:center;gap:10px 18px;padding:14px 0;border-top:1px solid #dbe4dc;break-inside:avoid}
+.tile-key h4{margin:0 0 3px;font-size:1.05rem}.key-effect p,.key-single p{margin:0;line-height:1.5}
+.key-single{display:grid;grid-template-columns:3.6rem 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #dbe4dc;break-inside:avoid}
+@media print{.key-face,.key-badge{print-color-adjust:exact}}
