@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143f34"><title>THE ARCHITECTS OF MACHU PICCHU — Complete rulebook</title><link rel="stylesheet" href="rulebook-key.css"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143f34"><title>THE ARCHITECTS OF MACHU PICCHU — Complete rulebook</title><link rel="stylesheet" href="rulebook-key.css?v=meeple-actions"><style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f0f3ed;color:#203c34;font:17px/1.75 system-ui,sans-serif}
 a{color:#175c46;text-underline-offset:3px}a:focus-visible{outline:3px solid #b66b21;outline-offset:4px}
 header{background:#143f34;color:#fff;padding:26px max(5vw,18px)}header>div{max-width:1160px;margin:auto}
@@ -26,14 +26,14 @@ th{background:#e9f0e6}table.wide{min-width:560px}.note{border-left:4px solid #b5
 .real-board-example{display:block;width:100%;height:620px;border:0;border-top:1px solid #dbe4dc;background:#eef1e8}
 @media(max-width:600px){.actual-board-gallery figcaption{padding:14px}.real-board-example{height:650px}}
 @media(max-width:600px){.actual-board-gallery .real-board-example{height:490px}h2{font-size:21px}.layout{padding-inline:8px}section{padding:15px 12px}}
-</style><script>if(new URLSearchParams(location.search).has("embedded"))document.documentElement.classList.add("embedded");</script></head><body><header><div><p>Complete rulebook</p><h1>THE ARCHITECTS OF MACHU PICCHU</h1><nav aria-label="Page navigation"><a href="./?lang=en">Game home</a><a href="rules.html" lang="zh-Hant">繁體中文說明書</a></nav></div></header><main class="layout"><aside><strong>Contents</strong><nav aria-label="Contents"><a href="#overview">Objective and key concepts</a><a href="#tile-key">Terrain and Shrine symbols</a><a href="#setup">Components and setup</a><a href="#visual">Rules on the actual game board</a><a href="#web">Playing on the website</a><a href="#turn">Take a display tile</a><a href="#placement">Place a tile and build supports</a><a href="#meeples">Meeple actions and enclosure</a><a href="#refill">Refill the display</a><a href="#rounds">Next round and game end</a><a href="#scoring">Full final scoring</a><a href="#tiles">Tile distribution and pairings</a><a href="#faq">Frequently asked questions</a></nav></aside><article><section id="overview"><h2>Objective and key concepts</h2>
+</style><script>if(new URLSearchParams(location.search).has("embedded"))document.documentElement.classList.add("embedded");</script></head><body><header><div><p>Complete rulebook</p><h1>THE ARCHITECTS OF MACHU PICCHU</h1><nav aria-label="Page navigation"><a href="./?lang=en">Game home</a><a href="rules.html" lang="zh-Hant">繁體中文說明書</a></nav></div></header><main class="layout"><aside><strong>Contents</strong><nav aria-label="Contents"><a href="#overview">Objective and key concepts</a><a href="#tile-key">Terrain, action and Shrine symbols</a><a href="#setup">Components and setup</a><a href="#visual">Rules on the actual game board</a><a href="#web">Playing on the website</a><a href="#turn">Take a display tile</a><a href="#placement">Place a tile and build supports</a><a href="#meeples">Meeple actions and enclosure</a><a href="#refill">Refill the display</a><a href="#rounds">Next round and game end</a><a href="#scoring">Full final scoring</a><a href="#tiles">Tile distribution and pairings</a><a href="#faq">Frequently asked questions</a></nav></aside><article><section id="overview"><h2>Objective and key concepts</h2>
 <p>THE ARCHITECTS OF MACHU PICCHU is a shared-city building game for 3–5 players, ages 10+, with a play time of about 10–20 minutes.</p>
 <p>Expand and stack tiles, establish Statues and Shrines, and assign Workers. At the end, add your Statue points, Shrine points, remaining-Pillar points, and most-Pillars bonus. The highest total wins.</p>
 <div class="formula">Each turn, take 1 tile → place it → place 1 meeple → refill the display.</div>
 <ul><li><strong>Each ordinary or Temple tile is one complete 1×2 tile.</strong> Its two spaces share one outer outline. Different contents within that outline belong to the same tile.</li><li>The Central tile is one complete 2×2 tile.</li><li>Empty table spaces are level 0. Tiles directly on the table are level 1, followed by levels 2, 3, 4, and so on.</li><li>The four terrains are <strong>Terraces, Pasture, Rocky Ground, and Water</strong>. A Temple space has no terrain.</li></ul>
 <p class="terms">This page covers the current web rules, including Pillar supports from level 0 and a full 6-point bonus for each player tied for most Pillars.</p>
 </section>
-<section id="tile-key" class="tile-key"><h2>Terrain and Shrine symbols</h2>
+<section id="tile-key" class="tile-key"><h2>Terrain, action and Shrine symbols</h2>
 <h3>The four terrains</h3>
 <div id="terrain-faces" class="key-faces">
   <figure><span class="key-face" data-icon="t0"></span><figcaption>Terraces</figcaption></figure>
@@ -41,6 +41,13 @@ th{background:#e9f0e6}table.wide{min-width:560px}.note{border-left:4px solid #b5
   <figure><span class="key-face" data-icon="t2"></span><figcaption>Rocky Ground</figcaption></figure>
   <figure><span class="key-face" data-icon="t3"></span><figcaption>Water</figcaption></figure>
 </div>
+<h3 id="action-symbols">The three meeple actions</h3>
+<p>After building, choose one action and place one of your meeples. The action buttons and the meeples on the board use the same symbols.</p>
+<dl class="key-actions">
+  <div><dt><span class="role-mark" data-icon="statue"></span>Statue</dt><dd>A statue on a pedestal. Place it on empty ground sharing an edge with the city. At game end, add the levels of the spaces on its four sides.</dd></div>
+  <div><dt><span class="role-mark" data-icon="priest"></span>Priest</dt><dd>A figure with a diamond-shaped headdress. Place it on an empty Temple and pay one Pillar per level to establish a Shrine that scores at game end.</dd></div>
+  <div><dt><span class="role-mark" data-icon="worker"></span>Worker</dt><dd>A tilted hammer. Place it on an empty Temple to gain two Pillars per level immediately.</dd></div>
+</dl>
 <h3>The five Shrines</h3>
 <p>Place a Priest on a Temple to establish a Shrine. The large symbol in the center tells you how it scores. Summit, Domain and Regions also have a small round symbol at the lower right showing which terrain to count.</p>
 <p>For example, waves in the corner of a Summit mean you count the highest Water space, even when the other half of the tile shows Rocky Ground.</p>
@@ -58,11 +65,11 @@ th{background:#e9f0e6}table.wide{min-width:560px}.note{border-left:4px solid #b5
 </div>
 <div class="key-single">
   <span class="key-face key-temple" data-icon="e3"></span>
-  <div><h4>Artisan</h4><p>Count your Workers, then add 1.</p></div>
+  <div><h4>Artisan</h4><p>Count your <span class="role-name"><span class="role-mark" data-icon="worker"></span>Workers</span>, then add 1.</p></div>
 </div>
 <div class="key-single">
   <span class="key-face key-temple" data-icon="e4"></span>
-  <div><h4>Monument</h4><p>Count your Statues.</p></div>
+  <div><h4>Monument</h4><p>Count your <span class="role-name"><span class="role-mark" data-icon="statue"></span>Statues</span>.</p></div>
 </div>
 <p>Multiply the effect value by the Shrine’s level to get its score. <a href="#scoring">See final scoring examples</a></p>
 </section>
@@ -94,15 +101,15 @@ th{background:#e9f0e6}table.wide{min-width:560px}.note{border-left:4px solid #b5
 <ul><li><strong>The first player can stack on the first turn.</strong> Cover one space of the Central tile and support the other half from empty ground. Pay 2 Pillars to place the new tile at level 2.</li><li>With empty ground under both halves, expand at level 1. You cannot raise both halves with Pillars.</li><li>You must afford the whole support cost before confirming the build.</li><li>A stacked tile need not share an edge with another tile at its new level.</li><li>You can cover an unoccupied Temple. Covered terrain and Temples are removed from the visible board for subsequent actions and scoring.</li></ul>
 </section><section id="meeples"><h2>Meeple actions and enclosure</h2>
 <p>After building, you must choose one action below and place 1 of your meeples. Meeples remain permanently where placed. A Temple occupied by any meeple cannot be used again.</p>
-<h3>Statue</h3>
+<h3><span class="role-mark" data-icon="statue"></span>Statue</h3>
 <p>Stand a meeple on empty ground sharing an edge with the land. A Statue occupies level 0, with no tile above its space. At game end it scores the levels of the topmost tiles in its four orthogonally adjacent spaces.</p>
 <p>You can place it in an open or already enclosed area. Placing it in an already enclosed area immediately grants 1 Pillar.</p>
 <h3>What counts as enclosed?</h3>
 <p>Viewed from above, follow connected empty-ground spaces using orthogonal steps. The area is enclosed when it has no path to the outside of the land. It may contain several spaces and several Statues. Statues do not block these empty-ground paths. A diagonal opening does not provide an orthogonal escape.</p>
 <p>If your new tile encloses an existing Statue’s area for the first time, <strong>its owner and you each gain 1 Pillar</strong>, for each Statue enclosed. If both are you, gain 2 Pillars for that Statue. Collect this reward before the meeple action, so it can help pay for a Priest. Each Statue awards an enclosure reward once.</p>
-<h3>Priest</h3>
+<h3><span class="role-mark" data-icon="priest"></span>Priest</h3>
 <p>Choose any uncovered, unoccupied Temple. Pay Pillars equal to its level and stand a meeple on it to establish a Shrine. A level-3 Temple costs 3 Pillars. The Shrine scores its Temple effect at game end.</p>
-<h3>Worker</h3>
+<h3><span class="role-mark" data-icon="worker"></span>Worker</h3>
 <p>Choose any uncovered, unoccupied Temple and lay a meeple on it. Immediately gain twice its level in Pillars. A level-3 Temple grants 6 Pillars. This reward is paid once when the Worker is placed. That Temple is occupied and provides no Shrine points.</p>
 <div class="note">Priests and Workers can use any available Temple from an earlier turn. If no Temple is available, place a Statue. If you cannot afford a Priest, choose a Worker or Statue.</div>
 </section><section id="refill"><h2>Refill the display</h2>
@@ -122,7 +129,7 @@ th{background:#e9f0e6}table.wide{min-width:560px}.note{border-left:4px solid #b5
 <h3>Shrines</h3>
 <p><a href="#tile-key">Look up the Shrine symbols</a></p>
 <div class="formula">Each Shrine scores its Temple effect value multiplied by its level.</div>
-<div class="table"><table><thead><tr><th scope="col">Temple</th><th scope="col">Effect value</th></tr></thead><tbody><tr><td>Summit</td><td>Highest level of any matching terrain space.</td></tr><tr><td>Domain</td><td>Size of the largest connected matching terrain area, plus 1.</td></tr><tr><td>Regions</td><td>Number of distinct connected matching terrain areas.</td></tr><tr><td>Monument</td><td>Total number of your Statues.</td></tr><tr><td>Artisan</td><td>Total number of your Workers, plus 1.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Temple</th><th scope="col">Effect value</th></tr></thead><tbody><tr><td>Summit</td><td>Highest level of any matching terrain space.</td></tr><tr><td>Domain</td><td>Size of the largest connected matching terrain area, plus 1.</td></tr><tr><td>Regions</td><td>Number of distinct connected matching terrain areas.</td></tr><tr><td>Monument</td><td>Total number of your <span class="role-name"><span class="role-mark" data-icon="statue"></span>Statues</span>.</td></tr><tr><td>Artisan</td><td>Total number of your <span class="role-name"><span class="role-mark" data-icon="worker"></span>Workers</span>, plus 1.</td></tr></tbody></table></div>
 <ul><li>Count only topmost visible terrain spaces, including the Central tile. Temple spaces have no terrain. Covered terrain does not count.</li><li>Matching terrain connects through shared edges, including across different levels. Corner contact does not connect areas.</li><li>All players use the shared terrain board. Monument and Artisan use only the Shrine owner’s meeples.</li><li>Score every Shrine independently, including multiple Shrines for the same terrain. Temples occupied by Workers provide no Shrine points.</li><li>If no matching terrain exists, Summit and Regions have effect value 0, while Domain has effect value 1.</li></ul>
 <p>A level-2 Domain Shrine with a largest matching area of 6 spaces scores (6 + 1) × 2 = 14 points. A level-3 Monument Shrine whose owner has 4 Statues scores 12 points.</p>
 <h3>Remaining Pillars</h3>
