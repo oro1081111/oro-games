@@ -40,7 +40,10 @@ if(!ruleExample){
  try{
   const saved=JSON.parse(localStorage.getItem(gameKey));
   if(saved){
-   const {view,...state}=saved;g=state;
+   const {view,...state}=saved;
+   // Keep the played phases, then replan the unfinished part of an older expert turn.
+   if(state.expertPlan && state.expertPlan.policy!==expertPolicy)delete state.expertPlan;
+   g=state;
    if(view){rot=view.rot;sel=view.sel;role=view.role;size=view.size;}
   }
  }catch{}

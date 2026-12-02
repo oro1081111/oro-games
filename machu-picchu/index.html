@@ -36,7 +36,12 @@
 const terrain=['梯田','牧地','岩地','水域'], effects=['山巔','疆域','群域','工匠','紀念'];
 const dirs=[[1,0],[0,1],[-1,0],[0,-1]];
 const coord=k=>k.split(',').map(Number);
-function near(k){const [x,y]=coord(k);return dirs.map(([a,b])=>[x+a,y+b].join(','))}
+let neighborCache=null;
+function near(k){
+ const cached=neighborCache?.get(k);if(cached)return cached;
+ const [x,y]=coord(k),adjacent=dirs.map(([a,b])=>[x+a,y+b].join(','));
+ neighborCache?.set(k,adjacent);return adjacent;
+}
 function bounds(keys){const pts=keys.map(coord);return [Math.min(...pts.map(p=>p[0])),Math.max(...pts.map(p=>p[0])),Math.min(...pts.map(p=>p[1])),Math.max(...pts.map(p=>p[1]))]}
 function decks(){
  let ordinary=[],temples=[];
@@ -103,98 +108,182 @@ function trial(g){
  return {...g,board:{...g.board},men:Object.fromEntries(Object.entries(g.men).map(([k,m])=>[k,{...m}])),
   players:g.players.map(p=>({...p})),market:g.market.slice()};
 }
-function reserve(p,left){
- if(!left)return Math.floor(p/2);
- return .5*p+Math.min(p,5)*.36*Math.min(1,left/2);
+// The expert estimates championship share with paired, lightweight rollouts.
+function generator(seed){
+  let state=seed>>>0;
+  return ()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;let x=state^(state>>>16);x=Math.imul(x,0x85ebca6b);return ((x^(x>>>13))>>>0)/4294967296;};
 }
-function rankValue(values,seat){
- const own=values[seat];let rank=0,closeness=0;
- for(let i=0;i<values.length;i++)if(i!==seat){
-  const diff=own-values[i];
-  rank+=diff>1e-8?2:Math.abs(diff)<1e-8?1:0;
-  closeness+=1/(1+Math.exp(-diff/4));
- }
- return {rank,quality:closeness*6+own*.09};
+function shuffled(list,rng){
+  const copy=list.slice();
+  for(let i=copy.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
+  return copy;
 }
-function actionRatings(g,left){
- const seat=g.seat,st=stats(g),totals=scores(g,st),men=Object.values(g.men).filter(m=>m.owner===seat);
- const open=exterior(g.board),pillars=g.players.map(p=>p.p);
- const bases=totals.map(t=>t.statue+t.shrine);
- const synergies=[0,0,0,0,0];
- for(const [k,m] of Object.entries(g.men))if(m.owner===seat&&m.role==='priest')synergies[g.board[k].v.e]+=g.board[k].h;
- const fade=Math.min(1,left/3);
- return actions(g).map(a=>{
-  const cell=g.board[a.k],h=cell?.h||0;let change=0,points=0,potential=0;
-  if(a.role==='worker'){change=2*h;points=synergies[3]}
-  else if(a.role==='priest'){
-   change=-h;points=h*effect(cell.v,st,men);
-   potential=fade*h*[.4,.35,.18,.28,.55][cell.v.e];
-  }else{
-   change=Number(!open.has(a.k));points=statueValue(g,a.k)+synergies[4];
-   potential=fade*.26*near(a.k).filter(k=>!g.men[k]).length;
+const faceId=v=>typeof v==='number'?v:4+5*v.e+(v.t??4);
+function unseenSampler(g){
+  const catalog=decks().flatMap((family,d)=>family.map(tile=>({d,tile,f:tile.map(faceId)})));
+  function removeKnown(tile){
+    const f=tile.map(faceId),i=catalog.findIndex(c=>c.f[0]===f[0]&&c.f[1]===f[1]);
+    if(i<0)throw Error('Public tile absent from catalog');
+    catalog.splice(i,1);
   }
-  const stock=pillars.slice();stock[seat]+=change;
-  const max=Math.max(...stock);
-  const values=bases.map((v,i)=>v+reserve(stock[i],left)+(left<=1?mostPillarsBonus(stock[i],max):0));
-  values[seat]+=points;
-  const rating=rankValue(values,seat);rating.quality+=potential;
-  return {...a,...rating};
- });
+  g.market.forEach(c=>removeKnown(c.tile));
+  if(g.hand)removeKnown(g.hand.tile);
+  const partial=[];
+  g.history.forEach(({build:m},index)=>{
+    const f=[m.k,m.l].map(k=>g.board[k]?.id===index+1?g.board[k].v:null);
+    if(f.every(v=>v!==null))removeKnown(f);else partial.push(f.map(v=>v===null?null:faceId(v)));
+  });
+  const compatible=partial.map(f=>catalog.flatMap((c,i)=>f.every((v,j)=>v===null||v===c.f[j])?[i]:[]))
+    .sort((a,b)=>a.length-b.length);
+  // If one type has displaced the other in the display, the displaced stack is empty.
+  const publicOffers=[0,0];g.market.forEach(c=>publicOffers[c.d]++);if(g.hand)publicOffers[g.hand.d]++;
+  const exhausted=publicOffers[0]<2?0:publicOffers[1]<2?1:-1;
+  return rng=>{
+    const order=compatible.map(ids=>shuffled(ids,rng)),owner=Array(catalog.length).fill(-1);
+    // Augment assignments rather than discard visible evidence when two buried tiles compete.
+    function match(pos,seen){
+      for(const i of order[pos]){
+        if(seen.has(i))continue;seen.add(i);
+        if(owner[i]===-1||match(owner[i],seen)){owner[i]=pos;return true;}
+      }
+      return false;
+    }
+    // Match physical tiles from an exhausted family to previously played pieces first.
+    if(exhausted>=0)for(const ids of order)ids.sort((a,b)=>Number(catalog[b].d===exhausted)-Number(catalog[a].d===exhausted));
+    for(let i=0;i<order.length;i++)if(!match(i,new Set()))throw Error('Inconsistent public board');
+    if(exhausted>=0){
+      // Matching with compulsory right vertices: alternate from an unassigned tile,
+      // ending at a non-compulsory occupied tile. Commit the path once it exists.
+      function displace(tile,visited){
+        if(visited.has(tile))return null;visited.add(tile);
+        for(let pos=0;pos<order.length;pos++){
+          if(!order[pos].includes(tile))continue;
+          const used=owner.indexOf(pos);
+          if(catalog[used].d!==exhausted)return [[tile,pos],[used,-1]];
+          const tail=displace(used,visited);if(tail)return [[tile,pos],...tail];
+        }
+        return null;
+      }
+      for(let i=0;i<catalog.length;i++)if(catalog[i].d===exhausted&&owner[i]===-1){
+        const path=displace(i,new Set());if(!path)throw Error('Display conflicts with sampled pool');
+        for(const [tile,pos] of path)owner[tile]=pos;
+      }
+    }
+    return [0,1].map(d=>shuffled(catalog.filter((c,i)=>c.d===d&&owner[i]===-1).map(c=>c.tile),rng));
+  };
 }
-const comparePlan=(a,b)=>b.rank-a.rank||b.quality-a.quality;
-function shortlist(list,plan,limit){
- if(list.length===limit&&comparePlan(plan,list[list.length-1])>=0)return;
- list.push(plan);list.sort(comparePlan);if(list.length>limit)list.pop();
+function outcome(totals,seat){
+  const top=Math.max(...totals),lead=totals[seat]-Math.max(...totals.filter((_,i)=>i!==seat));
+  const win=totals[seat]===top?1/totals.filter(x=>x===top).length:0;
+  return {win,lead};
 }
-function visiblePlans(g,left,limit,future=false){
- const plans=[],seen=new Set();
- const cards=g.phase==='take'?g.market.map((_,i)=>i):[-1];
- for(const card of cards){
-  const hand=trial(g);if(card>=0){
-   const signature=JSON.stringify(hand.market[card]);if(seen.has(signature))continue;
-   seen.add(signature);take(hand,card);
+function rootChoices(g,limit){
+  const byRole=new Map(), overall=[],catalog=new Set(),seat=g.seat;
+  const final=g.turn===g.players.length*(10-g.players.length)-1;
+  function retain(map,key,plan){if(!map.has(key)||map.get(key).value<plan.value)map.set(key,plan);}
+  for(const card of g.phase==='take'?g.market.map((_,i)=>i):[-1]){
+    const hand=trial(g);
+    if(card>=0){
+      const id=JSON.stringify(g.market[card]);if(catalog.has(id))continue;catalog.add(id);take(hand,card);
+    }
+    const placements=g.phase==='act'?[null]:dirs.flatMap((_,r)=>moves(hand,r));
+    for(const m of placements){
+      if(m&&hand.hand.tile[0]===hand.hand.tile[1]&&m.r>1)continue;
+      const b=m?trial(hand):hand;if(m)build(b,m.k,m.r);
+      const st=stats(b),rows=scores(b,st),base=rows.map(r=>r.statue+r.shrine),stock=b.players.map(p=>p.p);
+      const own=Object.values(b.men).filter(a=>a.owner===seat),boost=[0,0];
+      for(const [k,man] of Object.entries(b.men)){
+        const cell=b.board[k];if(man.owner===seat&&man.role==='priest'&&cell.v.e>=3)boost[cell.v.e-3]+=cell.h;
+      }
+      const open=exterior(b.board);
+      for(const a of actions(b)){
+        const cell=b.board[a.k],h=cell?.h||0;
+        let gain,resource;
+        if(a.role==='priest'){gain=h*effect(cell.v,st,own);resource=-h;}
+        else if(a.role==='worker'){gain=boost[0];resource=2*h;}
+        else{gain=statueValue(b,a.k)+boost[1];resource=Number(!open.has(a.k));}
+        const supply=stock.slice();supply[seat]+=resource;const max=Math.max(...supply);
+        const totals=base.map((s,i)=>s+(i===seat?gain:0)+Math.floor(supply[i]/2)+mostPillarsBonus(supply[i],max));
+        const {lead,win}=outcome(totals,seat);
+        const value=final?10000*win+lead:lead+.01*totals[seat];
+        const plan={card,m,a,value};retain(byRole,[card,a.role].join('/'),plan);
+      }
+    }
   }
-  let placements=hand.phase==='act'?[null]:dirs.flatMap((_,r)=>moves(hand,r));
-  if(hand.phase!=='act'&&hand.hand.tile[0]===hand.hand.tile[1])placements=placements.filter(m=>m.r<2);
-  if(future&&placements.length>10){
-   // Limit only the speculative next turn. Keep both stacking and expansion candidates.
-   const priority=m=>m.h-.32*m.cost+.5*near(m.k).filter(k=>hand.men[k]?.owner===hand.seat).length;
-   placements.sort((a,b)=>priority(b)-priority(a));
-   placements=[...new Set([...placements.slice(0,7),...placements.filter(m=>m.h===1).slice(0,3)])];
-  }
-  for(const m of placements){
-   const board=m?trial(hand):hand;if(m)build(board,m.k,m.r);
-   const ratings=actionRatings(board,left);
-   for(const a of ratings)shortlist(plans,{card,m,a,rank:a.rank,quality:a.quality},limit);
-  }
- }
- return plans;
+  for(const p of byRole.values())overall.push(p);
+  overall.sort((a,b)=>b.value-a.value);
+  return overall.slice(0,final?1:limit);
 }
+function cheapTurn(g,rng){
+  // All simulated players use an inexpensive, legal move policy. Sample local
+  // build sites, then take the highest-valued legal role with modest variation.
+  const seat=g.seat;
+  let ci=0,peak=-Infinity;
+  for(let i=0;i<g.market.length;i++){
+    const c=g.market[i],v=c.p*.65+c.d*1.2+rng()*3;if(v>peak){peak=v;ci=i;}
+  }
+  take(g,ci);
+  const land=Object.keys(g.board);let move=null;peak=-Infinity;
+  for(let i=0;i<24;i++){
+    const anchor=land[Math.floor(rng()*land.length)],k=rng()<.40?anchor:near(anchor)[Math.floor(rng()*4)];
+    const m=placement(g,k,Math.floor(rng()*4));if(!m)continue;
+    let value=.85*m.h-.55*m.cost+rng()*2;
+    for(const pos of [m.k,m.l])for(const adj of near(pos)){
+      const man=g.men[adj];if(man?.role==='statue')value+=(m.h-(g.board[pos]?.h||0))*(man.owner===seat?1:-.6);
+    }
+    if(value>peak){peak=value;move=m;}
+  }
+  if(!move){for(let r=0;r<4&&!move;r++)move=moves(g,r)[0];}
+  if(!move)return false;
+  build(g,move.k,move.r);
+  const all=actions(g);if(!all.length)return false;
+  const st=stats(g),mine=Object.values(g.men).filter(m=>m.owner===seat);
+  let action=null;peak=-Infinity;
+  for(const a of all){
+    const c=g.board[a.k];let value;
+    if(a.role==='statue')value=statueValue(g,a.k);
+    else if(a.role==='worker')value=c.h*(g.players[seat].p<4?2.35:1.15);
+    else value=c.h*(effect(c.v,st,mine)-.5);
+    value+=rng()*2.3;
+    if(value>peak){peak=value;action=a;}
+  }
+  return act(g,action.k,action.role);
+}
+function simulate(g,plan,draws,seed){
+  const s=trial(g);s.market=g.market.map(c=>({...c}));s.decks=draws.map(d=>d.slice());s.history=[];
+  if(plan.card>=0)take(s,plan.card);if(plan.m)build(s,plan.m.k,plan.m.r);act(s,plan.a.k,plan.a.role);
+  while(s.phase!=='end'){
+    const rng=generator(seed^Math.imul(s.turn+1,2654435761)^Math.imul(s.seat+1,2246822519));
+    if(!cheapTurn(s,rng))return null;
+  }
+  return outcome(scores(s).map(r=>r.total),g.seat);
+}
+function rolloutPlan(g){
+  const plans=rootChoices(g,5);if(plans.length<2)return plans[0]||null;
+  const totals=plans.map(()=>({win:0,margin:0})),sample=unseenSampler(g);
+  for(let i=0;i<18;i++){
+    const seed=Math.floor(Math.random()*4294967296),draws=sample(generator(seed));
+    const values=plans.map(p=>simulate(g,p,draws,seed));
+    if(values.some(v=>!v))continue; // Only compare alternatives under common completed worlds.
+    values.forEach((v,j)=>{totals[j].win+=v.win;totals[j].margin+=v.lead;});
+  }
+  let best=0;
+  for(let j=1;j<plans.length;j++){
+    if(totals[j].win>totals[best].win||(totals[j].win===totals[best].win&&totals[j].margin>totals[best].margin))best=j;
+  }
+  return plans[best];
+}
+const expertPolicy='light-rollout-18';
 function expertPlan(g){
- const left=10-g.players.length-g.round;
- const finalists=visiblePlans(g,left,6);
- if(!finalists.length)return null;
- const leading=finalists.filter(p=>p.rank===finalists[0].rank&&p.quality>=finalists[0].quality-1.2);
- if(left>0)for(const p of leading.slice(0,3)){
-  const next=trial(g);
-  if(p.card>=0)take(next,p.card);
-  if(p.m)build(next,p.m.k,p.m.r);
-  // Settle through normal rules, with no hidden refill. Model only this player's next opportunity.
-  next.history=[];next.market=next.market.map(c=>({...c}));next.decks=[[],[]];
-  act(next,p.a.k,p.a.role);
-  next.seat=g.seat;next.round=g.round+1;next.phase='take';
-  const continuation=visiblePlans(next,left-1,1,true)[0];
-  if(continuation)p.quality+=.22*Math.max(0,Math.min(4,continuation.quality-p.quality));
- }
- leading.sort(comparePlan);
- const close=leading.filter(p=>p.quality>=leading[0].quality-(left?.7:.000001));
- const weights=close.map(p=>Math.exp((p.quality-close[0].quality)*4));
- let roll=Math.random()*weights.reduce((a,b)=>a+b,0);
- return close.find((p,i)=>(roll-=weights[i])<=0)||close[0];
+  neighborCache=new Map();
+  try{
+    const plan=rolloutPlan(g);
+    return plan?{...plan,policy:expertPolicy}:null;
+  }finally{neighborCache=null;}
 }
 </script>
 <script src="marks.js"></script>
 <script src="view.js"></script>
 <script src="computer.js"></script>
-<script src="play.js"></script>
+<script src="play.js?v=light-rollout-18"></script>
 </body></html>
