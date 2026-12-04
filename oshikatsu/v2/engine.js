@@ -6,8 +6,8 @@ const idols=["星野","月見","花咲","海音"], colors=["#b94179","#7954ad","
 const policies={balanced:[1,1,1,.45],oshi:[1.8,.65,1,.35],sets:[.65,1.7,1,.35],social:[1,1,2,.1],deny:[1,1,.75,1.1],random:null};
 function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 function shuffle(a,R){for(let i=a.length-1;i>0;i--){let j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function make(n,favs,R=Math.random,reward=1){let deck=[];for(let f=0;f<4;f++)for(let k=0;k<3;k++)for(let t=0;t<8;t++)deck.push({id:deck.length,f,k,t});shuffle(deck,R);return {n,r:0,i:0,phase:"offer",offer:null,market:deck.splice(0,5),deck,p:Array.from({length:n},(_,j)=>({f:favs[j],cnt:[0,0,0],own:0,thanks:0,cards:[]})),reward,R,log:[],stats:{counter:0,gift:0,turns:0,counterOffered:0},done:false}}
-function active(s){return (s.r+s.i)%s.n}
+function make(n,favs,R=Math.random,reward=1){let deck=[];for(let f=0;f<4;f++)for(let k=0;k<3;k++)for(let t=0;t<8;t++)deck.push({id:deck.length,f,k,t});shuffle(deck,R);return {n,r:0,i:0,phase:"offer",offer:null,market:deck.splice(0,5),deck,p:Array.from({length:n},(_,j)=>({f:favs[j],cnt:[0,0,0],own:0,thanks:0,cards:[]})),reward,R,orders:Array.from({length:6},()=>shuffle(Array.from({length:n},(_,i)=>i),R)),log:[],stats:{counter:0,gift:0,turns:0,counterOffered:0},done:false}}
+function active(s){return s.orders[s.r][s.i]}
 function partner(s){return (active(s)+1+s.r%(s.n-1))%s.n}
 function actor(s){return s.phase==="respond"?partner(s):active(s)}
 function score(p){return 2*p.own+4*Math.min(...p.cnt)+p.thanks}
