@@ -1,0 +1,176 @@
+{
+  "version": "Expert 1.0",
+  "checks": [
+    "強力AI搜尋不改動真實遊戲狀態",
+    "回傳合法行動",
+    "四位強力型完整對局32場"
+  ],
+  "ui": {
+    "strategies": [
+      "balanced",
+      "expert",
+      "expert",
+      "expert"
+    ],
+    "scoreRendered": true,
+    "initialLegal": 2
+  },
+  "result": {
+    "n": 32,
+    "mode": "expert",
+    "seed": 618974,
+    "finished": 32,
+    "capped": 0,
+    "turns": 2272,
+    "min": 56,
+    "max": 84,
+    "wins": {
+      "expert": 32
+    },
+    "seat": [
+      7.5,
+      7.5,
+      10.5,
+      6.5
+    ],
+    "scores": {
+      "expert": 3543
+    },
+    "games": {
+      "expert": 128
+    },
+    "cards": {
+      "squirrel": {
+        "count": 41,
+        "win": 10.5,
+        "turn": 355
+      },
+      "owl": {
+        "count": 15,
+        "win": 2.5,
+        "turn": 122.75
+      },
+      "cham": {
+        "count": 27,
+        "win": 9.5,
+        "turn": 253.25
+      },
+      "elephant": {
+        "count": 5,
+        "win": 3,
+        "turn": 73
+      },
+      "bear": {
+        "count": 31,
+        "win": 11,
+        "turn": 294
+      },
+      "skunk": {
+        "count": 11,
+        "win": 1,
+        "turn": 99.5
+      },
+      "deer": {
+        "count": 11,
+        "win": 5,
+        "turn": 124.5
+      },
+      "rabbit": {
+        "count": 18,
+        "win": 3.5,
+        "turn": 151
+      },
+      "hedge": {
+        "count": 14,
+        "win": 3,
+        "turn": 89.5
+      },
+      "otter": {
+        "count": 18,
+        "win": 7,
+        "turn": 188.5
+      },
+      "bird": {
+        "count": 10,
+        "win": 3.5,
+        "turn": 125.25
+      },
+      "fox": {
+        "count": 11,
+        "win": 2.5,
+        "turn": 92.75
+      }
+    },
+    "fields": [
+      207,
+      9,
+      254,
+      343,
+      279,
+      207,
+      233,
+      217
+    ],
+    "collect": 523,
+    "garden": [
+      82,
+      0,
+      33,
+      29,
+      63,
+      10
+    ],
+    "fees": 250,
+    "short": 73,
+    "skip": 0,
+    "uses": 289,
+    "virtual": 58,
+    "decisions": 7218,
+    "choices": 35893,
+    "scoreParts": {
+      "animal": 1113,
+      "garden": 1051,
+      "moon": 332,
+      "mountain": 345,
+      "wisdom": 290,
+      "water": 356,
+      "fox": 32,
+      "bird": 24
+    },
+    "turnDistribution": [
+      15,
+      15,
+      19,
+      18,
+      19,
+      18,
+      21,
+      19,
+      17,
+      17,
+      18,
+      19,
+      17,
+      18,
+      17,
+      20,
+      17,
+      17,
+      14,
+      19,
+      21,
+      17,
+      19,
+      20,
+      18,
+      15,
+      16,
+      16,
+      19,
+      19,
+      18,
+      16
+    ],
+    "maxScore": 39
+  }
+}
