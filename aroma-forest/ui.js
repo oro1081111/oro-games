@@ -4,7 +4,7 @@ const playerColors=["#337a4b","#b48038","#397fa6","#a65b83"];
 const fieldHints=["補香氣／得分","1水抽任務","抽香氣／取水","抽智慧卡","移動蒐集／交換","完成公開任務","得分／取水","組合計分"];
 const icons={bear:"🐻",cham:"🦎",rabbit:"🐇",squirrel:"🐿️",elephant:"🐘",skunk:"🦨",hedge:"🦔",owl:"🦉",deer:"🦌",otter:"🦦",fox:"🦊",bird:"🐦"};
 let game=null, speed=280, timer=null, actions=[], error="", autoScroll=false;
-const saveKey="aroma-forest-v01-25";
+const saveKey="aroma-forest-v02-25";
 function esc(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch])}
 function who(p){return p.id===0?"你":(p.id+1)+"號 "+(strategyNames[p.strategy]||"電腦")}
 function token(t){return '<span class="token" style="background:'+CN[color(t)]+'" title="'+tokenName(t)+'">'+S[sym(t)]+'</span>'}
