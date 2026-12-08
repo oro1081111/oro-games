@@ -50,9 +50,9 @@ try{localStorage.setItem(saveKey,JSON.stringify({game,speed}))}catch(e){}
 }
 function perform(a){if(!a||!game||game.finished)return;try{act(game,a);invariant(game);error="";render();schedule()}catch(e){error="操作錯誤："+e.message;render();clearTimeout(timer)}}
 function schedule(){clearTimeout(timer);if(!game||game.finished||game.turn===0)return;timer=setTimeout(()=>{let a=legal(game);if(!a.length){error="電腦沒有合法行動";render();return}perform(chooseAI(game,a))},speed)}
-function startGame(){clearTimeout(timer);let mode=$("opponents").value;speed=Number($("speed").value);let ss=mode==="mixed"?["balanced","task","garden","water"]:Array(4).fill(mode);game=create(Date.now()>>>0,ss,Math.floor(Math.random()*4));error="";$("setup").close();render();schedule()}
+function startGame(){clearTimeout(timer);let mode=$("opponents").value;speed=Number($("speed").value);let ss=mode==="mixed"?["balanced","task","garden","water"]:mode==="expertMix"?["balanced","expert","balanced","balanced"]:["balanced",mode,mode,mode];game=create(Date.now()>>>0,ss,Math.floor(Math.random()*4));error="";$("setup").close();render();schedule()}
 document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.act!==undefined){if(game.turn!==0)return;perform(actions[Number(b.dataset.act)]);if(b.classList.contains("tile")&&window.innerWidth<700)$("actionPanel").scrollIntoView({block:"nearest",behavior:"smooth"})}else if(b.dataset.select){if(game.turn!==0)return;let el=$(b.dataset.select);if(el)perform(actions[Number(el.value)])}});
 $("newGame").addEventListener("click",()=>{$("setup").showModal()});$("cancel").addEventListener("click",()=>{$("setup").close();schedule()});$("start").addEventListener("click",startGame);
 try{let old=JSON.parse(localStorage.getItem(saveKey)||"null");if(old?.game){invariant(old.game);game=old.game;speed=old.speed||280}}catch(e){}
-if(!game){game=create(Date.now()>>>0,["balanced","task","garden","water"],0)}
+if(!game){game=create(Date.now()>>>0,["balanced","expert","expert","expert"],0)}
 render();schedule();
