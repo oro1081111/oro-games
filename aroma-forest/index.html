@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#244e39"><title>芳香森林物語｜遊戲測試版</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div><small>AROMA FOREST · PLAYTEST 0.1</small><h1>芳香森林物語</h1></div><button id="newGame" class="light">新遊戲</button></header>
+<main><section class="panel status"><div id="status"></div><div id="scores" class="scores"></div><div id="supplies" class="subtle"></div></section>
+<section class="panel"><div class="sectionhead"><h2>森林地圖</h2><span>順時針移動 →</span></div><div id="board" class="board"></div><p class="hint" id="moveHint"></p></section>
+<section class="panel"><div class="sectionhead"><h2>你的背包</h2><span id="bagLabel"></span></div><div id="bag" class="tokens"></div><div id="abilities"></div></section>
+<section id="actionPanel" class="panel active"><div class="sectionhead"><h2>回合操作</h2><span id="phase"></span></div><div id="actions"></div></section>
+<section class="panel"><div class="sectionhead"><h2>動物樂園</h2><span>回合結束補牌</span></div><div id="market" class="cards"></div></section>
+<section class="panel"><div class="sectionhead"><h2>個人動物任務</h2><span id="taskCount"></span></div><div id="tasks" class="cards"></div></section>
+<section class="panel"><div class="sectionhead"><h2>智慧卡</h2><span id="wisCount"></span></div><div id="hand" class="cards"></div></section>
+<details class="panel"><summary>已完成動物及各玩家資源</summary><div id="playersDetail"></div></details>
+<details class="panel" open><summary>遊戲紀錄</summary><div id="log" class="log"></div></details>
+<details class="panel"><summary>遊戲規則與測試版說明</summary>
+<p>4人遊戲，不使用精靈角色特殊能力。每回合正常移動1–2步，可跳過占用格而不計步。移入有人場地須持足夠水，但僅執行該格行動前支付每人1水。移動後在蒐集香氣或場地效果中擇一；個人動物任務、智慧卡可額外執行。</p>
+<p>智慧卡每回合至多使用一張，手牌無上限。顏色與符號替代只用於支付，不占背包。變色龍每張每回合可各自以1水替代指定色。自由移動智慧卡仍需正常移動；森林小徑的移動蒐集不須支付目的地費用。背包初始4格。</p>
+<p>山神祝福：補充所有空格香氣，每2個得1分。快樂小屋：1水抽個人任務。五彩溪流：1水抽2香氣或取2水。智慧之樹：抽智慧卡。森林小徑：任意場地蒐集或等量交換香氣。動物樂園：當場完成1動物，回合結束才補牌。月光水潭：1水得2分或取2水。秘密花園：必得1分，可另支付2–5個同類香氣。</p>
+<table><thead><tr><th>花園額外分數</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>同號</td><td>1</td><td>3</td><td>6</td><td>9</td></tr><tr><td>同色</td><td>2</td><td>5</td><td>9</td><td>13</td></tr><tr><td>同號同色</td><td>3</td><td>7</td><td>12</td><td>16</td></tr></tbody></table>
+<p><b>終局：</b>任一玩家即時分數超過25（26分起），完成該輪，再完整進行一輪。剩餘水每2水1分，水獺改為每水×水獺數；狐狸每用過一張智慧卡加分，小鳥每完成一張動物加分。平手共同獲勝。暫定資源回收至供應區、任務無上限、牌庫耗盡不重洗、無合法行動可結束回合。</p>
+<p>本版為機制原型，使用圖示與文字，不包含正式美術。<a href="simulation.json">查看模擬原始數據</a>。</p></details>
+<footer>測試版 0.1 · 25分門檻 · 本機自動存檔</footer></main>
+<dialog id="setup"><h2>開始新遊戲</h2><p>你與三位電腦玩家。選擇對手策略：</p><label>對手配置<select id="opponents"><option value="mixed">混合：任務／花園／蓄水</option><option value="balanced">三位均衡型</option><option value="random">三位隨機型</option></select></label><label>電腦速度<select id="speed"><option value="280">一般</option><option value="70">快速</option><option value="650">慢速</option></select></label><button id="start">開始</button><button id="cancel" class="secondary">取消</button></dialog>
+<script src="data.js"></script><script src="state.js"></script><script src="rules.js"></script><script src="ai.js"></script><script src="ui.js"></script></body></html>
