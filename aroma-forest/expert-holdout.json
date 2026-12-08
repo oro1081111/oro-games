@@ -1,0 +1,57 @@
+{
+  "version": "0.2",
+  "rules": "Original wisdom card attributes; 2 aroma/2 water; score >25",
+  "seed": 60192381,
+  "design": "One candidate vs three original balanced players, rotate physical and relative starting seats",
+  "a": {
+    "profile": "e8",
+    "mode": "single",
+    "n": 192,
+    "finished": 192,
+    "wins": 84.5,
+    "strict": 78,
+    "score": 5670,
+    "oppScore": 5071.333333333337,
+    "rounds": 3368,
+    "seat": [
+      28.5,
+      22.5,
+      18.5,
+      15
+    ],
+    "decisions": 42862,
+    "bySeat": [
+      48,
+      48,
+      48,
+      48
+    ]
+  },
+  "b": {
+    "n": 192,
+    "profile": "e8",
+    "depth": 1,
+    "samples": 2,
+    "blend": 0.65,
+    "finished": 192,
+    "wins": 89.83333333333334,
+    "strict": 85,
+    "score": 5778,
+    "oppScore": 5076.666666666668,
+    "rounds": 3370,
+    "seat": [
+      21,
+      22,
+      26.333333333333332,
+      20.5
+    ],
+    "bySeat": [
+      48,
+      48,
+      48,
+      48
+    ]
+  },
+  "msA": 25722,
+  "msB": 72162
+}
