@@ -8,7 +8,7 @@ g.deck=shuffle(g,cards.map(x=>x.id));g.wdeck=shuffle(g,wis.map(x=>x.id));for(let
 for(let i=0;i<4;i++){g.players.push({id:i,score:0,pos:0,water:1,bag:[pull(g,g.pool)],hand:[],used:[],done:[],tasks:[],strategy:strategies[i],breakdown:{animal:0,garden:0,moon:0,mountain:0,wisdom:0}});g.water--}return g}
 const player=g=>g.players[g.turn],fee=(g,pos)=>g.players.filter(p=>p.id!==g.turn&&p.pos===pos).length;
 function note(g,s){g.log.push("第"+g.round+"輪・"+(g.turn+1)+"號："+s);if(g.log.length>60)g.log.shift()}
-function score(g,n,key){let p=player(g);p.score+=n;p.breakdown[key]+=n;if(p.score>32&&g.endAt===null){g.endAt=(Math.floor(g.turns/4)+2)*4;note(g,"觸發終局，本輪後再一輪")}}
+function score(g,n,key){let p=player(g);p.score+=n;p.breakdown[key]+=n;if(p.score>25&&g.endAt===null){g.endAt=(Math.floor(g.turns/4)+2)*4;note(g,"觸發終局，本輪後再一輪")}}
 function water(g,n){let k=Math.min(n,g.water);if(k<n)g.stats.short++;player(g).water+=k;g.water-=k}
 function payWater(g,n){player(g).water-=n;g.water+=n}
 function payFee(g){let p=player(g),n=fee(g,p.pos);if(p.water<n)throw Error("同格費不足");for(const q of g.players)if(q.id!==p.id&&q.pos===p.pos){q.water++;p.water--;g.stats.fees++}}
