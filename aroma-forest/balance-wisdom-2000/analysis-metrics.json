@@ -1,0 +1,1409 @@
+{
+  "old": {
+    "animals": [
+      {
+        "k": "bear",
+        "name": "焦慮小熊",
+        "perGame": 1.127,
+        "rate": 75.08,
+        "win": 25.55,
+        "ability": 0.55,
+        "at": 8.45,
+        "wis": 11.18,
+        "double": 95,
+        "doubleWin": 23.77
+      },
+      {
+        "k": "cham",
+        "name": "悲傷變色龍",
+        "perGame": 0.818,
+        "rate": 51.09,
+        "win": 33.25,
+        "ability": 0.42,
+        "at": 9.48,
+        "wis": 14.67,
+        "double": 41,
+        "doubleWin": 27.64
+      },
+      {
+        "k": "squirrel",
+        "name": "憂鬱松鼠",
+        "perGame": 1.18,
+        "rate": 76.33,
+        "win": 34.41,
+        "ability": 2.25,
+        "at": 9.14,
+        "wis": 13.81,
+        "double": 101,
+        "doubleWin": 46.86
+      },
+      {
+        "k": "elephant",
+        "name": "憤怒大象",
+        "perGame": 0.134,
+        "rate": 42.41,
+        "win": 60.14,
+        "ability": 3,
+        "at": 12.49,
+        "wis": 66.42,
+        "double": 0,
+        "doubleWin": null
+      },
+      {
+        "k": "rabbit",
+        "name": "過動兔子",
+        "perGame": 0.486,
+        "rate": 79.93,
+        "win": 22.57,
+        "ability": 3.76,
+        "at": 6.61,
+        "wis": 9.47,
+        "double": 9,
+        "doubleWin": 11.11
+      },
+      {
+        "k": "skunk",
+        "name": "害羞臭鼬",
+        "perGame": 0.402,
+        "rate": 66.01,
+        "win": 22.2,
+        "ability": 0.03,
+        "at": 10,
+        "wis": 10.7,
+        "double": 6,
+        "doubleWin": 50
+      },
+      {
+        "k": "hedge",
+        "name": "健忘刺蝟",
+        "perGame": 0.446,
+        "rate": 76.37,
+        "win": 25.38,
+        "ability": 0.96,
+        "at": 8.03,
+        "wis": 12.11,
+        "double": 8,
+        "doubleWin": 16.67
+      },
+      {
+        "k": "owl",
+        "name": "煩惱貓頭鷹",
+        "perGame": 0.523,
+        "rate": 83.02,
+        "win": 19.15,
+        "ability": 1.49,
+        "at": 7.59,
+        "wis": 7.65,
+        "double": 16,
+        "doubleWin": 12.5
+      },
+      {
+        "k": "deer",
+        "name": "膽小馴鹿",
+        "perGame": 0.437,
+        "rate": 69.26,
+        "win": 32.6,
+        "ability": 1.71,
+        "at": 9.55,
+        "wis": 9.15,
+        "double": 4,
+        "doubleWin": 0
+      },
+      {
+        "k": "otter",
+        "name": "忌妒水獺",
+        "perGame": 0.391,
+        "rate": 62.06,
+        "win": 32.03,
+        "ability": 4.23,
+        "at": 9.64,
+        "wis": 12.02,
+        "double": 7,
+        "doubleWin": 100
+      },
+      {
+        "k": "fox",
+        "name": "自卑狐狸",
+        "perGame": 0.467,
+        "rate": 70.54,
+        "win": 36.34,
+        "ability": 2.99,
+        "at": 9.77,
+        "wis": 9.85,
+        "double": 12,
+        "doubleWin": 54.17
+      },
+      {
+        "k": "bird",
+        "name": "孤單小鳥",
+        "perGame": 0.42,
+        "rate": 68.52,
+        "win": 33.11,
+        "ability": 2.47,
+        "at": 9.52,
+        "wis": 10.24,
+        "double": 7,
+        "doubleWin": 78.57
+      }
+    ],
+    "fields": [
+      {
+        "name": "山神祝福",
+        "visit": 12.58,
+        "move": 32.97,
+        "types": {
+          "mountain": {
+            "n": 6311,
+            "turnPct": 8.97,
+            "fieldPct": 71.35,
+            "perGame": 6.311
+          },
+          "collect": {
+            "n": 2534,
+            "turnPct": 3.6,
+            "fieldPct": 28.65,
+            "perGame": 2.534
+          }
+        }
+      },
+      {
+        "name": "快樂小屋",
+        "visit": 5.92,
+        "move": 13.08,
+        "types": {
+          "collect": {
+            "n": 3928,
+            "turnPct": 5.58,
+            "fieldPct": 94.31,
+            "perGame": 3.928
+          },
+          "task": {
+            "n": 237,
+            "turnPct": 0.34,
+            "fieldPct": 5.69,
+            "perGame": 0.237
+          }
+        }
+      },
+      {
+        "name": "五彩溪流",
+        "visit": 13.36,
+        "move": 35.94,
+        "types": {
+          "water": {
+            "n": 4824,
+            "turnPct": 6.86,
+            "fieldPct": 51.34,
+            "perGame": 4.824
+          },
+          "stream": {
+            "n": 2850,
+            "turnPct": 4.05,
+            "fieldPct": 30.33,
+            "perGame": 2.85
+          },
+          "collect": {
+            "n": 1722,
+            "turnPct": 2.45,
+            "fieldPct": 18.33,
+            "perGame": 1.722
+          }
+        }
+      },
+      {
+        "name": "智慧之樹",
+        "visit": 16.87,
+        "move": 43.8,
+        "types": {
+          "collect": {
+            "n": 1059,
+            "turnPct": 1.51,
+            "fieldPct": 8.92,
+            "perGame": 1.059
+          },
+          "drawWis": {
+            "n": 10807,
+            "turnPct": 15.36,
+            "fieldPct": 91.08,
+            "perGame": 10.807
+          }
+        }
+      },
+      {
+        "name": "森林小徑",
+        "visit": 17.06,
+        "move": 36.8,
+        "types": {
+          "collect": {
+            "n": 3582,
+            "turnPct": 5.09,
+            "fieldPct": 29.85,
+            "perGame": 3.582
+          },
+          "path": {
+            "n": 8267,
+            "turnPct": 11.75,
+            "fieldPct": 68.89,
+            "perGame": 8.267
+          },
+          "swap": {
+            "n": 152,
+            "turnPct": 0.22,
+            "fieldPct": 1.27,
+            "perGame": 0.152
+          }
+        }
+      },
+      {
+        "name": "動物樂園",
+        "visit": 10.64,
+        "move": 27.85,
+        "types": {
+          "animal": {
+            "n": 6694,
+            "turnPct": 9.52,
+            "fieldPct": 89.47,
+            "perGame": 6.694
+          },
+          "collect": {
+            "n": 788,
+            "turnPct": 1.12,
+            "fieldPct": 10.53,
+            "perGame": 0.788
+          }
+        }
+      },
+      {
+        "name": "月光水潭",
+        "visit": 12.01,
+        "move": 34.64,
+        "types": {
+          "collect": {
+            "n": 1202,
+            "turnPct": 1.71,
+            "fieldPct": 14.23,
+            "perGame": 1.202
+          },
+          "moon": {
+            "n": 4877,
+            "turnPct": 6.93,
+            "fieldPct": 57.74,
+            "perGame": 4.877
+          },
+          "water": {
+            "n": 2367,
+            "turnPct": 3.37,
+            "fieldPct": 28.03,
+            "perGame": 2.367
+          }
+        }
+      },
+      {
+        "name": "秘密花園",
+        "visit": 11.57,
+        "move": 29.68,
+        "types": {
+          "garden": {
+            "n": 6267,
+            "turnPct": 8.91,
+            "fieldPct": 77.04,
+            "perGame": 6.267
+          },
+          "collect": {
+            "n": 1868,
+            "turnPct": 2.66,
+            "fieldPct": 22.96,
+            "perGame": 1.868
+          }
+        }
+      }
+    ],
+    "wis": {
+      "score": 51.57,
+      "water": 23.02,
+      "move": 10.77,
+      "animal": 9.4,
+      "garden": 5.24
+    },
+    "wisPay": 14.64,
+    "wisUse": 84.4,
+    "wisGroups": {
+      "color/water": {
+        "pay": 21.75,
+        "score": 0,
+        "water": 78.25,
+        "move": 0
+      },
+      "symbol/water": {
+        "pay": 23.96,
+        "score": 0,
+        "water": 76.04,
+        "move": 0
+      },
+      "color/move": {
+        "pay": 45.77,
+        "score": 0,
+        "water": 0,
+        "move": 54.23
+      },
+      "move/symbol": {
+        "pay": 50.85,
+        "score": 0,
+        "water": 0,
+        "move": 49.15
+      },
+      "color/score": {
+        "pay": 2.77,
+        "score": 97.23,
+        "water": 0,
+        "move": 0
+      },
+      "score/symbol": {
+        "pay": 2.34,
+        "score": 97.66,
+        "water": 0,
+        "move": 0
+      },
+      "score/water": {
+        "pay": 0,
+        "score": 98.61,
+        "water": 1.39,
+        "move": 0
+      },
+      "move/water": {
+        "pay": 0,
+        "score": 0,
+        "water": 81.08,
+        "move": 18.92
+      },
+      "move/score": {
+        "pay": 0,
+        "score": 100,
+        "water": 0,
+        "move": 0
+      }
+    },
+    "withScore": 98.1,
+    "parts": {
+      "animal": {
+        "perGame": 35.64,
+        "pct": 32.31
+      },
+      "garden": {
+        "perGame": 31.08,
+        "pct": 28.17
+      },
+      "moon": {
+        "perGame": 10.5,
+        "pct": 9.52
+      },
+      "mountain": {
+        "perGame": 10.76,
+        "pct": 9.75
+      },
+      "wisdom": {
+        "perGame": 9.41,
+        "pct": 8.53
+      },
+      "water": {
+        "perGame": 10.49,
+        "pct": 9.51
+      },
+      "fox": {
+        "perGame": 1.4,
+        "pct": 1.27
+      },
+      "bird": {
+        "perGame": 1.04,
+        "pct": 0.94
+      }
+    },
+    "seat": [
+      27.96,
+      26.42,
+      21.68,
+      23.94
+    ],
+    "water": {
+      "bankEmpty": 20.03,
+      "playerEmpty": 0.17,
+      "full": 30.6,
+      "fee": 7.21,
+      "waterStart": 4,
+      "cham": 0.35,
+      "short": 1.84
+    },
+    "task": 57.81,
+    "garden": {
+      "total": 6267,
+      "zero": 2235,
+      "avg": 4.96,
+      "five": 326,
+      "high13": 43,
+      "high17": 0
+    },
+    "dist": {
+      "0": 12.75,
+      "1": 30.73,
+      "2": 33.58,
+      "3": 19.02,
+      "4": 3.8,
+      "5": 0.13
+    }
+  },
+  "new": {
+    "animals": [
+      {
+        "k": "bear",
+        "name": "焦慮小熊",
+        "perGame": 1.232,
+        "rate": 76.23,
+        "win": 21.77,
+        "ability": 0.5,
+        "at": 7.99,
+        "wis": 26.55,
+        "double": 213,
+        "doubleWin": 13.54
+      },
+      {
+        "k": "cham",
+        "name": "悲傷變色龍",
+        "perGame": 0.885,
+        "rate": 53.28,
+        "win": 31.34,
+        "ability": 0.41,
+        "at": 9.46,
+        "wis": 31.96,
+        "double": 105,
+        "doubleWin": 33.65
+      },
+      {
+        "k": "squirrel",
+        "name": "憂鬱松鼠",
+        "perGame": 1.256,
+        "rate": 77.01,
+        "win": 34.37,
+        "ability": 2.31,
+        "at": 9.06,
+        "wis": 29.62,
+        "double": 225,
+        "doubleWin": 43.11
+      },
+      {
+        "k": "elephant",
+        "name": "憤怒大象",
+        "perGame": 0.17,
+        "rate": 51.44,
+        "win": 58.24,
+        "ability": 3,
+        "at": 10.91,
+        "wis": 86.76,
+        "double": 0,
+        "doubleWin": null
+      },
+      {
+        "k": "rabbit",
+        "name": "過動兔子",
+        "perGame": 0.533,
+        "rate": 82.19,
+        "win": 22.46,
+        "ability": 3.49,
+        "at": 6.7,
+        "wis": 32.55,
+        "double": 28,
+        "doubleWin": 16.07
+      },
+      {
+        "k": "skunk",
+        "name": "害羞臭鼬",
+        "perGame": 0.423,
+        "rate": 64.95,
+        "win": 19.83,
+        "ability": 0.03,
+        "at": 10.14,
+        "wis": 29.52,
+        "double": 19,
+        "doubleWin": 28.95
+      },
+      {
+        "k": "hedge",
+        "name": "健忘刺蝟",
+        "perGame": 0.514,
+        "rate": 79.77,
+        "win": 23.56,
+        "ability": 0.84,
+        "at": 7.81,
+        "wis": 34.4,
+        "double": 26,
+        "doubleWin": 9.62
+      },
+      {
+        "k": "owl",
+        "name": "煩惱貓頭鷹",
+        "perGame": 0.546,
+        "rate": 81.86,
+        "win": 17.72,
+        "ability": 1.46,
+        "at": 7.92,
+        "wis": 28.39,
+        "double": 30,
+        "doubleWin": 21.67
+      },
+      {
+        "k": "deer",
+        "name": "膽小馴鹿",
+        "perGame": 0.465,
+        "rate": 68.81,
+        "win": 27.1,
+        "ability": 1.49,
+        "at": 9.68,
+        "wis": 29.82,
+        "double": 9,
+        "doubleWin": 30.56
+      },
+      {
+        "k": "otter",
+        "name": "忌妒水獺",
+        "perGame": 0.477,
+        "rate": 69.84,
+        "win": 27.32,
+        "ability": 4.21,
+        "at": 9.13,
+        "wis": 41.82,
+        "double": 19,
+        "doubleWin": 78.95
+      },
+      {
+        "k": "fox",
+        "name": "自卑狐狸",
+        "perGame": 0.504,
+        "rate": 72.47,
+        "win": 37.37,
+        "ability": 3.06,
+        "at": 9.78,
+        "wis": 39.98,
+        "double": 18,
+        "doubleWin": 72.22
+      },
+      {
+        "k": "bird",
+        "name": "孤單小鳥",
+        "perGame": 0.464,
+        "rate": 71.97,
+        "win": 31.35,
+        "ability": 2.53,
+        "at": 9.2,
+        "wis": 35.6,
+        "double": 20,
+        "doubleWin": 57.5
+      }
+    ],
+    "fields": [
+      {
+        "name": "山神祝福",
+        "visit": 12.41,
+        "move": 32.26,
+        "types": {
+          "mountain": {
+            "n": 11835,
+            "turnPct": 8.7,
+            "fieldPct": 70.12,
+            "perGame": 5.918
+          },
+          "collect": {
+            "n": 5043,
+            "turnPct": 3.71,
+            "fieldPct": 29.88,
+            "perGame": 2.522
+          }
+        }
+      },
+      {
+        "name": "快樂小屋",
+        "visit": 5.9,
+        "move": 12.82,
+        "types": {
+          "collect": {
+            "n": 7547,
+            "turnPct": 5.55,
+            "fieldPct": 94.04,
+            "perGame": 3.773
+          },
+          "task": {
+            "n": 478,
+            "turnPct": 0.35,
+            "fieldPct": 5.96,
+            "perGame": 0.239
+          }
+        }
+      },
+      {
+        "name": "五彩溪流",
+        "visit": 13.35,
+        "move": 36.34,
+        "types": {
+          "water": {
+            "n": 9354,
+            "turnPct": 6.88,
+            "fieldPct": 51.52,
+            "perGame": 4.677
+          },
+          "stream": {
+            "n": 5556,
+            "turnPct": 4.09,
+            "fieldPct": 30.6,
+            "perGame": 2.778
+          },
+          "collect": {
+            "n": 3246,
+            "turnPct": 2.39,
+            "fieldPct": 17.88,
+            "perGame": 1.623
+          }
+        }
+      },
+      {
+        "name": "智慧之樹",
+        "visit": 16.9,
+        "move": 44.38,
+        "types": {
+          "collect": {
+            "n": 1708,
+            "turnPct": 1.26,
+            "fieldPct": 7.43,
+            "perGame": 0.854
+          },
+          "drawWis": {
+            "n": 21274,
+            "turnPct": 15.64,
+            "fieldPct": 92.57,
+            "perGame": 10.637
+          }
+        }
+      },
+      {
+        "name": "森林小徑",
+        "visit": 16.26,
+        "move": 34.85,
+        "types": {
+          "collect": {
+            "n": 6735,
+            "turnPct": 4.95,
+            "fieldPct": 30.46,
+            "perGame": 3.368
+          },
+          "path": {
+            "n": 15133,
+            "turnPct": 11.13,
+            "fieldPct": 68.43,
+            "perGame": 7.566
+          },
+          "swap": {
+            "n": 246,
+            "turnPct": 0.18,
+            "fieldPct": 1.11,
+            "perGame": 0.123
+          }
+        }
+      },
+      {
+        "name": "動物樂園",
+        "visit": 11.81,
+        "move": 31.6,
+        "types": {
+          "animal": {
+            "n": 14620,
+            "turnPct": 10.75,
+            "fieldPct": 91.04,
+            "perGame": 7.31
+          },
+          "collect": {
+            "n": 1439,
+            "turnPct": 1.06,
+            "fieldPct": 8.96,
+            "perGame": 0.72
+          }
+        }
+      },
+      {
+        "name": "月光水潭",
+        "visit": 11.84,
+        "move": 33.56,
+        "types": {
+          "collect": {
+            "n": 2508,
+            "turnPct": 1.84,
+            "fieldPct": 15.58,
+            "perGame": 1.254
+          },
+          "moon": {
+            "n": 8561,
+            "turnPct": 6.29,
+            "fieldPct": 53.17,
+            "perGame": 4.28
+          },
+          "water": {
+            "n": 5031,
+            "turnPct": 3.7,
+            "fieldPct": 31.25,
+            "perGame": 2.515
+          }
+        }
+      },
+      {
+        "name": "秘密花園",
+        "visit": 11.54,
+        "move": 29.72,
+        "types": {
+          "collect": {
+            "n": 3868,
+            "turnPct": 2.84,
+            "fieldPct": 24.65,
+            "perGame": 1.934
+          },
+          "garden": {
+            "n": 11826,
+            "turnPct": 8.7,
+            "fieldPct": 75.35,
+            "perGame": 5.913
+          }
+        }
+      }
+    ],
+    "wis": {
+      "score": 44.13,
+      "water": 14.98,
+      "move": 4.12,
+      "animal": 25.16,
+      "garden": 11.61
+    },
+    "wisPay": 36.76,
+    "wisUse": 92.1,
+    "wisGroups": {
+      "color/water": {
+        "pay": 54.72,
+        "score": 0,
+        "water": 45.28,
+        "move": 0
+      },
+      "symbol/water": {
+        "pay": 62.12,
+        "score": 0,
+        "water": 37.88,
+        "move": 0
+      },
+      "color/move": {
+        "pay": 83.09,
+        "score": 0,
+        "water": 0,
+        "move": 16.91
+      },
+      "move/symbol": {
+        "pay": 90.12,
+        "score": 0,
+        "water": 0,
+        "move": 9.88
+      },
+      "color/score": {
+        "pay": 11.08,
+        "score": 88.92,
+        "water": 0,
+        "move": 0
+      },
+      "score/symbol": {
+        "pay": 15.79,
+        "score": 84.21,
+        "water": 0,
+        "move": 0
+      },
+      "score/water": {
+        "pay": 0,
+        "score": 97.64,
+        "water": 2.36,
+        "move": 0
+      },
+      "move/water": {
+        "pay": 0,
+        "score": 0,
+        "water": 82.39,
+        "move": 17.61
+      },
+      "move/score": {
+        "pay": 0,
+        "score": 100,
+        "water": 0,
+        "move": 0
+      }
+    },
+    "withScore": 91.74,
+    "parts": {
+      "animal": {
+        "perGame": 38.98,
+        "pct": 34.87
+      },
+      "garden": {
+        "perGame": 31.23,
+        "pct": 27.93
+      },
+      "moon": {
+        "perGame": 9.25,
+        "pct": 8.28
+      },
+      "mountain": {
+        "perGame": 10.21,
+        "pct": 9.13
+      },
+      "wisdom": {
+        "perGame": 8.65,
+        "pct": 7.73
+      },
+      "water": {
+        "perGame": 10.77,
+        "pct": 9.63
+      },
+      "fox": {
+        "perGame": 1.54,
+        "pct": 1.38
+      },
+      "bird": {
+        "perGame": 1.17,
+        "pct": 1.05
+      }
+    },
+    "seat": [
+      23.67,
+      27.13,
+      25.13,
+      24.07
+    ],
+    "water": {
+      "bankEmpty": 17.48,
+      "playerEmpty": 0.24,
+      "full": 26.57,
+      "fee": 7.11,
+      "waterStart": 3.95,
+      "cham": 0.36,
+      "short": 1.58
+    },
+    "task": 66.53,
+    "garden": {
+      "total": 11826,
+      "zero": 3686,
+      "avg": 5.28,
+      "five": 1064,
+      "high13": 115,
+      "high17": 3
+    },
+    "dist": {
+      "0": 8.92,
+      "1": 27.98,
+      "2": 35.51,
+      "3": 22.85,
+      "4": 4.51,
+      "5": 0.22
+    }
+  },
+  "matched": {
+    "animals": [
+      {
+        "k": "bear",
+        "name": "焦慮小熊",
+        "perGame": 1.227,
+        "rate": 76.02,
+        "win": 22.72,
+        "ability": 0.5,
+        "at": 7.98,
+        "wis": 25.67,
+        "double": 103,
+        "doubleWin": 13.11
+      },
+      {
+        "k": "cham",
+        "name": "悲傷變色龍",
+        "perGame": 0.918,
+        "rate": 54.68,
+        "win": 32.35,
+        "ability": 0.42,
+        "at": 9.29,
+        "wis": 30.07,
+        "double": 55,
+        "doubleWin": 29.09
+      },
+      {
+        "k": "squirrel",
+        "name": "憂鬱松鼠",
+        "perGame": 1.255,
+        "rate": 76.06,
+        "win": 33.93,
+        "ability": 2.31,
+        "at": 9.06,
+        "wis": 29.64,
+        "double": 109,
+        "doubleWin": 41.28
+      },
+      {
+        "k": "elephant",
+        "name": "憤怒大象",
+        "perGame": 0.178,
+        "rate": 53.29,
+        "win": 57.87,
+        "ability": 3,
+        "at": 10.76,
+        "wis": 85.39,
+        "double": 0,
+        "doubleWin": null
+      },
+      {
+        "k": "rabbit",
+        "name": "過動兔子",
+        "perGame": 0.52,
+        "rate": 80.5,
+        "win": 22.3,
+        "ability": 3.55,
+        "at": 6.55,
+        "wis": 32.12,
+        "double": 14,
+        "doubleWin": 28.57
+      },
+      {
+        "k": "skunk",
+        "name": "害羞臭鼬",
+        "perGame": 0.427,
+        "rate": 65.39,
+        "win": 19.04,
+        "ability": 0.03,
+        "at": 10.08,
+        "wis": 29.51,
+        "double": 12,
+        "doubleWin": 20.83
+      },
+      {
+        "k": "hedge",
+        "name": "健忘刺蝟",
+        "perGame": 0.5,
+        "rate": 79.11,
+        "win": 23.39,
+        "ability": 0.8,
+        "at": 8.14,
+        "wis": 35.8,
+        "double": 12,
+        "doubleWin": 12.5
+      },
+      {
+        "k": "owl",
+        "name": "煩惱貓頭鷹",
+        "perGame": 0.568,
+        "rate": 82.32,
+        "win": 15.97,
+        "ability": 1.45,
+        "at": 7.84,
+        "wis": 27.64,
+        "double": 16,
+        "doubleWin": 21.88
+      },
+      {
+        "k": "deer",
+        "name": "膽小馴鹿",
+        "perGame": 0.468,
+        "rate": 70.06,
+        "win": 26.84,
+        "ability": 1.46,
+        "at": 9.62,
+        "wis": 28.21,
+        "double": 1,
+        "doubleWin": 50
+      },
+      {
+        "k": "otter",
+        "name": "忌妒水獺",
+        "perGame": 0.47,
+        "rate": 69.84,
+        "win": 28.76,
+        "ability": 4.21,
+        "at": 9.36,
+        "wis": 40.21,
+        "double": 7,
+        "doubleWin": 92.86
+      },
+      {
+        "k": "fox",
+        "name": "自卑狐狸",
+        "perGame": 0.505,
+        "rate": 71.53,
+        "win": 36.71,
+        "ability": 3.04,
+        "at": 9.4,
+        "wis": 38.42,
+        "double": 7,
+        "doubleWin": 85.71
+      },
+      {
+        "k": "bird",
+        "name": "孤單小鳥",
+        "perGame": 0.473,
+        "rate": 73.22,
+        "win": 30.17,
+        "ability": 2.55,
+        "at": 9.23,
+        "wis": 37.21,
+        "double": 10,
+        "doubleWin": 60
+      }
+    ],
+    "fields": [
+      {
+        "name": "山神祝福",
+        "visit": 12.44,
+        "move": 32.37,
+        "types": {
+          "mountain": {
+            "n": 5901,
+            "turnPct": 8.71,
+            "fieldPct": 70,
+            "perGame": 5.901
+          },
+          "collect": {
+            "n": 2529,
+            "turnPct": 3.73,
+            "fieldPct": 30,
+            "perGame": 2.529
+          }
+        }
+      },
+      {
+        "name": "快樂小屋",
+        "visit": 5.98,
+        "move": 12.96,
+        "types": {
+          "collect": {
+            "n": 3807,
+            "turnPct": 5.62,
+            "fieldPct": 94.05,
+            "perGame": 3.807
+          },
+          "task": {
+            "n": 241,
+            "turnPct": 0.36,
+            "fieldPct": 5.95,
+            "perGame": 0.241
+          }
+        }
+      },
+      {
+        "name": "五彩溪流",
+        "visit": 13.27,
+        "move": 36.07,
+        "types": {
+          "water": {
+            "n": 4631,
+            "turnPct": 6.84,
+            "fieldPct": 51.53,
+            "perGame": 4.631
+          },
+          "stream": {
+            "n": 2752,
+            "turnPct": 4.06,
+            "fieldPct": 30.62,
+            "perGame": 2.752
+          },
+          "collect": {
+            "n": 1604,
+            "turnPct": 2.37,
+            "fieldPct": 17.85,
+            "perGame": 1.604
+          }
+        }
+      },
+      {
+        "name": "智慧之樹",
+        "visit": 16.92,
+        "move": 44.31,
+        "types": {
+          "collect": {
+            "n": 844,
+            "turnPct": 1.25,
+            "fieldPct": 7.36,
+            "perGame": 0.844
+          },
+          "drawWis": {
+            "n": 10620,
+            "turnPct": 15.68,
+            "fieldPct": 92.64,
+            "perGame": 10.62
+          }
+        }
+      },
+      {
+        "name": "森林小徑",
+        "visit": 16.19,
+        "move": 34.78,
+        "types": {
+          "collect": {
+            "n": 3368,
+            "turnPct": 4.97,
+            "fieldPct": 30.71,
+            "perGame": 3.368
+          },
+          "path": {
+            "n": 7477,
+            "turnPct": 11.04,
+            "fieldPct": 68.18,
+            "perGame": 7.477
+          },
+          "swap": {
+            "n": 122,
+            "turnPct": 0.18,
+            "fieldPct": 1.11,
+            "perGame": 0.122
+          }
+        }
+      },
+      {
+        "name": "動物樂園",
+        "visit": 11.92,
+        "move": 31.9,
+        "types": {
+          "animal": {
+            "n": 7350,
+            "turnPct": 10.85,
+            "fieldPct": 91.03,
+            "perGame": 7.35
+          },
+          "collect": {
+            "n": 724,
+            "turnPct": 1.07,
+            "fieldPct": 8.97,
+            "perGame": 0.724
+          }
+        }
+      },
+      {
+        "name": "月光水潭",
+        "visit": 11.79,
+        "move": 33.34,
+        "types": {
+          "collect": {
+            "n": 1267,
+            "turnPct": 1.87,
+            "fieldPct": 15.87,
+            "perGame": 1.267
+          },
+          "moon": {
+            "n": 4235,
+            "turnPct": 6.25,
+            "fieldPct": 53.04,
+            "perGame": 4.235
+          },
+          "water": {
+            "n": 2483,
+            "turnPct": 3.67,
+            "fieldPct": 31.1,
+            "perGame": 2.483
+          }
+        }
+      },
+      {
+        "name": "秘密花園",
+        "visit": 11.5,
+        "move": 29.62,
+        "types": {
+          "collect": {
+            "n": 1955,
+            "turnPct": 2.89,
+            "fieldPct": 25.1,
+            "perGame": 1.955
+          },
+          "garden": {
+            "n": 5834,
+            "turnPct": 8.61,
+            "fieldPct": 74.9,
+            "perGame": 5.834
+          }
+        }
+      }
+    ],
+    "wis": {
+      "score": 43.9,
+      "water": 15.12,
+      "move": 4.32,
+      "animal": 24.93,
+      "garden": 11.72
+    },
+    "wisPay": 36.66,
+    "wisUse": 91.96,
+    "wisGroups": {
+      "color/water": {
+        "pay": 54.19,
+        "score": 0,
+        "water": 45.81,
+        "move": 0
+      },
+      "symbol/water": {
+        "pay": 62.96,
+        "score": 0,
+        "water": 37.04,
+        "move": 0
+      },
+      "color/move": {
+        "pay": 82.36,
+        "score": 0,
+        "water": 0,
+        "move": 17.64
+      },
+      "move/symbol": {
+        "pay": 89.9,
+        "score": 0,
+        "water": 0,
+        "move": 10.1
+      },
+      "color/score": {
+        "pay": 11.47,
+        "score": 88.53,
+        "water": 0,
+        "move": 0
+      },
+      "score/symbol": {
+        "pay": 17.09,
+        "score": 82.91,
+        "water": 0,
+        "move": 0
+      },
+      "score/water": {
+        "pay": 0,
+        "score": 97.87,
+        "water": 2.13,
+        "move": 0
+      },
+      "move/water": {
+        "pay": 0,
+        "score": 0,
+        "water": 82.12,
+        "move": 17.88
+      },
+      "move/score": {
+        "pay": 0,
+        "score": 100,
+        "water": 0,
+        "move": 0
+      }
+    },
+    "withScore": 91.43,
+    "parts": {
+      "animal": {
+        "perGame": 39.31,
+        "pct": 35.2
+      },
+      "garden": {
+        "perGame": 30.95,
+        "pct": 27.72
+      },
+      "moon": {
+        "perGame": 9.15,
+        "pct": 8.2
+      },
+      "mountain": {
+        "perGame": 10.22,
+        "pct": 9.15
+      },
+      "wisdom": {
+        "perGame": 8.57,
+        "pct": 7.68
+      },
+      "water": {
+        "perGame": 10.71,
+        "pct": 9.59
+      },
+      "fox": {
+        "perGame": 1.54,
+        "pct": 1.38
+      },
+      "bird": {
+        "perGame": 1.21,
+        "pct": 1.08
+      }
+    },
+    "seat": [
+      25.23,
+      25.47,
+      25.47,
+      23.83
+    ],
+    "water": {
+      "bankEmpty": 16.87,
+      "playerEmpty": 0.25,
+      "full": 26.05,
+      "fee": 7.02,
+      "waterStart": 3.93,
+      "cham": 0.39,
+      "short": 1.52
+    },
+    "task": 65.98,
+    "garden": {
+      "total": 5834,
+      "zero": 1820,
+      "avg": 5.3,
+      "five": 526,
+      "high13": 61,
+      "high17": 3
+    },
+    "dist": {
+      "0": 8.45,
+      "1": 27.77,
+      "2": 36.02,
+      "3": 23.25,
+      "4": 4.35,
+      "5": 0.15
+    }
+  },
+  "paired": {
+    "rounds": {
+      "delta": -0.648,
+      "ci95": [
+        -0.7786245396124825,
+        -0.5173754603875176
+      ]
+    },
+    "animal": {
+      "delta": 0.678,
+      "ci95": [
+        0.5540937690252086,
+        0.8019062309747915
+      ]
+    },
+    "score": {
+      "delta": 0.3405,
+      "ci95": [
+        0.16307197000161422,
+        0.5179280299983858
+      ]
+    },
+    "wis": {
+      "delta": 0.645,
+      "ci95": [
+        0.5003377682697062,
+        0.7896622317302938
+      ]
+    },
+    "spread": {
+      "delta": -0.566,
+      "ci95": [
+        -0.8480938212899143,
+        -0.28390617871008567
+      ]
+    },
+    "garden": {
+      "delta": -0.129,
+      "ci95": [
+        -0.8403699535355625,
+        0.5823699535355625
+      ]
+    },
+    "noAnimal": {
+      "delta": -0.172,
+      "ci95": [
+        -0.21529324956805812,
+        -0.12870675043194185
+      ]
+    }
+  }
+}
