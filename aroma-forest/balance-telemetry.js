@@ -29,7 +29,7 @@ function balanceBatch(n,offset=0,seed=2026120901){
     let c=R.cards[a.id],d=cards[a.id];c.complete++;c[a.source==="market"?"publicDone":"privateDone"]++;c.round+=g.round;c.real+=a.plan.filter(t=>t.k==="real").length;c.wis+=a.plan.filter(t=>t.k==="wis").length;c.cham+=a.plan.filter(t=>t.k==="cham").length;
     if(a.source==="market")c.publicWait+=(g.turns-seenPublic.get(a.id))/4;else {c.privateWait+=(g.turns-seenPrivate.get(a.id))/4;R.resources.taskComplete++}
     cardEvents.push({id:a.id,p:j,turn:g.turns,source:a.source});if(first===null)first=g.round;if(ps.first===null)ps.first=g.round;
-    if(d.t==="squirrel")R.ability.squirrel+=Math.min(3,bank0+fee(g,pos));if(d.t==="elephant")R.ability.elephant+=Math.min(3,g.pool.length+a.plan.filter(t=>t.k==="real").length);
+    if(d.t==="squirrel")R.ability.squirrel+=Math.min(3,bank0+a.plan.filter(t=>t.k==="cham").length);if(d.t==="elephant")R.ability.elephant+=Math.min(3,g.pool.length+a.plan.filter(t=>t.k==="real").length);
    }
    if(k==="garden"){let z=R.garden[a.typ<0?3:a.typ][a.n];z.n++;z.points+=a.pts;for(let t of a.plan)z[t.k]++}
    if(k==="wis"){useW(a.id,a.effect);ps.wisdom++}
@@ -47,8 +47,8 @@ function balanceBatch(n,offset=0,seed=2026120901){
    let waterCost=f+(k==="task"||k==="stream"||k==="moon"?1:0)+(a.plan||[]).filter(t=>t.k==="cham").length;
    R.resources.waterPaid+=waterCost-f;R.resources.waterGained+=Math.max(0,p.water-w0+waterCost);
    if((k==="water"||k==="wis"&&a.effect==="water")&&p.water-w0+waterCost===0)R.resources.zeroWaterGain++;
-   let real=(a.plan||[]).filter(t=>t.k==="real").length;R.resources.aromaGained+=Math.max(0,p.bag.length-b0+real+(k==="swap"?a.ids.length:0));
-   if(k==="end"&&!g.acted&&g.stats.skip>0){} // final skips read directly from engine
+   let real=(a.plan||[]).filter(t=>t.k==="real").length;R.resources.aromaGained+=Math.max(0,p.bag.length-b0+real+(k==="swap"?a.ids.length:0));if(count(p,"bear")&&b0<=4&&p.bag.length>4)R.ability.bear++;
+   // final skips read directly from engine
    if(before===null&&g.endAt!==null)trig={round:g.round,player:j,score:p.score,action:k};
    observe();
   }
