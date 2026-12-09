@@ -1,0 +1,4328 @@
+{
+  "rules": "v0.3; score >25; dual-attribute wisdom; original chameleon; 2 aroma and 2 water; 4 Expert 1.0 optimized",
+  "seed": 2026120901,
+  "overall": {
+    "games": 2000,
+    "turns": 136008,
+    "decisions": 428265,
+    "choices": 1764711,
+    "ms": 1395853,
+    "roundMean": 17.001,
+    "roundMin": 12,
+    "roundMax": 22,
+    "roundP10": 15,
+    "roundMedian": 17,
+    "roundP90": 19,
+    "score": 27.949625,
+    "winner": 31.898,
+    "loser": 24.0525,
+    "spread": 7.8455,
+    "scoreMin": 12,
+    "scoreMax": 46,
+    "ties": 247,
+    "animalPerPlayer": 1.86725,
+    "animalDist": {
+      "0": 714,
+      "1": 2238,
+      "2": 2841,
+      "3": 1828,
+      "4": 361,
+      "5": 18
+    },
+    "first": 2.5665,
+    "firstPersonal": 5.481334065330771,
+    "endWater": 4.85375,
+    "endBag": 1.027625,
+    "endHand": 0.210125,
+    "trigger": {
+      "mountain": 139,
+      "garden": 931,
+      "animal": 404,
+      "moon": 367,
+      "wis": 159
+    },
+    "triggerMean": 27.473,
+    "seatWins": [
+      473.3333333333333,
+      542.5,
+      502.66666666666663,
+      481.4999999999999
+    ],
+    "seatScores": [
+      55556,
+      56103,
+      55934,
+      56004
+    ],
+    "roundDist": {
+      "12": 4,
+      "13": 24,
+      "14": 69,
+      "15": 208,
+      "16": 414,
+      "17": 546,
+      "18": 434,
+      "19": 202,
+      "20": 83,
+      "21": 12,
+      "22": 4
+    }
+  },
+  "fields": [
+    {
+      "moves": 16933,
+      "actions": 16878,
+      "collect": 5043,
+      "opportunities": 52489,
+      "fee": 604,
+      "score": 20412,
+      "types": {
+        "mountain": 11835,
+        "collect": 5043
+      },
+      "available": {
+        "collect": 10949,
+        "mountain": 16878
+      },
+      "name": "山神祝福"
+    },
+    {
+      "moves": 8152,
+      "actions": 8025,
+      "collect": 7547,
+      "opportunities": 63604,
+      "fee": 13,
+      "score": 0,
+      "types": {
+        "collect": 7547,
+        "task": 478
+      },
+      "available": {
+        "collect": 7833,
+        "task": 7988
+      },
+      "name": "快樂小屋"
+    },
+    {
+      "moves": 18205,
+      "actions": 18156,
+      "collect": 3246,
+      "opportunities": 50103,
+      "fee": 658,
+      "score": 0,
+      "types": {
+        "water": 9354,
+        "stream": 5556,
+        "collect": 3246
+      },
+      "available": {
+        "collect": 16539,
+        "stream": 18039,
+        "water": 16320
+      },
+      "name": "五彩溪流"
+    },
+    {
+      "moves": 23011,
+      "actions": 22982,
+      "collect": 1708,
+      "opportunities": 51850,
+      "fee": 4303,
+      "score": 0,
+      "types": {
+        "collect": 1708,
+        "drawWis": 21274
+      },
+      "available": {
+        "collect": 20770,
+        "drawWis": 22982
+      },
+      "name": "智慧之樹"
+    },
+    {
+      "moves": 22325,
+      "actions": 22114,
+      "collect": 6735,
+      "opportunities": 64055,
+      "fee": 172,
+      "score": 0,
+      "types": {
+        "collect": 6735,
+        "path": 15133,
+        "swap": 246
+      },
+      "available": {
+        "collect": 20377,
+        "path": 22112,
+        "swap": 20653
+      },
+      "name": "森林小徑"
+    },
+    {
+      "moves": 15958,
+      "actions": 16059,
+      "collect": 1439,
+      "opportunities": 50499,
+      "fee": 4474,
+      "score": 76377,
+      "types": {
+        "animal": 14620,
+        "collect": 1439
+      },
+      "available": {
+        "collect": 13605,
+        "animal": 14775
+      },
+      "name": "動物樂園"
+    },
+    {
+      "moves": 16014,
+      "actions": 16100,
+      "collect": 2508,
+      "opportunities": 47716,
+      "fee": 1321,
+      "score": 18503,
+      "types": {
+        "collect": 2508,
+        "moon": 8561,
+        "water": 5031
+      },
+      "available": {
+        "collect": 14780,
+        "moon": 15924,
+        "water": 12687
+      },
+      "name": "月光水潭"
+    },
+    {
+      "moves": 15410,
+      "actions": 15694,
+      "collect": 3868,
+      "opportunities": 51846,
+      "fee": 2681,
+      "score": 62459,
+      "types": {
+        "collect": 3868,
+        "garden": 11826
+      },
+      "available": {
+        "collect": 14739,
+        "garden": 15694
+      },
+      "name": "秘密花園"
+    }
+  ],
+  "actions": {
+    "move": 136008,
+    "water": 14385,
+    "end": 136008,
+    "collect": 32094,
+    "animal": 14938,
+    "drawWis": 21274,
+    "wis": 12390,
+    "mountain": 11835,
+    "moon": 8561,
+    "stream": 5556,
+    "discard": 5934,
+    "path": 15133,
+    "garden": 11826,
+    "choose": 1599,
+    "swap": 246,
+    "task": 478
+  },
+  "animals": {
+    "bear": {
+      "name": "焦慮小熊",
+      "copies": 5,
+      "points": 4,
+      "cost": 2,
+      "public": 3153,
+      "private": 78,
+      "complete": 2463,
+      "publicDone": 2410,
+      "privateDone": 53,
+      "win": 518.3333333333333,
+      "round": 19669,
+      "score": 68079,
+      "remaining": 22582,
+      "real": 4189,
+      "wis": 654,
+      "cham": 83,
+      "owners": 2463,
+      "ownerWins": 518.3333333333333,
+      "opportunities": 2847,
+      "availableRounds": 49682,
+      "publicWait": 8378.5,
+      "privateWait": 162,
+      "uniqueOwners": 2246,
+      "uniqueWin": 488.99999999999994,
+      "nonWin": 1510.9999999999995,
+      "meanOwnerScore": 27.722617987533393,
+      "meanNonOwnerScore": 28.038234271810914,
+      "double": 213,
+      "doubleWins": 28.833333333333336
+    },
+    "cham": {
+      "name": "悲傷變色龍",
+      "copies": 5,
+      "points": 7,
+      "cost": 3,
+      "public": 3246,
+      "private": 78,
+      "complete": 1771,
+      "publicDone": 1746,
+      "privateDone": 25,
+      "win": 557.0833333333333,
+      "round": 16751,
+      "score": 50959,
+      "remaining": 13309,
+      "real": 4747,
+      "wis": 566,
+      "cham": 0,
+      "owners": 1771,
+      "ownerWins": 557.0833333333333,
+      "opportunities": 1770,
+      "availableRounds": 86937,
+      "publicWait": 9641.25,
+      "privateWait": 72,
+      "uniqueOwners": 1665,
+      "uniqueWin": 521.75,
+      "nonWin": 1478.2499999999995,
+      "meanOwnerScore": 28.724924924924924,
+      "meanNonOwnerScore": 27.74585635359116,
+      "double": 105,
+      "doubleWins": 35.33333333333333
+    },
+    "squirrel": {
+      "name": "憂鬱松鼠",
+      "copies": 5,
+      "points": 6,
+      "cost": 3,
+      "public": 3203,
+      "private": 59,
+      "complete": 2512,
+      "publicDone": 2468,
+      "privateDone": 44,
+      "win": 883.0833333333333,
+      "round": 22753,
+      "score": 73175,
+      "remaining": 20003,
+      "real": 6556,
+      "wis": 744,
+      "cham": 236,
+      "owners": 2512,
+      "ownerWins": 883.0833333333333,
+      "opportunities": 3114,
+      "availableRounds": 60553,
+      "publicWait": 10743.25,
+      "privateWait": 98,
+      "uniqueOwners": 2284,
+      "uniqueWin": 785.0833333333334,
+      "nonWin": 1214.9166666666663,
+      "meanOwnerScore": 29.046409807355516,
+      "meanNonOwnerScore": 27.511371588523442,
+      "double": 225,
+      "doubleWins": 97
+    },
+    "elephant": {
+      "name": "憤怒大象",
+      "copies": 1,
+      "points": 10,
+      "cost": 5,
+      "public": 652,
+      "private": 9,
+      "complete": 340,
+      "publicDone": 339,
+      "privateDone": 1,
+      "win": 198,
+      "round": 3710,
+      "score": 10512,
+      "remaining": 1915,
+      "real": 1365,
+      "wis": 295,
+      "cham": 40,
+      "owners": 340,
+      "ownerWins": 198,
+      "opportunities": 351,
+      "availableRounds": 20683,
+      "publicWait": 2452,
+      "privateWait": 0,
+      "uniqueOwners": 340,
+      "uniqueWin": 198,
+      "nonWin": 1801.999999999999,
+      "meanOwnerScore": 30.91764705882353,
+      "meanNonOwnerScore": 27.81788511749347,
+      "double": 0,
+      "doubleWins": 0
+    },
+    "rabbit": {
+      "name": "過動兔子",
+      "copies": 2,
+      "points": 4,
+      "cost": 3,
+      "public": 1258,
+      "private": 39,
+      "complete": 1066,
+      "publicDone": 1030,
+      "privateDone": 36,
+      "win": 237.66666666666663,
+      "round": 7146,
+      "score": 29875,
+      "remaining": 11178,
+      "real": 2851,
+      "wis": 347,
+      "cham": 0,
+      "owners": 1066,
+      "ownerWins": 237.66666666666663,
+      "opportunities": 1230,
+      "availableRounds": 12488,
+      "publicWait": 2084.75,
+      "privateWait": 40,
+      "uniqueOwners": 1038,
+      "uniqueWin": 233.16666666666666,
+      "nonWin": 1766.8333333333326,
+      "meanOwnerScore": 28.051059730250483,
+      "meanNonOwnerScore": 27.934501580005744,
+      "double": 28,
+      "doubleWins": 4.5
+    },
+    "skunk": {
+      "name": "害羞臭鼬",
+      "copies": 2,
+      "points": 5,
+      "cost": 3,
+      "public": 1271,
+      "private": 33,
+      "complete": 847,
+      "publicDone": 823,
+      "privateDone": 24,
+      "win": 169.66666666666666,
+      "round": 8585,
+      "score": 23397,
+      "remaining": 5960,
+      "real": 2291,
+      "wis": 250,
+      "cham": 0,
+      "owners": 847,
+      "ownerWins": 169.66666666666666,
+      "opportunities": 1665,
+      "availableRounds": 31310,
+      "publicWait": 4514.75,
+      "privateWait": 45,
+      "uniqueOwners": 828,
+      "uniqueWin": 164.16666666666669,
+      "nonWin": 1835.8333333333326,
+      "meanOwnerScore": 27.595410628019323,
+      "meanNonOwnerScore": 27.99051868377022,
+      "double": 19,
+      "doubleWins": 5.5
+    },
+    "hedge": {
+      "name": "健忘刺蝟",
+      "copies": 2,
+      "points": 5,
+      "cost": 3,
+      "public": 1262,
+      "private": 28,
+      "complete": 1029,
+      "publicDone": 1006,
+      "privateDone": 23,
+      "win": 238.83333333333331,
+      "round": 8033,
+      "score": 28854,
+      "remaining": 9624,
+      "real": 2733,
+      "wis": 354,
+      "cham": 0,
+      "owners": 1029,
+      "ownerWins": 238.83333333333331,
+      "opportunities": 1221,
+      "availableRounds": 17316,
+      "publicWait": 3023,
+      "privateWait": 30,
+      "uniqueOwners": 1003,
+      "uniqueWin": 236.33333333333337,
+      "nonWin": 1763.666666666666,
+      "meanOwnerScore": 28.04187437686939,
+      "meanNonOwnerScore": 27.93640131484922,
+      "double": 26,
+      "doubleWins": 2.5
+    },
+    "owl": {
+      "name": "煩惱貓頭鷹",
+      "copies": 2,
+      "points": 5,
+      "cost": 3,
+      "public": 1301,
+      "private": 33,
+      "complete": 1092,
+      "publicDone": 1063,
+      "privateDone": 29,
+      "win": 194.66666666666669,
+      "round": 8646,
+      "score": 30005,
+      "remaining": 10037,
+      "real": 2966,
+      "wis": 310,
+      "cham": 0,
+      "owners": 1092,
+      "ownerWins": 194.66666666666669,
+      "opportunities": 1512,
+      "availableRounds": 15642,
+      "publicWait": 2915,
+      "privateWait": 43,
+      "uniqueOwners": 1062,
+      "uniqueWin": 188.16666666666669,
+      "nonWin": 1811.8333333333323,
+      "meanOwnerScore": 27.466101694915253,
+      "meanNonOwnerScore": 28.02363793600461,
+      "double": 30,
+      "doubleWins": 6.5
+    },
+    "deer": {
+      "name": "膽小馴鹿",
+      "copies": 2,
+      "points": 5,
+      "cost": 3,
+      "public": 1312,
+      "private": 38,
+      "complete": 929,
+      "publicDone": 898,
+      "privateDone": 31,
+      "win": 252.08333333333331,
+      "round": 8991,
+      "score": 26403,
+      "remaining": 6789,
+      "real": 2510,
+      "wis": 277,
+      "cham": 0,
+      "owners": 929,
+      "ownerWins": 252.08333333333331,
+      "opportunities": 1584,
+      "availableRounds": 29939,
+      "publicWait": 4567.75,
+      "privateWait": 61,
+      "uniqueOwners": 920,
+      "uniqueWin": 249.33333333333331,
+      "nonWin": 1750.6666666666658,
+      "meanOwnerScore": 28.403260869565216,
+      "meanNonOwnerScore": 27.890677966101695,
+      "double": 9,
+      "doubleWins": 2.75
+    },
+    "otter": {
+      "name": "忌妒水獺",
+      "copies": 2,
+      "points": 4,
+      "cost": 3,
+      "public": 1337,
+      "private": 29,
+      "complete": 954,
+      "publicDone": 938,
+      "privateDone": 16,
+      "win": 270.4166666666667,
+      "round": 8708,
+      "score": 27859,
+      "remaining": 7905,
+      "real": 2463,
+      "wis": 399,
+      "cham": 0,
+      "owners": 954,
+      "ownerWins": 270.4166666666667,
+      "opportunities": 1067,
+      "availableRounds": 27597,
+      "publicWait": 4226.5,
+      "privateWait": 39,
+      "uniqueOwners": 935,
+      "uniqueWin": 255.41666666666669,
+      "nonWin": 1744.5833333333326,
+      "meanOwnerScore": 29.07379679144385,
+      "meanNonOwnerScore": 27.80084925690021,
+      "double": 19,
+      "doubleWins": 15
+    },
+    "fox": {
+      "name": "自卑狐狸",
+      "copies": 2,
+      "points": 5,
+      "cost": 3,
+      "public": 1360,
+      "private": 31,
+      "complete": 1008,
+      "publicDone": 987,
+      "privateDone": 21,
+      "win": 383,
+      "round": 9862,
+      "score": 30090,
+      "remaining": 7528,
+      "real": 2621,
+      "wis": 403,
+      "cham": 0,
+      "owners": 1008,
+      "ownerWins": 383,
+      "opportunities": 1198,
+      "availableRounds": 30509,
+      "publicWait": 5022.5,
+      "privateWait": 35,
+      "uniqueOwners": 990,
+      "uniqueWin": 370,
+      "nonWin": 1629.999999999999,
+      "meanOwnerScore": 29.786868686868686,
+      "meanNonOwnerScore": 27.690156918687588,
+      "double": 18,
+      "doubleWins": 13
+    },
+    "bird": {
+      "name": "孤單小鳥",
+      "copies": 2,
+      "points": 5,
+      "cost": 3,
+      "public": 1265,
+      "private": 23,
+      "complete": 927,
+      "publicDone": 912,
+      "privateDone": 15,
+      "win": 295.83333333333337,
+      "round": 8533,
+      "score": 27111,
+      "remaining": 7385,
+      "real": 2451,
+      "wis": 330,
+      "cham": 0,
+      "owners": 927,
+      "ownerWins": 295.83333333333337,
+      "opportunities": 1020,
+      "availableRounds": 25368,
+      "publicWait": 4061,
+      "privateWait": 47,
+      "uniqueOwners": 907,
+      "uniqueWin": 284.3333333333333,
+      "nonWin": 1715.6666666666658,
+      "meanOwnerScore": 29.178610804851157,
+      "meanNonOwnerScore": 27.79247145072607,
+      "double": 20,
+      "doubleWins": 11.5
+    }
+  },
+  "individualCards": [
+    {
+      "id": 0,
+      "t": "bear",
+      "r": [
+        "c0",
+        "c0"
+      ],
+      "p": 4,
+      "name": "焦慮小熊",
+      "public": 630,
+      "private": 20,
+      "complete": 488,
+      "publicDone": 477,
+      "privateDone": 11,
+      "win": 111.91666666666666,
+      "round": 3855,
+      "score": 13451,
+      "remaining": 4497,
+      "real": 825,
+      "wis": 131,
+      "cham": 20,
+      "owners": 488,
+      "ownerWins": 111.91666666666666,
+      "opportunities": 576,
+      "availableRounds": 10007,
+      "publicWait": 1651,
+      "privateWait": 45
+    },
+    {
+      "id": 1,
+      "t": "cham",
+      "r": [
+        "c0",
+        "c0",
+        "c0"
+      ],
+      "p": 7,
+      "name": "悲傷變色龍",
+      "public": 640,
+      "private": 16,
+      "complete": 352,
+      "publicDone": 347,
+      "privateDone": 5,
+      "win": 110.66666666666666,
+      "round": 3281,
+      "score": 10110,
+      "remaining": 2697,
+      "real": 953,
+      "wis": 103,
+      "cham": 0,
+      "owners": 352,
+      "ownerWins": 110.66666666666666,
+      "opportunities": 354,
+      "availableRounds": 17188,
+      "publicWait": 1936.75,
+      "privateWait": 11
+    },
+    {
+      "id": 2,
+      "t": "bear",
+      "r": [
+        "c1",
+        "c1"
+      ],
+      "p": 4,
+      "name": "焦慮小熊",
+      "public": 603,
+      "private": 17,
+      "complete": 472,
+      "publicDone": 457,
+      "privateDone": 15,
+      "win": 91,
+      "round": 3871,
+      "score": 12959,
+      "remaining": 4208,
+      "real": 811,
+      "wis": 119,
+      "cham": 14,
+      "owners": 472,
+      "ownerWins": 91,
+      "opportunities": 526,
+      "availableRounds": 9513,
+      "publicWait": 1550.5,
+      "privateWait": 30
+    },
+    {
+      "id": 3,
+      "t": "cham",
+      "r": [
+        "c1",
+        "c1",
+        "c1"
+      ],
+      "p": 7,
+      "name": "悲傷變色龍",
+      "public": 665,
+      "private": 13,
+      "complete": 363,
+      "publicDone": 358,
+      "privateDone": 5,
+      "win": 120,
+      "round": 3438,
+      "score": 10459,
+      "remaining": 2724,
+      "real": 976,
+      "wis": 113,
+      "cham": 0,
+      "owners": 363,
+      "ownerWins": 120,
+      "opportunities": 362,
+      "availableRounds": 17265,
+      "publicWait": 1958.5,
+      "privateWait": 1
+    },
+    {
+      "id": 4,
+      "t": "bear",
+      "r": [
+        "c2",
+        "c2"
+      ],
+      "p": 4,
+      "name": "焦慮小熊",
+      "public": 629,
+      "private": 11,
+      "complete": 494,
+      "publicDone": 486,
+      "privateDone": 8,
+      "win": 98.33333333333333,
+      "round": 3917,
+      "score": 13717,
+      "remaining": 4562,
+      "real": 849,
+      "wis": 121,
+      "cham": 18,
+      "owners": 494,
+      "ownerWins": 98.33333333333333,
+      "opportunities": 563,
+      "availableRounds": 9887,
+      "publicWait": 1728.75,
+      "privateWait": 16
+    },
+    {
+      "id": 5,
+      "t": "cham",
+      "r": [
+        "c2",
+        "c2",
+        "c2"
+      ],
+      "p": 7,
+      "name": "悲傷變色龍",
+      "public": 651,
+      "private": 15,
+      "complete": 357,
+      "publicDone": 354,
+      "privateDone": 3,
+      "win": 101.66666666666666,
+      "round": 3386,
+      "score": 10181,
+      "remaining": 2665,
+      "real": 952,
+      "wis": 119,
+      "cham": 0,
+      "owners": 357,
+      "ownerWins": 101.66666666666666,
+      "opportunities": 358,
+      "availableRounds": 17520,
+      "publicWait": 1930.25,
+      "privateWait": 14
+    },
+    {
+      "id": 6,
+      "t": "bear",
+      "r": [
+        "c3",
+        "c3"
+      ],
+      "p": 4,
+      "name": "焦慮小熊",
+      "public": 643,
+      "private": 17,
+      "complete": 501,
+      "publicDone": 491,
+      "privateDone": 10,
+      "win": 110.58333333333333,
+      "round": 4086,
+      "score": 13896,
+      "remaining": 4497,
+      "real": 848,
+      "wis": 143,
+      "cham": 11,
+      "owners": 501,
+      "ownerWins": 110.58333333333333,
+      "opportunities": 580,
+      "availableRounds": 10214,
+      "publicWait": 1790.25,
+      "privateWait": 26
+    },
+    {
+      "id": 7,
+      "t": "cham",
+      "r": [
+        "c3",
+        "c3",
+        "c3"
+      ],
+      "p": 7,
+      "name": "悲傷變色龍",
+      "public": 655,
+      "private": 15,
+      "complete": 353,
+      "publicDone": 346,
+      "privateDone": 7,
+      "win": 117.08333333333333,
+      "round": 3338,
+      "score": 10186,
+      "remaining": 2656,
+      "real": 937,
+      "wis": 122,
+      "cham": 0,
+      "owners": 353,
+      "ownerWins": 117.08333333333333,
+      "opportunities": 348,
+      "availableRounds": 18096,
+      "publicWait": 1896,
+      "privateWait": 34
+    },
+    {
+      "id": 8,
+      "t": "bear",
+      "r": [
+        "c4",
+        "c4"
+      ],
+      "p": 4,
+      "name": "焦慮小熊",
+      "public": 648,
+      "private": 13,
+      "complete": 508,
+      "publicDone": 499,
+      "privateDone": 9,
+      "win": 106.5,
+      "round": 3940,
+      "score": 14056,
+      "remaining": 4818,
+      "real": 856,
+      "wis": 140,
+      "cham": 20,
+      "owners": 508,
+      "ownerWins": 106.5,
+      "opportunities": 602,
+      "availableRounds": 10061,
+      "publicWait": 1658,
+      "privateWait": 45
+    },
+    {
+      "id": 9,
+      "t": "cham",
+      "r": [
+        "c4",
+        "c4",
+        "c4"
+      ],
+      "p": 7,
+      "name": "悲傷變色龍",
+      "public": 635,
+      "private": 19,
+      "complete": 346,
+      "publicDone": 341,
+      "privateDone": 5,
+      "win": 107.66666666666667,
+      "round": 3308,
+      "score": 10023,
+      "remaining": 2567,
+      "real": 929,
+      "wis": 109,
+      "cham": 0,
+      "owners": 346,
+      "ownerWins": 107.66666666666667,
+      "opportunities": 348,
+      "availableRounds": 16868,
+      "publicWait": 1919.75,
+      "privateWait": 12
+    },
+    {
+      "id": 10,
+      "t": "squirrel",
+      "r": [
+        "c3",
+        "c4",
+        "c0"
+      ],
+      "p": 6,
+      "name": "憂鬱松鼠",
+      "public": 639,
+      "private": 13,
+      "complete": 493,
+      "publicDone": 486,
+      "privateDone": 7,
+      "win": 177.83333333333334,
+      "round": 4381,
+      "score": 14376,
+      "remaining": 3988,
+      "real": 1275,
+      "wis": 161,
+      "cham": 43,
+      "owners": 493,
+      "ownerWins": 177.83333333333334,
+      "opportunities": 611,
+      "availableRounds": 12242,
+      "publicWait": 2091,
+      "privateWait": 10
+    },
+    {
+      "id": 11,
+      "t": "squirrel",
+      "r": [
+        "c3",
+        "c1",
+        "c0"
+      ],
+      "p": 6,
+      "name": "憂鬱松鼠",
+      "public": 634,
+      "private": 12,
+      "complete": 503,
+      "publicDone": 492,
+      "privateDone": 11,
+      "win": 163.91666666666669,
+      "round": 4646,
+      "score": 14560,
+      "remaining": 3891,
+      "real": 1298,
+      "wis": 154,
+      "cham": 57,
+      "owners": 503,
+      "ownerWins": 163.91666666666669,
+      "opportunities": 618,
+      "availableRounds": 11826,
+      "publicWait": 2178,
+      "privateWait": 29
+    },
+    {
+      "id": 12,
+      "t": "squirrel",
+      "r": [
+        "c0",
+        "c1",
+        "c2"
+      ],
+      "p": 6,
+      "name": "憂鬱松鼠",
+      "public": 643,
+      "private": 8,
+      "complete": 516,
+      "publicDone": 511,
+      "privateDone": 5,
+      "win": 183.33333333333331,
+      "round": 4705,
+      "score": 15057,
+      "remaining": 4087,
+      "real": 1338,
+      "wis": 154,
+      "cham": 56,
+      "owners": 516,
+      "ownerWins": 183.33333333333331,
+      "opportunities": 646,
+      "availableRounds": 11618,
+      "publicWait": 2185.25,
+      "privateWait": 23
+    },
+    {
+      "id": 13,
+      "t": "squirrel",
+      "r": [
+        "c1",
+        "c4",
+        "c2"
+      ],
+      "p": 6,
+      "name": "憂鬱松鼠",
+      "public": 642,
+      "private": 12,
+      "complete": 504,
+      "publicDone": 493,
+      "privateDone": 11,
+      "win": 188.08333333333331,
+      "round": 4437,
+      "score": 14701,
+      "remaining": 4138,
+      "real": 1341,
+      "wis": 134,
+      "cham": 37,
+      "owners": 504,
+      "ownerWins": 188.08333333333331,
+      "opportunities": 615,
+      "availableRounds": 12233,
+      "publicWait": 2089,
+      "privateWait": 16
+    },
+    {
+      "id": 14,
+      "t": "squirrel",
+      "r": [
+        "c3",
+        "c4",
+        "c2"
+      ],
+      "p": 6,
+      "name": "憂鬱松鼠",
+      "public": 645,
+      "private": 14,
+      "complete": 496,
+      "publicDone": 486,
+      "privateDone": 10,
+      "win": 169.91666666666669,
+      "round": 4584,
+      "score": 14481,
+      "remaining": 3899,
+      "real": 1304,
+      "wis": 141,
+      "cham": 43,
+      "owners": 496,
+      "ownerWins": 169.91666666666669,
+      "opportunities": 624,
+      "availableRounds": 12634,
+      "publicWait": 2200,
+      "privateWait": 20
+    },
+    {
+      "id": 15,
+      "t": "elephant",
+      "r": [
+        "c0",
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "p": 10,
+      "name": "憤怒大象",
+      "public": 652,
+      "private": 9,
+      "complete": 340,
+      "publicDone": 339,
+      "privateDone": 1,
+      "win": 198,
+      "round": 3710,
+      "score": 10512,
+      "remaining": 1915,
+      "real": 1365,
+      "wis": 295,
+      "cham": 40,
+      "owners": 340,
+      "ownerWins": 198,
+      "opportunities": 351,
+      "availableRounds": 20683,
+      "publicWait": 2452,
+      "privateWait": 0
+    },
+    {
+      "id": 16,
+      "t": "rabbit",
+      "r": [
+        "s0",
+        "s1",
+        "s2"
+      ],
+      "p": 4,
+      "name": "過動兔子",
+      "public": 615,
+      "private": 18,
+      "complete": 518,
+      "publicDone": 503,
+      "privateDone": 15,
+      "win": 114.83333333333331,
+      "round": 3573,
+      "score": 14586,
+      "remaining": 5347,
+      "real": 1372,
+      "wis": 182,
+      "cham": 0,
+      "owners": 518,
+      "ownerWins": 114.83333333333331,
+      "opportunities": 615,
+      "availableRounds": 6197,
+      "publicWait": 1040.75,
+      "privateWait": 11
+    },
+    {
+      "id": 17,
+      "t": "rabbit",
+      "r": [
+        "s0",
+        "s1",
+        "s2"
+      ],
+      "p": 4,
+      "name": "過動兔子",
+      "public": 643,
+      "private": 21,
+      "complete": 548,
+      "publicDone": 527,
+      "privateDone": 21,
+      "win": 122.83333333333333,
+      "round": 3573,
+      "score": 15289,
+      "remaining": 5831,
+      "real": 1479,
+      "wis": 165,
+      "cham": 0,
+      "owners": 548,
+      "ownerWins": 122.83333333333333,
+      "opportunities": 615,
+      "availableRounds": 6291,
+      "publicWait": 1044,
+      "privateWait": 29
+    },
+    {
+      "id": 18,
+      "t": "skunk",
+      "r": [
+        "s0",
+        "s2",
+        "s2"
+      ],
+      "p": 5,
+      "name": "害羞臭鼬",
+      "public": 611,
+      "private": 17,
+      "complete": 407,
+      "publicDone": 392,
+      "privateDone": 15,
+      "win": 80.66666666666666,
+      "round": 4218,
+      "score": 11183,
+      "remaining": 2764,
+      "real": 1087,
+      "wis": 134,
+      "cham": 0,
+      "owners": 407,
+      "ownerWins": 80.66666666666666,
+      "opportunities": 819,
+      "availableRounds": 14713,
+      "publicWait": 2135.5,
+      "privateWait": 28
+    },
+    {
+      "id": 19,
+      "t": "skunk",
+      "r": [
+        "s0",
+        "s2",
+        "s2"
+      ],
+      "p": 5,
+      "name": "害羞臭鼬",
+      "public": 660,
+      "private": 16,
+      "complete": 440,
+      "publicDone": 431,
+      "privateDone": 9,
+      "win": 89,
+      "round": 4367,
+      "score": 12214,
+      "remaining": 3196,
+      "real": 1204,
+      "wis": 116,
+      "cham": 0,
+      "owners": 440,
+      "ownerWins": 89,
+      "opportunities": 846,
+      "availableRounds": 16597,
+      "publicWait": 2379.25,
+      "privateWait": 17
+    },
+    {
+      "id": 20,
+      "t": "hedge",
+      "r": [
+        "s0",
+        "s0",
+        "s2"
+      ],
+      "p": 5,
+      "name": "健忘刺蝟",
+      "public": 635,
+      "private": 15,
+      "complete": 519,
+      "publicDone": 507,
+      "privateDone": 12,
+      "win": 119.58333333333333,
+      "round": 4076,
+      "score": 14546,
+      "remaining": 4844,
+      "real": 1378,
+      "wis": 179,
+      "cham": 0,
+      "owners": 519,
+      "ownerWins": 119.58333333333333,
+      "opportunities": 617,
+      "availableRounds": 8731,
+      "publicWait": 1512.5,
+      "privateWait": 12
+    },
+    {
+      "id": 21,
+      "t": "hedge",
+      "r": [
+        "s0",
+        "s0",
+        "s2"
+      ],
+      "p": 5,
+      "name": "健忘刺蝟",
+      "public": 627,
+      "private": 13,
+      "complete": 510,
+      "publicDone": 499,
+      "privateDone": 11,
+      "win": 119.25,
+      "round": 3957,
+      "score": 14308,
+      "remaining": 4780,
+      "real": 1355,
+      "wis": 175,
+      "cham": 0,
+      "owners": 510,
+      "ownerWins": 119.25,
+      "opportunities": 604,
+      "availableRounds": 8585,
+      "publicWait": 1510.5,
+      "privateWait": 18
+    },
+    {
+      "id": 22,
+      "t": "owl",
+      "r": [
+        "s0",
+        "s1",
+        "s2"
+      ],
+      "p": 5,
+      "name": "煩惱貓頭鷹",
+      "public": 654,
+      "private": 26,
+      "complete": 554,
+      "publicDone": 532,
+      "privateDone": 22,
+      "win": 91.75,
+      "round": 4581,
+      "score": 15149,
+      "remaining": 4875,
+      "real": 1484,
+      "wis": 178,
+      "cham": 0,
+      "owners": 554,
+      "ownerWins": 91.75,
+      "opportunities": 742,
+      "availableRounds": 8035,
+      "publicWait": 1512,
+      "privateWait": 19
+    },
+    {
+      "id": 23,
+      "t": "owl",
+      "r": [
+        "s0",
+        "s1",
+        "s2"
+      ],
+      "p": 5,
+      "name": "煩惱貓頭鷹",
+      "public": 647,
+      "private": 7,
+      "complete": 538,
+      "publicDone": 531,
+      "privateDone": 7,
+      "win": 102.91666666666667,
+      "round": 4065,
+      "score": 14856,
+      "remaining": 5162,
+      "real": 1482,
+      "wis": 132,
+      "cham": 0,
+      "owners": 538,
+      "ownerWins": 102.91666666666667,
+      "opportunities": 770,
+      "availableRounds": 7607,
+      "publicWait": 1403,
+      "privateWait": 24
+    },
+    {
+      "id": 24,
+      "t": "deer",
+      "r": [
+        "s1",
+        "s1",
+        "s2"
+      ],
+      "p": 5,
+      "name": "膽小馴鹿",
+      "public": 665,
+      "private": 18,
+      "complete": 470,
+      "publicDone": 457,
+      "privateDone": 13,
+      "win": 106.5,
+      "round": 4609,
+      "score": 13295,
+      "remaining": 3368,
+      "real": 1275,
+      "wis": 135,
+      "cham": 0,
+      "owners": 470,
+      "ownerWins": 106.5,
+      "opportunities": 806,
+      "availableRounds": 15250,
+      "publicWait": 2363.75,
+      "privateWait": 18
+    },
+    {
+      "id": 25,
+      "t": "deer",
+      "r": [
+        "s1",
+        "s1",
+        "s2"
+      ],
+      "p": 5,
+      "name": "膽小馴鹿",
+      "public": 647,
+      "private": 20,
+      "complete": 459,
+      "publicDone": 441,
+      "privateDone": 18,
+      "win": 145.58333333333331,
+      "round": 4382,
+      "score": 13108,
+      "remaining": 3421,
+      "real": 1235,
+      "wis": 142,
+      "cham": 0,
+      "owners": 459,
+      "ownerWins": 145.58333333333331,
+      "opportunities": 778,
+      "availableRounds": 14689,
+      "publicWait": 2204,
+      "privateWait": 43
+    },
+    {
+      "id": 26,
+      "t": "otter",
+      "r": [
+        "s2",
+        "s2",
+        "s2"
+      ],
+      "p": 4,
+      "name": "忌妒水獺",
+      "public": 667,
+      "private": 16,
+      "complete": 476,
+      "publicDone": 466,
+      "privateDone": 10,
+      "win": 141.66666666666669,
+      "round": 4229,
+      "score": 13907,
+      "remaining": 4065,
+      "real": 1229,
+      "wis": 199,
+      "cham": 0,
+      "owners": 476,
+      "ownerWins": 141.66666666666669,
+      "opportunities": 536,
+      "availableRounds": 14096,
+      "publicWait": 2077.5,
+      "privateWait": 21
+    },
+    {
+      "id": 27,
+      "t": "otter",
+      "r": [
+        "s2",
+        "s2",
+        "s2"
+      ],
+      "p": 4,
+      "name": "忌妒水獺",
+      "public": 670,
+      "private": 13,
+      "complete": 478,
+      "publicDone": 472,
+      "privateDone": 6,
+      "win": 128.75,
+      "round": 4479,
+      "score": 13952,
+      "remaining": 3840,
+      "real": 1234,
+      "wis": 200,
+      "cham": 0,
+      "owners": 478,
+      "ownerWins": 128.75,
+      "opportunities": 531,
+      "availableRounds": 13501,
+      "publicWait": 2149,
+      "privateWait": 18
+    },
+    {
+      "id": 28,
+      "t": "fox",
+      "r": [
+        "s1",
+        "s1",
+        "s1"
+      ],
+      "p": 5,
+      "name": "自卑狐狸",
+      "public": 671,
+      "private": 12,
+      "complete": 496,
+      "publicDone": 487,
+      "privateDone": 9,
+      "win": 187.33333333333334,
+      "round": 4876,
+      "score": 14799,
+      "remaining": 3676,
+      "real": 1281,
+      "wis": 207,
+      "cham": 0,
+      "owners": 496,
+      "ownerWins": 187.33333333333334,
+      "opportunities": 589,
+      "availableRounds": 15268,
+      "publicWait": 2475,
+      "privateWait": 27
+    },
+    {
+      "id": 29,
+      "t": "fox",
+      "r": [
+        "s1",
+        "s1",
+        "s1"
+      ],
+      "p": 5,
+      "name": "自卑狐狸",
+      "public": 689,
+      "private": 19,
+      "complete": 512,
+      "publicDone": 500,
+      "privateDone": 12,
+      "win": 195.66666666666669,
+      "round": 4986,
+      "score": 15291,
+      "remaining": 3852,
+      "real": 1340,
+      "wis": 196,
+      "cham": 0,
+      "owners": 512,
+      "ownerWins": 195.66666666666669,
+      "opportunities": 609,
+      "availableRounds": 15241,
+      "publicWait": 2547.5,
+      "privateWait": 8
+    },
+    {
+      "id": 30,
+      "t": "bird",
+      "r": [
+        "s0",
+        "s0",
+        "s0"
+      ],
+      "p": 5,
+      "name": "孤單小鳥",
+      "public": 632,
+      "private": 15,
+      "complete": 462,
+      "publicDone": 453,
+      "privateDone": 9,
+      "win": 161.41666666666669,
+      "round": 4272,
+      "score": 13603,
+      "remaining": 3673,
+      "real": 1221,
+      "wis": 165,
+      "cham": 0,
+      "owners": 462,
+      "ownerWins": 161.41666666666669,
+      "opportunities": 514,
+      "availableRounds": 13054,
+      "publicWait": 2036.5,
+      "privateWait": 38
+    },
+    {
+      "id": 31,
+      "t": "bird",
+      "r": [
+        "s0",
+        "s0",
+        "s0"
+      ],
+      "p": 5,
+      "name": "孤單小鳥",
+      "public": 633,
+      "private": 8,
+      "complete": 465,
+      "publicDone": 459,
+      "privateDone": 6,
+      "win": 134.41666666666669,
+      "round": 4261,
+      "score": 13508,
+      "remaining": 3712,
+      "real": 1230,
+      "wis": 165,
+      "cham": 0,
+      "owners": 465,
+      "ownerWins": 134.41666666666669,
+      "opportunities": 506,
+      "availableRounds": 12314,
+      "publicWait": 2024.5,
+      "privateWait": 9
+    }
+  ],
+  "wisdom": {
+    "drawn": 21274,
+    "used": 19593,
+    "score": 8647,
+    "water": 2936,
+    "move": 807,
+    "animal": 4929,
+    "garden": 2274,
+    "unused": 1681,
+    "byCard": [
+      {
+        "drawn": 636,
+        "used": 568,
+        "effects": {
+          "water": 259,
+          "animal": 196,
+          "garden": 113
+        }
+      },
+      {
+        "drawn": 664,
+        "used": 609,
+        "effects": {
+          "animal": 224,
+          "water": 290,
+          "garden": 95
+        }
+      },
+      {
+        "drawn": 645,
+        "used": 580,
+        "effects": {
+          "water": 258,
+          "animal": 227,
+          "garden": 95
+        }
+      },
+      {
+        "drawn": 679,
+        "used": 604,
+        "effects": {
+          "water": 257,
+          "animal": 242,
+          "garden": 105
+        }
+      },
+      {
+        "drawn": 675,
+        "used": 596,
+        "effects": {
+          "garden": 91,
+          "animal": 230,
+          "water": 275
+        }
+      },
+      {
+        "drawn": 642,
+        "used": 582,
+        "effects": {
+          "water": 226,
+          "animal": 242,
+          "garden": 114
+        }
+      },
+      {
+        "drawn": 624,
+        "used": 578,
+        "effects": {
+          "garden": 138,
+          "water": 219,
+          "animal": 221
+        }
+      },
+      {
+        "drawn": 667,
+        "used": 606,
+        "effects": {
+          "animal": 249,
+          "water": 224,
+          "garden": 133
+        }
+      },
+      {
+        "drawn": 688,
+        "used": 544,
+        "effects": {
+          "move": 91,
+          "garden": 163,
+          "animal": 290
+        }
+      },
+      {
+        "drawn": 679,
+        "used": 547,
+        "effects": {
+          "garden": 140,
+          "animal": 312,
+          "move": 95
+        }
+      },
+      {
+        "drawn": 676,
+        "used": 541,
+        "effects": {
+          "animal": 289,
+          "move": 88,
+          "garden": 164
+        }
+      },
+      {
+        "drawn": 664,
+        "used": 527,
+        "effects": {
+          "animal": 284,
+          "garden": 150,
+          "move": 93
+        }
+      },
+      {
+        "drawn": 647,
+        "used": 508,
+        "effects": {
+          "garden": 156,
+          "animal": 268,
+          "move": 84
+        }
+      },
+      {
+        "drawn": 709,
+        "used": 596,
+        "effects": {
+          "garden": 193,
+          "animal": 347,
+          "move": 56
+        }
+      },
+      {
+        "drawn": 656,
+        "used": 555,
+        "effects": {
+          "garden": 178,
+          "move": 50,
+          "animal": 327
+        }
+      },
+      {
+        "drawn": 661,
+        "used": 570,
+        "effects": {
+          "animal": 316,
+          "garden": 190,
+          "move": 64
+        }
+      },
+      {
+        "drawn": 711,
+        "used": 711,
+        "effects": {
+          "score": 636,
+          "garden": 7,
+          "animal": 68
+        }
+      },
+      {
+        "drawn": 709,
+        "used": 709,
+        "effects": {
+          "score": 633,
+          "animal": 71,
+          "garden": 5
+        }
+      },
+      {
+        "drawn": 722,
+        "used": 721,
+        "effects": {
+          "animal": 75,
+          "score": 641,
+          "garden": 5
+        }
+      },
+      {
+        "drawn": 711,
+        "used": 711,
+        "effects": {
+          "score": 629,
+          "animal": 75,
+          "garden": 7
+        }
+      },
+      {
+        "drawn": 668,
+        "used": 668,
+        "effects": {
+          "score": 591,
+          "animal": 74,
+          "garden": 3
+        }
+      },
+      {
+        "drawn": 672,
+        "used": 670,
+        "effects": {
+          "score": 566,
+          "animal": 100,
+          "garden": 4
+        }
+      },
+      {
+        "drawn": 699,
+        "used": 699,
+        "effects": {
+          "animal": 97,
+          "score": 589,
+          "garden": 13
+        }
+      },
+      {
+        "drawn": 728,
+        "used": 727,
+        "effects": {
+          "score": 610,
+          "animal": 105,
+          "garden": 12
+        }
+      },
+      {
+        "drawn": 636,
+        "used": 636,
+        "effects": {
+          "score": 618,
+          "water": 18
+        }
+      },
+      {
+        "drawn": 641,
+        "used": 641,
+        "effects": {
+          "score": 627,
+          "water": 14
+        }
+      },
+      {
+        "drawn": 605,
+        "used": 605,
+        "effects": {
+          "score": 595,
+          "water": 10
+        }
+      },
+      {
+        "drawn": 579,
+        "used": 579,
+        "effects": {
+          "score": 563,
+          "water": 16
+        }
+      },
+      {
+        "drawn": 587,
+        "used": 505,
+        "effects": {
+          "move": 86,
+          "water": 419
+        }
+      },
+      {
+        "drawn": 681,
+        "used": 681,
+        "effects": {
+          "score": 681
+        }
+      },
+      {
+        "drawn": 641,
+        "used": 551,
+        "effects": {
+          "water": 451,
+          "move": 100
+        }
+      },
+      {
+        "drawn": 672,
+        "used": 668,
+        "effects": {
+          "score": 668
+        }
+      }
+    ]
+  },
+  "wisdomGroups": {
+    "color/water": {
+      "cards": 5,
+      "drawn": 3299,
+      "used": 2957,
+      "effects": {
+        "water": 1339,
+        "animal": 1119,
+        "garden": 499
+      }
+    },
+    "symbol/water": {
+      "cards": 3,
+      "drawn": 1933,
+      "used": 1766,
+      "effects": {
+        "water": 669,
+        "animal": 712,
+        "garden": 385
+      }
+    },
+    "color/move": {
+      "cards": 5,
+      "drawn": 3354,
+      "used": 2667,
+      "effects": {
+        "move": 451,
+        "garden": 773,
+        "animal": 1443
+      }
+    },
+    "move/symbol": {
+      "cards": 3,
+      "drawn": 2026,
+      "used": 1721,
+      "effects": {
+        "garden": 561,
+        "animal": 990,
+        "move": 170
+      }
+    },
+    "color/score": {
+      "cards": 5,
+      "drawn": 3521,
+      "used": 3520,
+      "effects": {
+        "score": 3130,
+        "garden": 27,
+        "animal": 363
+      }
+    },
+    "score/symbol": {
+      "cards": 3,
+      "drawn": 2099,
+      "used": 2096,
+      "effects": {
+        "score": 1765,
+        "animal": 302,
+        "garden": 29
+      }
+    },
+    "score/water": {
+      "cards": 4,
+      "drawn": 2461,
+      "used": 2461,
+      "effects": {
+        "score": 2403,
+        "water": 58
+      }
+    },
+    "move/water": {
+      "cards": 2,
+      "drawn": 1228,
+      "used": 1056,
+      "effects": {
+        "move": 186,
+        "water": 870
+      }
+    },
+    "move/score": {
+      "cards": 2,
+      "drawn": 1353,
+      "used": 1349,
+      "effects": {
+        "score": 1349
+      }
+    }
+  },
+  "garden": [
+    [
+      {
+        "n": 0,
+        "points": 0,
+        "real": 0,
+        "wis": 0,
+        "cham": 0
+      },
+      {
+        "n": 0,
+        "points": 0,
+        "real": 0,
+        "wis": 0,
+        "cham": 0
+      },
+      {
+        "n": 384,
+        "points": 768,
+        "real": 594,
+        "wis": 174,
+        "cham": 0
+      },
+      {
+        "n": 222,
+        "points": 888,
+        "real": 578,
+        "wis": 88,
+        "cham": 0
+      },
+      {
+        "n": 588,
+        "points": 4116,
+        "real": 2273,
+        "wis": 79,
+        "cham": 0
+      },
+      {
+        "n": 677,
+        "points": 6770,
+        "real": 2908,
+        "wis": 477,
+        "cham": 0
+      }
+    ],
+    [
+      {
+        "n": 0,
+        "points": 0,
+        "real": 0,
+        "wis": 0,
+        "cham": 0
+      },
+      {
+        "n": 0,
+        "points": 0,
+        "real": 0,
+        "wis": 0,
+        "cham": 0
+      },
+      {
+        "n": 773,
+        "points": 2319,
+        "real": 1211,
+        "wis": 135,
+        "cham": 200
+      },
+      {
+        "n": 1246,
+        "points": 7476,
+        "real": 3398,
+        "wis": 229,
+        "cham": 111
+      },
+      {
+        "n": 1977,
+        "points": 19770,
+        "real": 7623,
+        "wis": 242,
+        "cham": 43
+      },
+      {
+        "n": 384,
+        "points": 5376,
+        "real": 1657,
+        "wis": 249,
+        "cham": 14
+      }
+    ],
+    [
+      {
+        "n": 0,
+        "points": 0,
+        "real": 0,
+        "wis": 0,
+        "cham": 0
+      },
+      {
+        "n": 0,
+        "points": 0,
+        "real": 0,
+        "wis": 0,
+        "cham": 0
+      },
+      {
+        "n": 1106,
+        "points": 4424,
+        "real": 1867,
+        "wis": 345,
+        "cham": 0
+      },
+      {
+        "n": 665,
+        "points": 5320,
+        "real": 1786,
+        "wis": 209,
+        "cham": 0
+      },
+      {
+        "n": 115,
+        "points": 1495,
+        "real": 416,
+        "wis": 44,
+        "cham": 0
+      },
+      {
+        "n": 3,
+        "points": 51,
+        "real": 12,
+        "wis": 3,
+        "cham": 0
+      }
+    ],
+    [
+      {
+        "n": 3686,
+        "points": 3686,
+        "real": 0,
+        "wis": 0,
+        "cham": 0
+      },
+      {
+        "n": 0,
+        "points": 0,
+        "real": 0,
+        "wis": 0,
+        "cham": 0
+      },
+      {
+        "n": 0,
+        "points": 0,
+        "real": 0,
+        "wis": 0,
+        "cham": 0
+      },
+      {
+        "n": 0,
+        "points": 0,
+        "real": 0,
+        "wis": 0,
+        "cham": 0
+      },
+      {
+        "n": 0,
+        "points": 0,
+        "real": 0,
+        "wis": 0,
+        "cham": 0
+      },
+      {
+        "n": 0,
+        "points": 0,
+        "real": 0,
+        "wis": 0,
+        "cham": 0
+      }
+    ]
+  ],
+  "resources": {
+    "waterStart": 536565,
+    "bagStart": 327775,
+    "poolStart": 6029480,
+    "emptyWater": 329,
+    "fullBag": 36143,
+    "bankEmpty": 23780,
+    "waterFees": 14226,
+    "waterGained": 38152,
+    "waterPaid": 15322,
+    "aromaGained": 60556,
+    "aromaSpent": 62066,
+    "discard": 5934,
+    "short": 3157,
+    "skips": 0,
+    "swapTokens": 335,
+    "mountainRefill": 45126,
+    "streamDraw": 11974,
+    "zeroWaterGain": 68,
+    "taskDraw": 478,
+    "taskComplete": 318,
+    "taskUnused": 160,
+    "handUnused": 1681,
+    "cham": 727,
+    "chamAnimal": 359,
+    "chamGarden": 368
+  },
+  "ability": {
+    "bear": 1237,
+    "cham": 727,
+    "rabbit": 3716,
+    "squirrel": 5813,
+    "elephant": 1020,
+    "skunk": 22,
+    "hedge": 862,
+    "owl": 1595,
+    "deer": 1381,
+    "otter": 4014,
+    "fox": 3089,
+    "bird": 2347
+  },
+  "scoreParts": {
+    "animal": 77961,
+    "garden": 62459,
+    "moon": 18503,
+    "mountain": 20412,
+    "wisdom": 17294,
+    "water": 21532,
+    "fox": 3089,
+    "bird": 2347
+  },
+  "otter": [
+    {
+      "n": 0,
+      "count": 7065,
+      "water": 4.472894550601557,
+      "win": 0.24693323897145542,
+      "score": 27.80084925690021
+    },
+    {
+      "n": 1,
+      "count": 916,
+      "water": 7.711790393013101,
+      "win": 0.26246360989810774,
+      "score": 28.939956331877728
+    },
+    {
+      "n": 2,
+      "count": 19,
+      "water": 8.68421052631579,
+      "win": 0.7894736842105263,
+      "score": 35.526315789473685
+    }
+  ],
+  "matched1000": {
+    "rules": "v0.3; score >25; dual-attribute wisdom; original chameleon; 2 aroma and 2 water; 4 Expert 1.0 optimized",
+    "seed": 2026120901,
+    "overall": {
+      "games": 1000,
+      "turns": 67744,
+      "decisions": 213257,
+      "choices": 878029,
+      "ms": 697135,
+      "roundMean": 16.936,
+      "roundMin": 12,
+      "roundMax": 22,
+      "roundP10": 15,
+      "roundMedian": 17,
+      "roundP90": 19,
+      "score": 27.9155,
+      "winner": 31.838,
+      "loser": 24.09,
+      "spread": 7.748,
+      "scoreMin": 12,
+      "scoreMax": 46,
+      "ties": 125,
+      "animalPerPlayer": 1.87725,
+      "animalDist": {
+        "0": 338,
+        "1": 1111,
+        "2": 1441,
+        "3": 930,
+        "4": 174,
+        "5": 6
+      },
+      "first": 2.582,
+      "firstPersonal": 5.501092299290005,
+      "endWater": 4.84575,
+      "endBag": 1.0345,
+      "endHand": 0.2135,
+      "trigger": {
+        "mountain": 86,
+        "garden": 452,
+        "animal": 194,
+        "moon": 188,
+        "wis": 80
+      },
+      "triggerMean": 27.417,
+      "seatWins": [
+        252.33333333333334,
+        254.66666666666669,
+        254.66666666666669,
+        238.33333333333331
+      ],
+      "seatScores": [
+        27832,
+        27954,
+        27943,
+        27933
+      ],
+      "roundDist": {
+        "12": 2,
+        "13": 16,
+        "14": 41,
+        "15": 107,
+        "16": 203,
+        "17": 275,
+        "18": 219,
+        "19": 92,
+        "20": 35,
+        "21": 8,
+        "22": 2
+      }
+    },
+    "fields": [
+      {
+        "moves": 8467,
+        "actions": 8430,
+        "collect": 2529,
+        "opportunities": 26153,
+        "fee": 283,
+        "score": 10222,
+        "types": {
+          "mountain": 5901,
+          "collect": 2529
+        },
+        "available": {
+          "collect": 5470,
+          "mountain": 8430
+        },
+        "name": "山神祝福"
+      },
+      {
+        "moves": 4108,
+        "actions": 4048,
+        "collect": 3807,
+        "opportunities": 31704,
+        "fee": 7,
+        "score": 0,
+        "types": {
+          "collect": 3807,
+          "task": 241
+        },
+        "available": {
+          "collect": 3955,
+          "task": 4024
+        },
+        "name": "快樂小屋"
+      },
+      {
+        "moves": 9009,
+        "actions": 8987,
+        "collect": 1604,
+        "opportunities": 24979,
+        "fee": 311,
+        "score": 0,
+        "types": {
+          "water": 4631,
+          "stream": 2752,
+          "collect": 1604
+        },
+        "available": {
+          "collect": 8197,
+          "stream": 8932,
+          "water": 8132
+        },
+        "name": "五彩溪流"
+      },
+      {
+        "moves": 11473,
+        "actions": 11464,
+        "collect": 844,
+        "opportunities": 25891,
+        "fee": 2098,
+        "score": 0,
+        "types": {
+          "collect": 844,
+          "drawWis": 10620
+        },
+        "available": {
+          "collect": 10380,
+          "drawWis": 11464
+        },
+        "name": "智慧之樹"
+      },
+      {
+        "moves": 11079,
+        "actions": 10967,
+        "collect": 3368,
+        "opportunities": 31856,
+        "fee": 88,
+        "score": 0,
+        "types": {
+          "collect": 3368,
+          "path": 7477,
+          "swap": 122
+        },
+        "available": {
+          "collect": 10139,
+          "path": 10966,
+          "swap": 10228
+        },
+        "name": "森林小徑"
+      },
+      {
+        "moves": 8028,
+        "actions": 8074,
+        "collect": 724,
+        "opportunities": 25163,
+        "fee": 2273,
+        "score": 38524,
+        "types": {
+          "animal": 7350,
+          "collect": 724
+        },
+        "available": {
+          "collect": 6838,
+          "animal": 7425
+        },
+        "name": "動物樂園"
+      },
+      {
+        "moves": 7934,
+        "actions": 7985,
+        "collect": 1267,
+        "opportunities": 23795,
+        "fee": 649,
+        "score": 9154,
+        "types": {
+          "collect": 1267,
+          "moon": 4235,
+          "water": 2483
+        },
+        "available": {
+          "collect": 7308,
+          "moon": 7901,
+          "water": 6323
+        },
+        "name": "月光水潭"
+      },
+      {
+        "moves": 7646,
+        "actions": 7789,
+        "collect": 1955,
+        "opportunities": 25812,
+        "fee": 1307,
+        "score": 30948,
+        "types": {
+          "collect": 1955,
+          "garden": 5834
+        },
+        "available": {
+          "collect": 7304,
+          "garden": 7789
+        },
+        "name": "秘密花園"
+      }
+    ],
+    "actions": {
+      "move": 67744,
+      "water": 7114,
+      "end": 67744,
+      "collect": 16098,
+      "animal": 7509,
+      "drawWis": 10620,
+      "wis": 6186,
+      "mountain": 5901,
+      "moon": 4235,
+      "stream": 2752,
+      "discard": 2853,
+      "path": 7477,
+      "garden": 5834,
+      "choose": 827,
+      "swap": 122,
+      "task": 241
+    },
+    "animals": {
+      "bear": {
+        "name": "焦慮小熊",
+        "copies": 5,
+        "points": 4,
+        "cost": 2,
+        "public": 1571,
+        "private": 43,
+        "complete": 1227,
+        "publicDone": 1197,
+        "privateDone": 30,
+        "win": 268.8333333333333,
+        "round": 9794,
+        "score": 33938,
+        "remaining": 11205,
+        "real": 2100,
+        "wis": 315,
+        "cham": 39,
+        "owners": 1227,
+        "ownerWins": 268.8333333333333,
+        "opportunities": 1425,
+        "availableRounds": 24062,
+        "publicWait": 4124.75,
+        "privateWait": 103,
+        "uniqueOwners": 1124,
+        "uniqueWin": 255.33333333333334,
+        "nonWin": 744.6666666666667,
+        "meanOwnerScore": 27.773131672597867,
+        "meanNonOwnerScore": 27.971140472879,
+        "double": 103,
+        "doubleWins": 13.5
+      },
+      "cham": {
+        "name": "悲傷變色龍",
+        "copies": 5,
+        "points": 7,
+        "cost": 3,
+        "public": 1641,
+        "private": 38,
+        "complete": 918,
+        "publicDone": 906,
+        "privateDone": 12,
+        "win": 294.8333333333333,
+        "round": 8526,
+        "score": 26445,
+        "remaining": 7033,
+        "real": 2478,
+        "wis": 276,
+        "cham": 0,
+        "owners": 918,
+        "ownerWins": 294.8333333333333,
+        "opportunities": 917,
+        "availableRounds": 43961,
+        "publicWait": 5062.25,
+        "privateWait": 30,
+        "uniqueOwners": 862,
+        "uniqueWin": 278.83333333333337,
+        "nonWin": 721.1666666666667,
+        "meanOwnerScore": 28.756380510440835,
+        "meanNonOwnerScore": 27.68451242829828,
+        "double": 55,
+        "doubleWins": 16
+      },
+      "squirrel": {
+        "name": "憂鬱松鼠",
+        "copies": 5,
+        "points": 6,
+        "cost": 3,
+        "public": 1621,
+        "private": 29,
+        "complete": 1255,
+        "publicDone": 1235,
+        "privateDone": 20,
+        "win": 434.5,
+        "round": 11368,
+        "score": 36379,
+        "remaining": 9900,
+        "real": 3271,
+        "wis": 372,
+        "cham": 122,
+        "owners": 1255,
+        "ownerWins": 434.5,
+        "opportunities": 1572,
+        "availableRounds": 30613,
+        "publicWait": 5317.25,
+        "privateWait": 46,
+        "uniqueOwners": 1145,
+        "uniqueWin": 388.49999999999994,
+        "nonWin": 611.5,
+        "meanOwnerScore": 28.9353711790393,
+        "meanNonOwnerScore": 27.50647985989492,
+        "double": 109,
+        "doubleWins": 45
+      },
+      "elephant": {
+        "name": "憤怒大象",
+        "copies": 1,
+        "points": 10,
+        "cost": 5,
+        "public": 327,
+        "private": 7,
+        "complete": 178,
+        "publicDone": 177,
+        "privateDone": 1,
+        "win": 103,
+        "round": 1915,
+        "score": 5467,
+        "remaining": 1010,
+        "real": 713,
+        "wis": 152,
+        "cham": 25,
+        "owners": 178,
+        "ownerWins": 103,
+        "opportunities": 182,
+        "availableRounds": 10544,
+        "publicWait": 1292.5,
+        "privateWait": 0,
+        "uniqueOwners": 178,
+        "uniqueWin": 103,
+        "nonWin": 897.0000000000001,
+        "meanOwnerScore": 30.713483146067414,
+        "meanNonOwnerScore": 27.785190999476715,
+        "double": 0,
+        "doubleWins": 0
+      },
+      "rabbit": {
+        "name": "過動兔子",
+        "copies": 2,
+        "points": 4,
+        "cost": 3,
+        "public": 624,
+        "private": 22,
+        "complete": 520,
+        "publicDone": 500,
+        "privateDone": 20,
+        "win": 116.83333333333333,
+        "round": 3407,
+        "score": 14542,
+        "remaining": 5458,
+        "real": 1393,
+        "wis": 167,
+        "cham": 0,
+        "owners": 520,
+        "ownerWins": 116.83333333333333,
+        "opportunities": 601,
+        "availableRounds": 6180,
+        "publicWait": 991.25,
+        "privateWait": 21,
+        "uniqueOwners": 506,
+        "uniqueWin": 112.83333333333331,
+        "nonWin": 887.1666666666666,
+        "meanOwnerScore": 27.964426877470355,
+        "meanNonOwnerScore": 27.908414424728104,
+        "double": 14,
+        "doubleWins": 4
+      },
+      "skunk": {
+        "name": "害羞臭鼬",
+        "copies": 2,
+        "points": 5,
+        "cost": 3,
+        "public": 640,
+        "private": 13,
+        "complete": 427,
+        "publicDone": 418,
+        "privateDone": 9,
+        "win": 81.5,
+        "round": 4304,
+        "score": 11834,
+        "remaining": 3020,
+        "real": 1155,
+        "wis": 126,
+        "cham": 0,
+        "owners": 427,
+        "ownerWins": 81.5,
+        "opportunities": 838,
+        "availableRounds": 15167,
+        "publicWait": 2277.25,
+        "privateWait": 13,
+        "uniqueOwners": 415,
+        "uniqueWin": 79,
+        "nonWin": 921.0000000000001,
+        "meanOwnerScore": 27.693975903614458,
+        "meanNonOwnerScore": 27.941143654114367,
+        "double": 12,
+        "doubleWins": 2.5
+      },
+      "hedge": {
+        "name": "健忘刺蝟",
+        "copies": 2,
+        "points": 5,
+        "cost": 3,
+        "public": 617,
+        "private": 15,
+        "complete": 500,
+        "publicDone": 488,
+        "privateDone": 12,
+        "win": 115.66666666666667,
+        "round": 4069,
+        "score": 13973,
+        "remaining": 4466,
+        "real": 1321,
+        "wis": 179,
+        "cham": 0,
+        "owners": 500,
+        "ownerWins": 115.66666666666667,
+        "opportunities": 603,
+        "availableRounds": 8559,
+        "publicWait": 1501.5,
+        "privateWait": 22,
+        "uniqueOwners": 488,
+        "uniqueWin": 114.16666666666666,
+        "nonWin": 885.8333333333335,
+        "meanOwnerScore": 27.93032786885246,
+        "meanNonOwnerScore": 27.91343963553531,
+        "double": 12,
+        "doubleWins": 1.5
+      },
+      "owl": {
+        "name": "煩惱貓頭鷹",
+        "copies": 2,
+        "points": 5,
+        "cost": 3,
+        "public": 675,
+        "private": 15,
+        "complete": 568,
+        "publicDone": 556,
+        "privateDone": 12,
+        "win": 91.66666666666667,
+        "round": 4455,
+        "score": 15528,
+        "remaining": 5193,
+        "real": 1547,
+        "wis": 157,
+        "cham": 0,
+        "owners": 568,
+        "ownerWins": 91.66666666666667,
+        "opportunities": 782,
+        "availableRounds": 8099,
+        "publicWait": 1512.5,
+        "privateWait": 21,
+        "uniqueOwners": 552,
+        "uniqueWin": 88.16666666666667,
+        "nonWin": 911.8333333333335,
+        "meanOwnerScore": 27.33514492753623,
+        "meanNonOwnerScore": 28.008410672853827,
+        "double": 16,
+        "doubleWins": 3.5
+      },
+      "deer": {
+        "name": "膽小馴鹿",
+        "copies": 2,
+        "points": 5,
+        "cost": 3,
+        "public": 647,
+        "private": 21,
+        "complete": 468,
+        "publicDone": 451,
+        "privateDone": 17,
+        "win": 125.83333333333333,
+        "round": 4504,
+        "score": 13155,
+        "remaining": 3395,
+        "real": 1272,
+        "wis": 132,
+        "cham": 0,
+        "owners": 468,
+        "ownerWins": 125.83333333333333,
+        "opportunities": 791,
+        "availableRounds": 14652,
+        "publicWait": 2212.5,
+        "privateWait": 42,
+        "uniqueOwners": 467,
+        "uniqueWin": 125.33333333333333,
+        "nonWin": 874.6666666666667,
+        "meanOwnerScore": 28.092077087794433,
+        "meanNonOwnerScore": 27.89215963770167,
+        "double": 1,
+        "doubleWins": 0.5
+      },
+      "otter": {
+        "name": "忌妒水獺",
+        "copies": 2,
+        "points": 4,
+        "cost": 3,
+        "public": 659,
+        "private": 14,
+        "complete": 470,
+        "publicDone": 461,
+        "privateDone": 9,
+        "win": 139.66666666666669,
+        "round": 4400,
+        "score": 13661,
+        "remaining": 3756,
+        "real": 1221,
+        "wis": 189,
+        "cham": 0,
+        "owners": 470,
+        "ownerWins": 139.66666666666669,
+        "opportunities": 518,
+        "availableRounds": 13758,
+        "publicWait": 2094.25,
+        "privateWait": 18,
+        "uniqueOwners": 463,
+        "uniqueWin": 133.16666666666666,
+        "nonWin": 866.8333333333335,
+        "meanOwnerScore": 28.963282937365012,
+        "meanNonOwnerScore": 27.778343228724907,
+        "double": 7,
+        "doubleWins": 6.5
+      },
+      "fox": {
+        "name": "自卑狐狸",
+        "copies": 2,
+        "points": 5,
+        "cost": 3,
+        "public": 690,
+        "private": 16,
+        "complete": 505,
+        "publicDone": 494,
+        "privateDone": 11,
+        "win": 188.83333333333334,
+        "round": 4746,
+        "score": 15059,
+        "remaining": 3938,
+        "real": 1321,
+        "wis": 194,
+        "cham": 0,
+        "owners": 505,
+        "ownerWins": 188.83333333333334,
+        "opportunities": 591,
+        "availableRounds": 15208,
+        "publicWait": 2426.75,
+        "privateWait": 10,
+        "uniqueOwners": 498,
+        "uniqueWin": 182.83333333333334,
+        "nonWin": 817.1666666666669,
+        "meanOwnerScore": 29.748995983935743,
+        "meanNonOwnerScore": 27.654768703597945,
+        "double": 7,
+        "doubleWins": 6
+      },
+      "bird": {
+        "name": "孤單小鳥",
+        "copies": 2,
+        "points": 5,
+        "cost": 3,
+        "public": 638,
+        "private": 8,
+        "complete": 473,
+        "publicDone": 467,
+        "privateDone": 6,
+        "win": 145.66666666666669,
+        "round": 4368,
+        "score": 13788,
+        "remaining": 3713,
+        "real": 1243,
+        "wis": 176,
+        "cham": 0,
+        "owners": 473,
+        "ownerWins": 145.66666666666669,
+        "opportunities": 521,
+        "availableRounds": 12429,
+        "publicWait": 2023.5,
+        "privateWait": 23,
+        "uniqueOwners": 463,
+        "uniqueWin": 139.66666666666666,
+        "nonWin": 860.3333333333334,
+        "meanOwnerScore": 29.084233261339094,
+        "meanNonOwnerScore": 27.762510602205257,
+        "double": 10,
+        "doubleWins": 6
+      }
+    },
+    "individualCards": [
+      {
+        "id": 0,
+        "t": "bear",
+        "r": [
+          "c0",
+          "c0"
+        ],
+        "p": 4,
+        "name": "焦慮小熊",
+        "public": 309,
+        "private": 11,
+        "complete": 228,
+        "publicDone": 222,
+        "privateDone": 6,
+        "win": 53.5,
+        "round": 1797,
+        "score": 6297,
+        "remaining": 2112,
+        "real": 390,
+        "wis": 58,
+        "cham": 8,
+        "owners": 228,
+        "ownerWins": 53.5,
+        "opportunities": 269,
+        "availableRounds": 4721,
+        "publicWait": 742.75,
+        "privateWait": 35
+      },
+      {
+        "id": 1,
+        "t": "cham",
+        "r": [
+          "c0",
+          "c0",
+          "c0"
+        ],
+        "p": 7,
+        "name": "悲傷變色龍",
+        "public": 320,
+        "private": 8,
+        "complete": 179,
+        "publicDone": 174,
+        "privateDone": 5,
+        "win": 54,
+        "round": 1616,
+        "score": 5159,
+        "remaining": 1423,
+        "real": 490,
+        "wis": 47,
+        "cham": 0,
+        "owners": 179,
+        "ownerWins": 54,
+        "opportunities": 178,
+        "availableRounds": 8751,
+        "publicWait": 987.5,
+        "privateWait": 11
+      },
+      {
+        "id": 2,
+        "t": "bear",
+        "r": [
+          "c1",
+          "c1"
+        ],
+        "p": 4,
+        "name": "焦慮小熊",
+        "public": 305,
+        "private": 8,
+        "complete": 243,
+        "publicDone": 235,
+        "privateDone": 8,
+        "win": 48.5,
+        "round": 1954,
+        "score": 6665,
+        "remaining": 2197,
+        "real": 417,
+        "wis": 59,
+        "cham": 10,
+        "owners": 243,
+        "ownerWins": 48.5,
+        "opportunities": 275,
+        "availableRounds": 4751,
+        "publicWait": 810.75,
+        "privateWait": 10
+      },
+      {
+        "id": 3,
+        "t": "cham",
+        "r": [
+          "c1",
+          "c1",
+          "c1"
+        ],
+        "p": 7,
+        "name": "悲傷變色龍",
+        "public": 340,
+        "private": 5,
+        "complete": 202,
+        "publicDone": 200,
+        "privateDone": 2,
+        "win": 63.333333333333336,
+        "round": 1904,
+        "score": 5865,
+        "remaining": 1522,
+        "real": 549,
+        "wis": 57,
+        "cham": 0,
+        "owners": 202,
+        "ownerWins": 63.333333333333336,
+        "opportunities": 201,
+        "availableRounds": 8412,
+        "publicWait": 1065.25,
+        "privateWait": 1
+      },
+      {
+        "id": 4,
+        "t": "bear",
+        "r": [
+          "c2",
+          "c2"
+        ],
+        "p": 4,
+        "name": "焦慮小熊",
+        "public": 313,
+        "private": 6,
+        "complete": 242,
+        "publicDone": 239,
+        "privateDone": 3,
+        "win": 54.33333333333333,
+        "round": 1916,
+        "score": 6758,
+        "remaining": 2240,
+        "real": 422,
+        "wis": 57,
+        "cham": 5,
+        "owners": 242,
+        "ownerWins": 54.33333333333333,
+        "opportunities": 276,
+        "availableRounds": 4704,
+        "publicWait": 836.25,
+        "privateWait": 14
+      },
+      {
+        "id": 5,
+        "t": "cham",
+        "r": [
+          "c2",
+          "c2",
+          "c2"
+        ],
+        "p": 7,
+        "name": "悲傷變色龍",
+        "public": 323,
+        "private": 10,
+        "complete": 180,
+        "publicDone": 178,
+        "privateDone": 2,
+        "win": 52.16666666666666,
+        "round": 1695,
+        "score": 5115,
+        "remaining": 1350,
+        "real": 485,
+        "wis": 55,
+        "cham": 0,
+        "owners": 180,
+        "ownerWins": 52.16666666666666,
+        "opportunities": 179,
+        "availableRounds": 8774,
+        "publicWait": 991.5,
+        "privateWait": 7
+      },
+      {
+        "id": 6,
+        "t": "bear",
+        "r": [
+          "c3",
+          "c3"
+        ],
+        "p": 4,
+        "name": "焦慮小熊",
+        "public": 325,
+        "private": 10,
+        "complete": 255,
+        "publicDone": 249,
+        "privateDone": 6,
+        "win": 61.5,
+        "round": 2023,
+        "score": 7089,
+        "remaining": 2308,
+        "real": 440,
+        "wis": 66,
+        "cham": 4,
+        "owners": 255,
+        "ownerWins": 61.5,
+        "opportunities": 300,
+        "availableRounds": 4936,
+        "publicWait": 873,
+        "privateWait": 13
+      },
+      {
+        "id": 7,
+        "t": "cham",
+        "r": [
+          "c3",
+          "c3",
+          "c3"
+        ],
+        "p": 7,
+        "name": "悲傷變色龍",
+        "public": 335,
+        "private": 4,
+        "complete": 175,
+        "publicDone": 173,
+        "privateDone": 2,
+        "win": 62,
+        "round": 1573,
+        "score": 5024,
+        "remaining": 1393,
+        "real": 464,
+        "wis": 61,
+        "cham": 0,
+        "owners": 175,
+        "ownerWins": 62,
+        "opportunities": 175,
+        "availableRounds": 9692,
+        "publicWait": 966.5,
+        "privateWait": 4
+      },
+      {
+        "id": 8,
+        "t": "bear",
+        "r": [
+          "c4",
+          "c4"
+        ],
+        "p": 4,
+        "name": "焦慮小熊",
+        "public": 319,
+        "private": 8,
+        "complete": 259,
+        "publicDone": 252,
+        "privateDone": 7,
+        "win": 51,
+        "round": 2104,
+        "score": 7129,
+        "remaining": 2348,
+        "real": 431,
+        "wis": 75,
+        "cham": 12,
+        "owners": 259,
+        "ownerWins": 51,
+        "opportunities": 305,
+        "availableRounds": 4950,
+        "publicWait": 862,
+        "privateWait": 31
+      },
+      {
+        "id": 9,
+        "t": "cham",
+        "r": [
+          "c4",
+          "c4",
+          "c4"
+        ],
+        "p": 7,
+        "name": "悲傷變色龍",
+        "public": 323,
+        "private": 11,
+        "complete": 182,
+        "publicDone": 181,
+        "privateDone": 1,
+        "win": 63.333333333333336,
+        "round": 1738,
+        "score": 5282,
+        "remaining": 1345,
+        "real": 490,
+        "wis": 56,
+        "cham": 0,
+        "owners": 182,
+        "ownerWins": 63.333333333333336,
+        "opportunities": 184,
+        "availableRounds": 8332,
+        "publicWait": 1051.5,
+        "privateWait": 7
+      },
+      {
+        "id": 10,
+        "t": "squirrel",
+        "r": [
+          "c3",
+          "c4",
+          "c0"
+        ],
+        "p": 6,
+        "name": "憂鬱松鼠",
+        "public": 325,
+        "private": 7,
+        "complete": 241,
+        "publicDone": 238,
+        "privateDone": 3,
+        "win": 81.66666666666667,
+        "round": 1984,
+        "score": 6967,
+        "remaining": 2061,
+        "real": 628,
+        "wis": 73,
+        "cham": 22,
+        "owners": 241,
+        "ownerWins": 81.66666666666667,
+        "opportunities": 302,
+        "availableRounds": 5886,
+        "publicWait": 945.75,
+        "privateWait": 0
+      },
+      {
+        "id": 11,
+        "t": "squirrel",
+        "r": [
+          "c3",
+          "c1",
+          "c0"
+        ],
+        "p": 6,
+        "name": "憂鬱松鼠",
+        "public": 312,
+        "private": 7,
+        "complete": 257,
+        "publicDone": 251,
+        "privateDone": 6,
+        "win": 90.33333333333334,
+        "round": 2362,
+        "score": 7433,
+        "remaining": 1977,
+        "real": 656,
+        "wis": 86,
+        "cham": 29,
+        "owners": 257,
+        "ownerWins": 90.33333333333334,
+        "opportunities": 311,
+        "availableRounds": 5566,
+        "publicWait": 1046.25,
+        "privateWait": 9
+      },
+      {
+        "id": 12,
+        "t": "squirrel",
+        "r": [
+          "c0",
+          "c1",
+          "c2"
+        ],
+        "p": 6,
+        "name": "憂鬱松鼠",
+        "public": 336,
+        "private": 4,
+        "complete": 269,
+        "publicDone": 267,
+        "privateDone": 2,
+        "win": 94.83333333333333,
+        "round": 2530,
+        "score": 7802,
+        "remaining": 2032,
+        "real": 694,
+        "wis": 78,
+        "cham": 35,
+        "owners": 269,
+        "ownerWins": 94.83333333333333,
+        "opportunities": 350,
+        "availableRounds": 6399,
+        "publicWait": 1190.75,
+        "privateWait": 14
+      },
+      {
+        "id": 13,
+        "t": "squirrel",
+        "r": [
+          "c1",
+          "c4",
+          "c2"
+        ],
+        "p": 6,
+        "name": "憂鬱松鼠",
+        "public": 323,
+        "private": 4,
+        "complete": 243,
+        "publicDone": 239,
+        "privateDone": 4,
+        "win": 91.33333333333333,
+        "round": 2130,
+        "score": 7048,
+        "remaining": 1994,
+        "real": 645,
+        "wis": 66,
+        "cham": 18,
+        "owners": 243,
+        "ownerWins": 91.33333333333333,
+        "opportunities": 296,
+        "availableRounds": 6293,
+        "publicWait": 1030.25,
+        "privateWait": 6
+      },
+      {
+        "id": 14,
+        "t": "squirrel",
+        "r": [
+          "c3",
+          "c4",
+          "c2"
+        ],
+        "p": 6,
+        "name": "憂鬱松鼠",
+        "public": 325,
+        "private": 7,
+        "complete": 245,
+        "publicDone": 240,
+        "privateDone": 5,
+        "win": 76.33333333333334,
+        "round": 2362,
+        "score": 7129,
+        "remaining": 1836,
+        "real": 648,
+        "wis": 69,
+        "cham": 18,
+        "owners": 245,
+        "ownerWins": 76.33333333333334,
+        "opportunities": 313,
+        "availableRounds": 6469,
+        "publicWait": 1104.25,
+        "privateWait": 17
+      },
+      {
+        "id": 15,
+        "t": "elephant",
+        "r": [
+          "c0",
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "p": 10,
+        "name": "憤怒大象",
+        "public": 327,
+        "private": 7,
+        "complete": 178,
+        "publicDone": 177,
+        "privateDone": 1,
+        "win": 103,
+        "round": 1915,
+        "score": 5467,
+        "remaining": 1010,
+        "real": 713,
+        "wis": 152,
+        "cham": 25,
+        "owners": 178,
+        "ownerWins": 103,
+        "opportunities": 182,
+        "availableRounds": 10544,
+        "publicWait": 1292.5,
+        "privateWait": 0
+      },
+      {
+        "id": 16,
+        "t": "rabbit",
+        "r": [
+          "s0",
+          "s1",
+          "s2"
+        ],
+        "p": 4,
+        "name": "過動兔子",
+        "public": 303,
+        "private": 12,
+        "complete": 255,
+        "publicDone": 245,
+        "privateDone": 10,
+        "win": 57.33333333333333,
+        "round": 1678,
+        "score": 7162,
+        "remaining": 2679,
+        "real": 682,
+        "wis": 83,
+        "cham": 0,
+        "owners": 255,
+        "ownerWins": 57.33333333333333,
+        "opportunities": 294,
+        "availableRounds": 2929,
+        "publicWait": 495.25,
+        "privateWait": 10
+      },
+      {
+        "id": 17,
+        "t": "rabbit",
+        "r": [
+          "s0",
+          "s1",
+          "s2"
+        ],
+        "p": 4,
+        "name": "過動兔子",
+        "public": 321,
+        "private": 10,
+        "complete": 265,
+        "publicDone": 255,
+        "privateDone": 10,
+        "win": 59.5,
+        "round": 1729,
+        "score": 7380,
+        "remaining": 2779,
+        "real": 711,
+        "wis": 84,
+        "cham": 0,
+        "owners": 265,
+        "ownerWins": 59.5,
+        "opportunities": 307,
+        "availableRounds": 3251,
+        "publicWait": 496,
+        "privateWait": 11
+      },
+      {
+        "id": 18,
+        "t": "skunk",
+        "r": [
+          "s0",
+          "s2",
+          "s2"
+        ],
+        "p": 5,
+        "name": "害羞臭鼬",
+        "public": 310,
+        "private": 6,
+        "complete": 201,
+        "publicDone": 197,
+        "privateDone": 4,
+        "win": 35,
+        "round": 2126,
+        "score": 5518,
+        "remaining": 1316,
+        "real": 534,
+        "wis": 69,
+        "cham": 0,
+        "owners": 201,
+        "ownerWins": 35,
+        "opportunities": 409,
+        "availableRounds": 7248,
+        "publicWait": 1070.5,
+        "privateWait": 4
+      },
+      {
+        "id": 19,
+        "t": "skunk",
+        "r": [
+          "s0",
+          "s2",
+          "s2"
+        ],
+        "p": 5,
+        "name": "害羞臭鼬",
+        "public": 330,
+        "private": 7,
+        "complete": 226,
+        "publicDone": 221,
+        "privateDone": 5,
+        "win": 46.5,
+        "round": 2178,
+        "score": 6316,
+        "remaining": 1704,
+        "real": 621,
+        "wis": 57,
+        "cham": 0,
+        "owners": 226,
+        "ownerWins": 46.5,
+        "opportunities": 429,
+        "availableRounds": 7919,
+        "publicWait": 1206.75,
+        "privateWait": 9
+      },
+      {
+        "id": 20,
+        "t": "hedge",
+        "r": [
+          "s0",
+          "s0",
+          "s2"
+        ],
+        "p": 5,
+        "name": "健忘刺蝟",
+        "public": 314,
+        "private": 6,
+        "complete": 248,
+        "publicDone": 243,
+        "privateDone": 5,
+        "win": 56.333333333333336,
+        "round": 2033,
+        "score": 6984,
+        "remaining": 2212,
+        "real": 656,
+        "wis": 88,
+        "cham": 0,
+        "owners": 248,
+        "ownerWins": 56.333333333333336,
+        "opportunities": 303,
+        "availableRounds": 4392,
+        "publicWait": 725.5,
+        "privateWait": 7
+      },
+      {
+        "id": 21,
+        "t": "hedge",
+        "r": [
+          "s0",
+          "s0",
+          "s2"
+        ],
+        "p": 5,
+        "name": "健忘刺蝟",
+        "public": 303,
+        "private": 9,
+        "complete": 252,
+        "publicDone": 245,
+        "privateDone": 7,
+        "win": 59.333333333333336,
+        "round": 2036,
+        "score": 6989,
+        "remaining": 2254,
+        "real": 665,
+        "wis": 91,
+        "cham": 0,
+        "owners": 252,
+        "ownerWins": 59.333333333333336,
+        "opportunities": 300,
+        "availableRounds": 4167,
+        "publicWait": 776,
+        "privateWait": 15
+      },
+      {
+        "id": 22,
+        "t": "owl",
+        "r": [
+          "s0",
+          "s1",
+          "s2"
+        ],
+        "p": 5,
+        "name": "煩惱貓頭鷹",
+        "public": 341,
+        "private": 11,
+        "complete": 287,
+        "publicDone": 279,
+        "privateDone": 8,
+        "win": 42.5,
+        "round": 2246,
+        "score": 7776,
+        "remaining": 2617,
+        "real": 770,
+        "wis": 91,
+        "cham": 0,
+        "owners": 287,
+        "ownerWins": 42.5,
+        "opportunities": 384,
+        "availableRounds": 4134,
+        "publicWait": 783.75,
+        "privateWait": 12
+      },
+      {
+        "id": 23,
+        "t": "owl",
+        "r": [
+          "s0",
+          "s1",
+          "s2"
+        ],
+        "p": 5,
+        "name": "煩惱貓頭鷹",
+        "public": 334,
+        "private": 4,
+        "complete": 281,
+        "publicDone": 277,
+        "privateDone": 4,
+        "win": 49.16666666666667,
+        "round": 2209,
+        "score": 7752,
+        "remaining": 2576,
+        "real": 777,
+        "wis": 66,
+        "cham": 0,
+        "owners": 281,
+        "ownerWins": 49.16666666666667,
+        "opportunities": 398,
+        "availableRounds": 3965,
+        "publicWait": 728.75,
+        "privateWait": 9
+      },
+      {
+        "id": 24,
+        "t": "deer",
+        "r": [
+          "s1",
+          "s1",
+          "s2"
+        ],
+        "p": 5,
+        "name": "膽小馴鹿",
+        "public": 329,
+        "private": 14,
+        "complete": 237,
+        "publicDone": 227,
+        "privateDone": 10,
+        "win": 53.5,
+        "round": 2267,
+        "score": 6603,
+        "remaining": 1715,
+        "real": 649,
+        "wis": 62,
+        "cham": 0,
+        "owners": 237,
+        "ownerWins": 53.5,
+        "opportunities": 386,
+        "availableRounds": 7410,
+        "publicWait": 1098,
+        "privateWait": 16
+      },
+      {
+        "id": 25,
+        "t": "deer",
+        "r": [
+          "s1",
+          "s1",
+          "s2"
+        ],
+        "p": 5,
+        "name": "膽小馴鹿",
+        "public": 318,
+        "private": 7,
+        "complete": 231,
+        "publicDone": 224,
+        "privateDone": 7,
+        "win": 72.33333333333333,
+        "round": 2237,
+        "score": 6552,
+        "remaining": 1680,
+        "real": 623,
+        "wis": 70,
+        "cham": 0,
+        "owners": 231,
+        "ownerWins": 72.33333333333333,
+        "opportunities": 405,
+        "availableRounds": 7242,
+        "publicWait": 1114.5,
+        "privateWait": 26
+      },
+      {
+        "id": 26,
+        "t": "otter",
+        "r": [
+          "s2",
+          "s2",
+          "s2"
+        ],
+        "p": 4,
+        "name": "忌妒水獺",
+        "public": 334,
+        "private": 7,
+        "complete": 248,
+        "publicDone": 244,
+        "privateDone": 4,
+        "win": 80.83333333333334,
+        "round": 2254,
+        "score": 7240,
+        "remaining": 2031,
+        "real": 646,
+        "wis": 98,
+        "cham": 0,
+        "owners": 248,
+        "ownerWins": 80.83333333333334,
+        "opportunities": 273,
+        "availableRounds": 7143,
+        "publicWait": 1099.75,
+        "privateWait": 2
+      },
+      {
+        "id": 27,
+        "t": "otter",
+        "r": [
+          "s2",
+          "s2",
+          "s2"
+        ],
+        "p": 4,
+        "name": "忌妒水獺",
+        "public": 325,
+        "private": 7,
+        "complete": 222,
+        "publicDone": 217,
+        "privateDone": 5,
+        "win": 58.833333333333336,
+        "round": 2146,
+        "score": 6421,
+        "remaining": 1725,
+        "real": 575,
+        "wis": 91,
+        "cham": 0,
+        "owners": 222,
+        "ownerWins": 58.833333333333336,
+        "opportunities": 245,
+        "availableRounds": 6615,
+        "publicWait": 994.5,
+        "privateWait": 16
+      },
+      {
+        "id": 28,
+        "t": "fox",
+        "r": [
+          "s1",
+          "s1",
+          "s1"
+        ],
+        "p": 5,
+        "name": "自卑狐狸",
+        "public": 336,
+        "private": 5,
+        "complete": 247,
+        "publicDone": 243,
+        "privateDone": 4,
+        "win": 90,
+        "round": 2292,
+        "score": 7368,
+        "remaining": 1959,
+        "real": 647,
+        "wis": 94,
+        "cham": 0,
+        "owners": 247,
+        "ownerWins": 90,
+        "opportunities": 291,
+        "availableRounds": 7575,
+        "publicWait": 1187.5,
+        "privateWait": 4
+      },
+      {
+        "id": 29,
+        "t": "fox",
+        "r": [
+          "s1",
+          "s1",
+          "s1"
+        ],
+        "p": 5,
+        "name": "自卑狐狸",
+        "public": 354,
+        "private": 11,
+        "complete": 258,
+        "publicDone": 251,
+        "privateDone": 7,
+        "win": 98.83333333333334,
+        "round": 2454,
+        "score": 7691,
+        "remaining": 1979,
+        "real": 674,
+        "wis": 100,
+        "cham": 0,
+        "owners": 258,
+        "ownerWins": 98.83333333333334,
+        "opportunities": 300,
+        "availableRounds": 7633,
+        "publicWait": 1239.25,
+        "privateWait": 6
+      },
+      {
+        "id": 30,
+        "t": "bird",
+        "r": [
+          "s0",
+          "s0",
+          "s0"
+        ],
+        "p": 5,
+        "name": "孤單小鳥",
+        "public": 323,
+        "private": 6,
+        "complete": 233,
+        "publicDone": 228,
+        "privateDone": 5,
+        "win": 80,
+        "round": 2200,
+        "score": 6842,
+        "remaining": 1797,
+        "real": 611,
+        "wis": 88,
+        "cham": 0,
+        "owners": 233,
+        "ownerWins": 80,
+        "opportunities": 263,
+        "availableRounds": 6560,
+        "publicWait": 1006,
+        "privateWait": 22
+      },
+      {
+        "id": 31,
+        "t": "bird",
+        "r": [
+          "s0",
+          "s0",
+          "s0"
+        ],
+        "p": 5,
+        "name": "孤單小鳥",
+        "public": 315,
+        "private": 2,
+        "complete": 240,
+        "publicDone": 239,
+        "privateDone": 1,
+        "win": 65.66666666666667,
+        "round": 2168,
+        "score": 6946,
+        "remaining": 1916,
+        "real": 632,
+        "wis": 88,
+        "cham": 0,
+        "owners": 240,
+        "ownerWins": 65.66666666666667,
+        "opportunities": 258,
+        "availableRounds": 5869,
+        "publicWait": 1017.5,
+        "privateWait": 1
+      }
+    ],
+    "wisdom": {
+      "drawn": 10620,
+      "used": 9766,
+      "score": 4287,
+      "water": 1477,
+      "move": 422,
+      "animal": 2435,
+      "garden": 1145,
+      "unused": 854,
+      "byCard": [
+        {
+          "drawn": 312,
+          "used": 282,
+          "effects": {
+            "water": 133,
+            "animal": 98,
+            "garden": 51
+          }
+        },
+        {
+          "drawn": 325,
+          "used": 295,
+          "effects": {
+            "animal": 113,
+            "water": 143,
+            "garden": 39
+          }
+        },
+        {
+          "drawn": 308,
+          "used": 276,
+          "effects": {
+            "water": 119,
+            "animal": 117,
+            "garden": 40
+          }
+        },
+        {
+          "drawn": 336,
+          "used": 303,
+          "effects": {
+            "water": 137,
+            "animal": 119,
+            "garden": 47
+          }
+        },
+        {
+          "drawn": 343,
+          "used": 300,
+          "effects": {
+            "garden": 55,
+            "animal": 110,
+            "water": 135
+          }
+        },
+        {
+          "drawn": 307,
+          "used": 280,
+          "effects": {
+            "water": 107,
+            "animal": 111,
+            "garden": 62
+          }
+        },
+        {
+          "drawn": 301,
+          "used": 285,
+          "effects": {
+            "garden": 72,
+            "water": 105,
+            "animal": 108
+          }
+        },
+        {
+          "drawn": 331,
+          "used": 299,
+          "effects": {
+            "animal": 119,
+            "water": 108,
+            "garden": 72
+          }
+        },
+        {
+          "drawn": 346,
+          "used": 274,
+          "effects": {
+            "move": 52,
+            "garden": 72,
+            "animal": 150
+          }
+        },
+        {
+          "drawn": 335,
+          "used": 263,
+          "effects": {
+            "garden": 72,
+            "animal": 145,
+            "move": 46
+          }
+        },
+        {
+          "drawn": 335,
+          "used": 266,
+          "effects": {
+            "animal": 139,
+            "move": 43,
+            "garden": 84
+          }
+        },
+        {
+          "drawn": 325,
+          "used": 269,
+          "effects": {
+            "animal": 126,
+            "garden": 92,
+            "move": 51
+          }
+        },
+        {
+          "drawn": 324,
+          "used": 249,
+          "effects": {
+            "garden": 69,
+            "animal": 139,
+            "move": 41
+          }
+        },
+        {
+          "drawn": 379,
+          "used": 315,
+          "effects": {
+            "garden": 105,
+            "animal": 180,
+            "move": 30
+          }
+        },
+        {
+          "drawn": 329,
+          "used": 281,
+          "effects": {
+            "garden": 97,
+            "move": 29,
+            "animal": 155
+          }
+        },
+        {
+          "drawn": 322,
+          "used": 275,
+          "effects": {
+            "animal": 157,
+            "garden": 89,
+            "move": 29
+          }
+        },
+        {
+          "drawn": 348,
+          "used": 348,
+          "effects": {
+            "score": 308,
+            "garden": 4,
+            "animal": 36
+          }
+        },
+        {
+          "drawn": 362,
+          "used": 362,
+          "effects": {
+            "score": 318,
+            "animal": 40,
+            "garden": 4
+          }
+        },
+        {
+          "drawn": 355,
+          "used": 354,
+          "effects": {
+            "animal": 36,
+            "score": 317,
+            "garden": 1
+          }
+        },
+        {
+          "drawn": 353,
+          "used": 353,
+          "effects": {
+            "score": 317,
+            "animal": 34,
+            "garden": 2
+          }
+        },
+        {
+          "drawn": 335,
+          "used": 335,
+          "effects": {
+            "score": 291,
+            "animal": 42,
+            "garden": 2
+          }
+        },
+        {
+          "drawn": 307,
+          "used": 305,
+          "effects": {
+            "score": 256,
+            "animal": 48,
+            "garden": 1
+          }
+        },
+        {
+          "drawn": 339,
+          "used": 339,
+          "effects": {
+            "animal": 59,
+            "score": 275,
+            "garden": 5
+          }
+        },
+        {
+          "drawn": 380,
+          "used": 380,
+          "effects": {
+            "score": 318,
+            "animal": 54,
+            "garden": 8
+          }
+        },
+        {
+          "drawn": 314,
+          "used": 314,
+          "effects": {
+            "score": 307,
+            "water": 7
+          }
+        },
+        {
+          "drawn": 311,
+          "used": 311,
+          "effects": {
+            "score": 304,
+            "water": 7
+          }
+        },
+        {
+          "drawn": 297,
+          "used": 297,
+          "effects": {
+            "score": 293,
+            "water": 4
+          }
+        },
+        {
+          "drawn": 297,
+          "used": 297,
+          "effects": {
+            "score": 289,
+            "water": 8
+          }
+        },
+        {
+          "drawn": 299,
+          "used": 253,
+          "effects": {
+            "move": 43,
+            "water": 210
+          }
+        },
+        {
+          "drawn": 363,
+          "used": 363,
+          "effects": {
+            "score": 363
+          }
+        },
+        {
+          "drawn": 370,
+          "used": 312,
+          "effects": {
+            "water": 254,
+            "move": 58
+          }
+        },
+        {
+          "drawn": 332,
+          "used": 331,
+          "effects": {
+            "score": 331
+          }
+        }
+      ]
+    },
+    "wisdomGroups": {
+      "color/water": {
+        "cards": 5,
+        "drawn": 1624,
+        "used": 1456,
+        "effects": {
+          "water": 667,
+          "animal": 557,
+          "garden": 232
+        }
+      },
+      "symbol/water": {
+        "cards": 3,
+        "drawn": 939,
+        "used": 864,
+        "effects": {
+          "water": 320,
+          "animal": 338,
+          "garden": 206
+        }
+      },
+      "color/move": {
+        "cards": 5,
+        "drawn": 1665,
+        "used": 1321,
+        "effects": {
+          "move": 233,
+          "garden": 389,
+          "animal": 699
+        }
+      },
+      "move/symbol": {
+        "cards": 3,
+        "drawn": 1030,
+        "used": 871,
+        "effects": {
+          "garden": 291,
+          "animal": 492,
+          "move": 88
+        }
+      },
+      "color/score": {
+        "cards": 5,
+        "drawn": 1753,
+        "used": 1752,
+        "effects": {
+          "score": 1551,
+          "garden": 13,
+          "animal": 188
+        }
+      },
+      "score/symbol": {
+        "cards": 3,
+        "drawn": 1026,
+        "used": 1024,
+        "effects": {
+          "score": 849,
+          "animal": 161,
+          "garden": 14
+        }
+      },
+      "score/water": {
+        "cards": 4,
+        "drawn": 1219,
+        "used": 1219,
+        "effects": {
+          "score": 1193,
+          "water": 26
+        }
+      },
+      "move/water": {
+        "cards": 2,
+        "drawn": 669,
+        "used": 565,
+        "effects": {
+          "move": 101,
+          "water": 464
+        }
+      },
+      "move/score": {
+        "cards": 2,
+        "drawn": 695,
+        "used": 694,
+        "effects": {
+          "score": 694
+        }
+      }
+    },
+    "garden": [
+      [
+        {
+          "n": 0,
+          "points": 0,
+          "real": 0,
+          "wis": 0,
+          "cham": 0
+        },
+        {
+          "n": 0,
+          "points": 0,
+          "real": 0,
+          "wis": 0,
+          "cham": 0
+        },
+        {
+          "n": 185,
+          "points": 370,
+          "real": 302,
+          "wis": 68,
+          "cham": 0
+        },
+        {
+          "n": 99,
+          "points": 396,
+          "real": 258,
+          "wis": 39,
+          "cham": 0
+        },
+        {
+          "n": 279,
+          "points": 1953,
+          "real": 1073,
+          "wis": 43,
+          "cham": 0
+        },
+        {
+          "n": 341,
+          "points": 3410,
+          "real": 1462,
+          "wis": 243,
+          "cham": 0
+        }
+      ],
+      [
+        {
+          "n": 0,
+          "points": 0,
+          "real": 0,
+          "wis": 0,
+          "cham": 0
+        },
+        {
+          "n": 0,
+          "points": 0,
+          "real": 0,
+          "wis": 0,
+          "cham": 0
+        },
+        {
+          "n": 377,
+          "points": 1131,
+          "real": 578,
+          "wis": 73,
+          "cham": 103
+        },
+        {
+          "n": 638,
+          "points": 3828,
+          "real": 1725,
+          "wis": 122,
+          "cham": 67
+        },
+        {
+          "n": 988,
+          "points": 9880,
+          "real": 3792,
+          "wis": 138,
+          "cham": 22
+        },
+        {
+          "n": 182,
+          "points": 2548,
+          "real": 787,
+          "wis": 115,
+          "cham": 8
+        }
+      ],
+      [
+        {
+          "n": 0,
+          "points": 0,
+          "real": 0,
+          "wis": 0,
+          "cham": 0
+        },
+        {
+          "n": 0,
+          "points": 0,
+          "real": 0,
+          "wis": 0,
+          "cham": 0
+        },
+        {
+          "n": 530,
+          "points": 2120,
+          "real": 895,
+          "wis": 165,
+          "cham": 0
+        },
+        {
+          "n": 331,
+          "points": 2648,
+          "real": 887,
+          "wis": 106,
+          "cham": 0
+        },
+        {
+          "n": 61,
+          "points": 793,
+          "real": 214,
+          "wis": 30,
+          "cham": 0
+        },
+        {
+          "n": 3,
+          "points": 51,
+          "real": 12,
+          "wis": 3,
+          "cham": 0
+        }
+      ],
+      [
+        {
+          "n": 1820,
+          "points": 1820,
+          "real": 0,
+          "wis": 0,
+          "cham": 0
+        },
+        {
+          "n": 0,
+          "points": 0,
+          "real": 0,
+          "wis": 0,
+          "cham": 0
+        },
+        {
+          "n": 0,
+          "points": 0,
+          "real": 0,
+          "wis": 0,
+          "cham": 0
+        },
+        {
+          "n": 0,
+          "points": 0,
+          "real": 0,
+          "wis": 0,
+          "cham": 0
+        },
+        {
+          "n": 0,
+          "points": 0,
+          "real": 0,
+          "wis": 0,
+          "cham": 0
+        },
+        {
+          "n": 0,
+          "points": 0,
+          "real": 0,
+          "wis": 0,
+          "cham": 0
+        }
+      ]
+    ],
+    "resources": {
+      "waterStart": 266083,
+      "bagStart": 162622,
+      "poolStart": 3006328,
+      "emptyWater": 169,
+      "fullBag": 17647,
+      "bankEmpty": 11427,
+      "waterFees": 7016,
+      "waterGained": 18997,
+      "waterPaid": 7614,
+      "aromaGained": 30173,
+      "aromaSpent": 31020,
+      "discard": 2853,
+      "short": 1519,
+      "skips": 0,
+      "swapTokens": 162,
+      "mountainRefill": 22544,
+      "streamDraw": 5902,
+      "zeroWaterGain": 29,
+      "taskDraw": 241,
+      "taskComplete": 159,
+      "taskUnused": 82,
+      "handUnused": 854,
+      "cham": 386,
+      "chamAnimal": 186,
+      "chamGarden": 200
+    },
+    "ability": {
+      "bear": 618,
+      "cham": 386,
+      "rabbit": 1847,
+      "squirrel": 2896,
+      "elephant": 534,
+      "skunk": 11,
+      "hedge": 398,
+      "owl": 826,
+      "deer": 684,
+      "otter": 1981,
+      "fox": 1536,
+      "bird": 1207
+    },
+    "scoreParts": {
+      "animal": 39309,
+      "garden": 30948,
+      "moon": 9154,
+      "mountain": 10222,
+      "wisdom": 8574,
+      "water": 10712,
+      "fox": 1536,
+      "bird": 1207
+    },
+    "otter": [
+      {
+        "n": 0,
+        "count": 3537,
+        "water": 4.464235227594006,
+        "win": 0.24507586466874004,
+        "score": 27.778343228724907
+      },
+      {
+        "n": 1,
+        "count": 456,
+        "water": 7.730263157894737,
+        "win": 0.27777777777777773,
+        "score": 28.857456140350877
+      },
+      {
+        "n": 2,
+        "count": 7,
+        "water": 9.714285714285714,
+        "win": 0.9285714285714286,
+        "score": 35.857142857142854
+      }
+    ]
+  }
+}
