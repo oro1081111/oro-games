@@ -4,14 +4,15 @@ const playerColors=["#337a4b","#b48038","#397fa6","#a65b83"];
 const fieldHints=["補香氣／得分","1水抽任務","抽香氣／取水","抽智慧卡","移動蒐集／交換","完成公開任務","得分／取水","組合計分"];
 const icons={bear:"🐻",cham:"🦎",rabbit:"🐇",squirrel:"🐿️",elephant:"🐘",skunk:"🦨",hedge:"🦔",owl:"🦉",deer:"🦌",otter:"🦦",fox:"🦊",bird:"🐦"};
 let game=null, speed=280, timer=null, actions=[], error="", autoScroll=false;
-const saveKey="aroma-forest-v02-25";
+const saveKey="aroma-forest-v03-25";
 function esc(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch])}
 function who(p){return p.id===0?"你":(p.id+1)+"號 "+(strategyNames[p.strategy]||"電腦")}
 function token(t){return '<span class="token" style="background:'+CN[color(t)]+'" title="'+tokenName(t)+'">'+S[sym(t)]+'</span>'}
 function req(r){return '<span class="token" style="background:'+(r[0]==="c"?CN[+r[1]]:"#858d89")+'">'+(r[0]==="c"?C[+r[1]]:S[+r[1]])+'</span>'}
-function payText(plan){return plan.length?plan.map(t=>t.k==="real"?tokenName(t.id):t.k==="wis"?"智慧卡："+(t.c>=0?C[t.c]+"色":S[t.s]+"號"):"變色龍1水→"+C[t.c]).join("、"):"無額外支付"}
+function payText(plan){return plan.length?plan.map(t=>t.k==="real"?tokenName(t.id):t.k==="wis"?"智慧卡："+(C[t.c]+S[t.s]):"變色龍1水→"+C[t.c]).join("、"):"無額外支付"}
 function animalCard(id,ready=false){let d=cards[id];return '<div class="card '+(ready?"ready":"")+'"><span class="points">'+d.p+'分</span><strong>'+icons[d.t]+' '+d.name+'</strong><div class="tokens">'+d.r.map(req).join("")+'</div><p>'+effects[d.t]+'</p>'+(ready?'<span class="pill">目前可完成</span>':"")+'</div>'}
-function wisdomCard(id){let d=wis[id];return '<div class="card"><strong>智慧卡</strong><p>'+esc(reqName(d.a))+' ／ '+esc(reqName(d.b))+'</p></div>'}
+function wisdomEffect(k){return /^c\d$/.test(k)?reqName(k)+"＋任意符號":/^s\d$/.test(k)?reqName(k)+"＋任意顏色":reqName(k)}
+function wisdomCard(id){let d=wis[id];return '<div class="card"><strong>智慧卡</strong><p>'+esc(wisdomEffect(d.a))+' ／ '+esc(wisdomEffect(d.b))+'</p></div>'}
 function set(id,v){$(id).innerHTML=v}
 function btn(a,label,secondary=false){let i=actions.indexOf(a);return '<button class="'+(secondary?"secondary":"primary")+'" data-act="'+i+'">'+esc(label)+'</button>'}
 function group(title,html){return html?'<div class="actiongroup"><h3>'+title+'</h3>'+html+'</div>':""}
