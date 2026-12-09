@@ -61,8 +61,10 @@ function deepGoal(g,p,h){
   goals.push(risk*benefit/(1+t+m.need*.75)*(priv?1.05:1));
  }
  let cs=C.map((_,i)=>p.bag.filter(t=>color(t)===i).length),ss=S.map((_,i)=>p.bag.filter(t=>sym(t)===i).length),bs=Array.from({length:15},(_,i)=>p.bag.filter(t=>Math.floor(t/4)===i).length);
- let garden=0;for(let [counts,table] of [[cs,[0,0,3,6,10,14]],[ss,[0,0,2,4,7,10]],[bs,[0,0,4,8,13,17]]])for(let n of counts)for(let target=2;target<=Math.min(5,cap(p)+1);target++){
-  let miss=Math.max(0,target-n-(p.hand.some(id=>[wis[id].a,wis[id].b].some(k=>/^[cs]\d$/.test(k)))?1:0));
+ let garden=0;for(let [kind,counts,table] of [["c",cs,[0,0,3,6,10,14]],["s",ss,[0,0,2,4,7,10]],["b",bs,[0,0,4,8,13,17]]])for(let i=0;i<counts.length;i++)for(let target=2;target<=Math.min(5,cap(p)+1);target++){
+  let n=counts[i],c=kind==="c"?i:kind==="b"?Math.floor(i/3):-1,s=kind==="s"?i:kind==="b"?i%3:-1;
+  let can=p.hand.some(id=>[wis[id].a,wis[id].b].some(k=>k==="c"+c||k==="s"+s||(kind==="c"&&/^s\d$/.test(k))||(kind==="s"&&/^c\d$/.test(k))));
+  let miss=Math.max(0,target-n-(can?1:0));
   if(n===0||miss>h)continue;
   let t=Math.max(1,deepDist(g,p,7),Math.ceil(miss*.8));
   garden=Math.max(garden,(table[target]-target*.65)/(1+t+miss*.85))
