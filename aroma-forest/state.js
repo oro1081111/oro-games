@@ -15,7 +15,7 @@ function payFee(g){let p=player(g),n=fee(g,p.pos);if(p.water<n)throw Error("åŒæ
 function overflow(g){if(player(g).bag.length>cap(player(g)))g.pending={kind:"discard"}}
 function drawTokens(g,n){let p=player(g);for(let i=0;i<n;i++){let t=pull(g,g.pool);if(t===null)break;p.bag.push(t)}overflow(g)}
 function reachable(g){let p=player(g),set=new Set(),steps=new Set([0]);for(let d=1;d<8;d++){let pos=(p.pos+d)%8,occ=fee(g,pos),next=new Set();for(let n of steps){if(occ)next.add(n);if(n<maxMove(p)){next.add(n+1);if(p.water>=occ)set.add(pos)}}steps=next;if(!steps.size)break}return [...set].sort((a,b)=>((a-p.pos+8)%8)-((b-p.pos+8)%8))}
-function tokens(g,w){let p=player(g),a=p.bag.map(id=>({k:"real",id,c:color(id),s:sym(id)}));if(!g.used)for(const id of p.hand){for(const k of [wis[id].a,wis[id].b])if(/^[cs]\d$/.test(k))a.push({k:"wis",id,c:k[0]==="c"?+k[1]:-1,s:k[0]==="s"?+k[1]:-1})}
+function tokens(g,w){let p=player(g),a=p.bag.map(id=>({k:"real",id,c:color(id),s:sym(id)}));if(!g.used)for(const id of p.hand){for(const k of [wis[id].a,wis[id].b])if(/^[cs]\d$/.test(k)){if(k[0]==="c"){for(let s=0;s<3;s++)a.push({k:"wis",id,c:+k[1],s})}else{for(let c=0;c<5;c++)a.push({k:"wis",id,c,s:+k[1]})}}}
 if(w>0)for(const id of p.done){let d=cards[id];if(d.t==="cham"&&!g.chams.includes(id))a.push({k:"cham",id,c:+d.r[0][1],s:-1})}return a}
 function plans(g,req,w=player(g).water){
 const a=tokens(g,w),out=[],seen=new Set();
