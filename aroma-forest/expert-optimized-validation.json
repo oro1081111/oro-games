@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "n": 32,
+    "decisions": 6869,
+    "changed": 0,
+    "baseMs": 37535,
+    "optMs": 20848,
+    "turns": 2160,
+    "examples": []
+  },
+  "fullSimulation": {
+    "fastMs": 10455,
+    "slowMs": 17860,
+    "identical": true,
+    "finished": 16,
+    "turns": 1108,
+    "compatible": true
+  }
+}
