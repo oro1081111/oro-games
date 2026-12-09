@@ -1,9 +1,9 @@
 
-// Exact-semantic acceleration for the original Expert policy.
+// Exact-semantic acceleration for the dual-attribute wisdom Expert policy.
 const optDemand=cards.map(d=>[...new Set(d.r)].map(r=>({r,i:(r[0]==="c"?0:5)+Number(r[1]),n:d.r.filter(x=>x===r).length})));
 const optWisKeys=wis.map(w=>[w.a,w.b].filter(k=>/^[cs]\d$/.test(k)));
 function optHist(bag){let cs=[0,0,0,0,0],ss=[0,0,0],bs=Array(15).fill(0);for(let t of bag){let c=color(t),s=sym(t);cs[c]++;ss[s]++;bs[Math.floor(t/4)]++}return {cs,ss,bs}}
-function optMatchFrom(p,d,cs,ss,hand,water){let need=0,match=0,option=false;for(let {r,i,n} of optDemand[d.id]){let has=i<5?cs[i]:ss[i-5];let cham=i<5&&water>0&&p.done.some(id=>cards[id].t==="cham"&&cards[id].r[0]===r)?1:0;let missing=Math.max(0,n-has-cham);need+=missing;match+=Math.min(n,has);if(missing&&hand.some(id=>optWisKeys[id].includes(r)))option=true}return {need:Math.max(0,need-(option?1:0)),match}}
+function optMatchFrom(p,d,cs,ss,hand,water){let need=0,match=0,option=false;for(let {r,i,n} of optDemand[d.id]){let has=i<5?cs[i]:ss[i-5];let cham=i<5&&water>0&&p.done.some(id=>cards[id].t==="cham"&&cards[id].r[0]===r)?1:0;let missing=Math.max(0,n-has-cham);need+=missing;match+=Math.min(n,has);if(missing&&hand.some(id=>optWisKeys[id].some(k=>k===r||k[0]!==r[0])))option=true}return {need:Math.max(0,need-(option?1:0)),match}}
 function optMatch(p,d,bag,hand,water){let {cs,ss}=optHist(bag);return optMatchFrom(p,d,cs,ss,hand,water)}
 let optCache=null;
 function optPotential(g,p,bag,hand,water,prof,h){
@@ -20,8 +20,8 @@ function optPotential(g,p,bag,hand,water,prof,h){
 }
 const optOriginalPolicy=expertPolicy;
 const optOriginalMatch=expertMatch, optOriginalPotential=expertPotential;
-// Future rule changes must preserve matching semantics; wildcard rules fall back until revalidated.
-const optCompatible=(()=>{let w=wis.find(x=>x.a==='c0');return !tokens({players:[{bag:[],hand:[w.id],done:[],water:0}],turn:0,used:false,chams:[]},0).some(t=>t.k==='wis'&&t.s>=0)})();
+// This optimized matching requires dual-attribute wisdom.
+const optCompatible=(()=>{let w=wis.find(x=>x.a==="c0");return tokens({players:[{bag:[],hand:[w.id],done:[],water:0}],turn:0,used:false,chams:[]},0).some(t=>t.k==="wis"&&t.s>=0)})();
 function optPolicy(g,a){
  if(!optCompatible||expertMatch!==optOriginalMatch||expertPotential!==optOriginalPotential)return optOriginalPolicy(g,a);
  let old=expertPotential,om=expertMatch,oc=optCache;expertPotential=optPotential;expertMatch=optMatch;optCache=new Map();
