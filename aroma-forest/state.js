@@ -3,12 +3,13 @@ const rng=g=>{g.seed=(Math.imul(g.seed,1664525)+1013904223)>>>0;return g.seed/42
 function shuffle(g,a){for(let i=a.length-1;i>0;i--){let j=Math.floor(rng(g)*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function pull(g,a){if(!a.length)return null;return a.splice(Math.floor(rng(g)*a.length),1)[0]}
 function create(seed=1,strategies=["balanced","balanced","balanced","balanced"],start=0,config={}){
-const g={seed:seed>>>0,players:[],pool:Array.from({length:60},(_,i)=>i),water:config.unlimited===false?20:1000000000,unlimited:config.unlimited!==false,freeTask:config.freeTask!==false,contextAI:config.contextAI!==false,waterLedger:{gain:0,paid:0,peak:8,singlePeak:2},board:[],deck:[],wdeck:[],market:[],turn:start,start,turns:0,round:1,endAt:null,finished:false,moved:false,acted:false,used:false,chams:[],pending:null,log:[],stats:{fields:Array(8).fill(0),collect:0,fees:0,short:0,skip:0,uses:0,virtual:0,completions:[],garden:Array(6).fill(0),choices:0,decisions:0}};
+const g={seed:seed>>>0,players:[],pool:Array.from({length:60},(_,i)=>i),water:config.unlimited===false?20:1000000000,unlimited:config.unlimited!==false,freeTask:config.freeTask!==false,contextAI:config.contextAI!==false,waterLedger:{gain:0,paid:0,peak:8,singlePeak:2},board:[],deck:[],wdeck:[],market:[],turn:start,start,turns:0,round:1,endAt:null,endRounds:2,endTrigger:null,finished:false,moved:false,acted:false,used:false,chams:[],pending:null,log:[],stats:{fields:Array(8).fill(0),collect:0,fees:0,short:0,skip:0,uses:0,virtual:0,completions:[],garden:Array(6).fill(0),choices:0,decisions:0}};
 g.deck=shuffle(g,cards.map(x=>x.id));g.wdeck=shuffle(g,wis.map(x=>x.id));for(let i=0;i<8;i++)g.board.push(pull(g,g.pool));g.market=g.deck.splice(0,3);
 for(let i=0;i<4;i++){g.players.push({id:i,score:0,pos:0,water:2,bag:[pull(g,g.pool),pull(g,g.pool)],hand:[],used:[],done:[],tasks:[],strategy:strategies[i],breakdown:{animal:0,garden:0,moon:0,mountain:0,wisdom:0}});if(!g.unlimited)g.water-=2}return g}
 const player=g=>g.players[g.turn],fee=(g,pos)=>g.players.filter(p=>p.id!==g.turn&&p.pos===pos).length;
 function note(g,s){g.log.push("第"+g.round+"輪・"+(g.turn+1)+"號："+s);if(g.log.length>60)g.log.shift()}
-function score(g,n,key){let p=player(g);p.score+=n;p.breakdown[key]+=n;if(p.score>25&&g.endAt===null){g.endAt=(Math.floor(g.turns/4)+2)*4;note(g,"觸發終局，本輪後再一輪")}}
+function endStage(g){return g.endAt===null?null:g.finished?0:Math.ceil((g.endAt-g.turns)/4)}
+function score(g,n,key){let p=player(g);p.score+=n;p.breakdown[key]+=n;if(p.score>25&&g.endAt===null){g.endAt=(Math.floor(g.turns/4)+3)*4;g.endRounds=2;g.endTrigger={id:p.id,score:p.score,round:g.round};note(g,"觸發終局，本輪後再完整進行兩輪")}}
 function water(g,n){let k=g.unlimited?n:Math.min(n,g.water);if(k<n)g.stats.short++;player(g).water+=k;if(!g.unlimited)g.water-=k;g.waterLedger.gain+=k;waterPeak(g)}
 function waterPeak(g){g.waterLedger.peak=Math.max(g.waterLedger.peak,g.players.reduce((s,p)=>s+p.water,0));g.waterLedger.singlePeak=Math.max(g.waterLedger.singlePeak,...g.players.map(p=>p.water))}
 function payWater(g,n){player(g).water-=n;if(!g.unlimited)g.water+=n;g.waterLedger.paid+=n}
