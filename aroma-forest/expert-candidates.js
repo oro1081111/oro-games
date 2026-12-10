@@ -21,6 +21,7 @@ const initial=expertPotential(g,p,b0,p.hand,water0,prof,horizon);
 function trim(bb){while(bb.length>cap(p)){let best=-Infinity,ix=0;for(let i=0;i<bb.length;i++){let z=bagV(bb.filter((_,j)=>j!==i));if(z>best){best=z;ix=i}}bb.splice(ix,1)}return bb}
 if(k==="end")return 0;
 if(k==="discard")return expertPotential(g,p,b0.filter(t=>t!==a.id),hand,water1,prof,h);
+if(k==="choose"&&g.contextAI)return contextChoice(g,a,prof,h);
 if(k==="choose"){if(g.pending.kind==="task"){let d=cards[a.id],m=expertMatch(p,d,b,hand,water1);return (d.p+expertAbility(g,p,d,h,prof))/(1+1.25*m.need)}let w=wis[a.id];return expertHandValue(p,[a.id],h,prof)+([w.a,w.b].includes("water")&&p.water<2?.3:0)}
 if(a.plan)for(let t of a.plan){if(t.k==="real")b.splice(b.indexOf(t.id),1);if(t.k==="wis"){hand.splice(hand.indexOf(t.id),1);used++}if(t.k==="cham")water1--}
 if(k==="animal"){let d=cards[a.id];s+=d.p;extra+=expertAbility(g,p,d,h,prof);if(a.source==="task")extra+=.35}
@@ -30,8 +31,10 @@ if(k==="mountain")s+=Math.floor(Math.min(g.pool.length,g.board.filter(t=>t===nul
 if(k==="collect"||k==="path"){let t=g.board[k==="path"?a.pos:p.pos];if(t!==null){b.push(t);trim(b)}if(k==="path")loc=a.pos}
 if(k==="water")water1+=Math.min(2,g.water);
 if(k==="wis"){hand.splice(hand.indexOf(a.id),1);used++;if(a.effect==="score")s+=2;if(a.effect==="water")water1+=Math.min(2,g.water);if(a.effect==="move")loc=a.pos}
-if(k==="drawWis"){extra+=Math.max(.3,1.8+.24*count(p,"owl")+.55*count(p,"fox")-.17*p.hand.length)*Math.min(1,h*.65);if(!g.used&&h<=1)extra+=.6}
-if(k==="task"){water1--;let missingAvg=cards.reduce((z,d)=>z+Math.max(0,expertMatch(p,d,b,hand,water1).need),0)/cards.length;extra+=Math.max(.1,(2.8-.48*missingAvg+.34*count(p,"skunk")-.37*p.tasks.length))*prof.task*Math.min(1,h/3)}
+if(k==="drawWis"&&g.contextAI){extra+=contextWisDraw(g,p,prof,h)}
+else if(k==="drawWis"){extra+=Math.max(.3,1.8+.24*count(p,"owl")+.55*count(p,"fox")-.17*p.hand.length)*Math.min(1,h*.65);if(!g.used&&h<=1)extra+=.6}
+if(k==="task"&&g.contextAI){if(!g.freeTask)water1--;extra+=contextTaskDraw(g,p,b,hand,water1,prof,h)}
+else if(k==="task"){if(!g.freeTask)water1--;let missingAvg=cards.reduce((z,d)=>z+Math.max(0,expertMatch(p,d,b,hand,water1).need),0)/cards.length;extra+=Math.max(.1,(2.8-.48*missingAvg+.34*count(p,"skunk")-.37*p.tasks.length))*prof.task*Math.min(1,h/3)}
 if(k==="stream"||k==="swap"){if(k==="stream")water1--;let n=k==="stream"?Math.min(g.pool.length,2+count(p,"hedge")):a.ids.length;if(k==="swap")b=b.filter(t=>!a.ids.includes(t));let baseBag=b.slice(),sum=0; // public distribution approximation; never read actual draw order
 for(let i=0;i<5;i++){let bb=baseBag.slice();for(let j=0;j<n;j++)bb.push(((i*17+j*23+p.pos*11+g.turns*7)%15)*4+((i+j)%4)); // synthetic only
 // synthetic duplicate ids can occur; discard by index here
@@ -58,3 +61,55 @@ expertProfiles.e5={resource:.65,goal:.8,pos:1.05,water:1.25,engine:1.1,reserve:.
 expertProfiles.e6={resource:.67,goal:.92,pos:1.45,water:1.05,engine:1.2,reserve:1.0,task:.5};
 expertProfiles.e7={resource:.55,goal:.7,pos:1.1,water:1.5,engine:1.3,reserve:.65,task:.45};
 expertProfiles.e8={resource:.8,goal:.9,pos:.85,water:1.35,engine:1.1,reserve:.8,task:.5};
+
+
+// Context-aware selections: no access to unseen deck order or other hands.
+function contextNeed(g,p,d,bag,hand,w,now=false){
+ let counts=Array(8).fill(0);for(let t of bag){counts[color(t)]++;counts[5+sym(t)]++}
+ let req=Array(8).fill(0);for(let r of d.r)req[(r[0]==="c"?0:5)+Number(r[1])]++;
+ let missing=req.map((n,i)=>Math.max(0,n-counts[i]));
+ for(let id of p.done){let c=cards[id];if(c.t==="cham"&&w>0&&(!now||!g.chams.includes(id))&&missing[+c.r[0][1]]){missing[+c.r[0][1]]--;w--}}
+ let virtual=(!now||!g.used)&&hand.some(id=>optWisKeys[id].some(k=>missing.some((n,i)=>n>0&&(k===(i<5?"c"+i:"s"+(i-5))||(k[0]==="c")!==(i<5)))));
+ return Math.max(0,missing.reduce((s,n)=>s+n,0)-(virtual?1:0));
+}
+function contextTaskValue(g,p,id,bag,hand,w,prof,h){
+ let d=cards[id],need=contextNeed(g,p,d,bag,hand,w,true),futureNeed=contextNeed(g,p,d,bag,hand,w),turns=Math.max(need?1:0,Math.ceil(futureNeed*.9));
+ if(h<=0&&need>0)return 0;if(h<turns)return .08;
+ let extra=expertAbility(g,{...p,water:w,bag,hand},d,Math.max(0,h-turns),prof);
+ let value=Math.max(.1,d.p+extra-.75*d.r.length);
+ let conflict=p.tasks.reduce((z,x)=>Math.max(z,contextNeed(g,p,cards[x],bag,hand,w)===0?.35:.1),0);
+ return Math.max(.05,value/(1+1.35*need+.25*turns)-conflict);
+}
+function contextWisValue(g,p,id,prof,h){
+ let w=wis[id],base=expertHandValue(p,[id],Math.max(1,h),prof);
+ let hand=p.hand.filter(x=>x!==id),added=[...hand,id],bonus=0;
+ for(let a of [...p.tasks,...g.market]){
+  let d=cards[a],n=contextNeed(g,p,d,p.bag,hand,p.water),m=contextNeed(g,p,d,p.bag,added,p.water);
+  if(m<n)bonus=Math.max(bonus,m===0?(p.tasks.includes(a)?1.6:1.1)+d.p*.07:m===1?.55:.15);
+ }
+ let hist=optHist(p.bag),sets=0;
+ for(let k of optWisKeys[id]){
+  let c=k[0]==="c"?+k[1]:-1,s=k[0]==="s"?+k[1]:-1;
+  for(let i=0;i<15;i++)if(Math.floor(i/3)===c||i%3===s){let n=hist.bs[i];if(n>=2)sets=Math.max(sets,n*.32)}
+  if(c>=0)sets=Math.max(sets,Math.max(...hist.ss)*.16,hist.cs[c]*.26);
+  if(s>=0)sets=Math.max(sets,Math.max(...hist.cs)*.26,hist.ss[s]*.16);
+ }
+ if([w.a,w.b].includes("water")&&p.water<2)bonus=Math.max(bonus,1.4);
+ if([w.a,w.b].includes("water")&&count(p,"otter"))bonus=Math.max(bonus,.8*count(p,"otter"));
+ if([w.a,w.b].includes("score"))bonus=Math.max(bonus,h<=1?1.5:.30);
+ if(g.used&&h<=1)return 0;
+ return base+Math.max(bonus,sets)*Math.min(1,Math.max(.2,h));
+}
+function contextChoice(g,a,prof,h){
+ let p=player(g);return g.pending.kind==="task"?contextTaskValue(g,p,a.id,p.bag,p.hand,p.water,prof,h):contextWisValue(g,p,a.id,prof,h)
+}
+function contextTaskDraw(g,p,b,hand,w,prof,h){
+ let known=new Set([...g.market,...p.tasks,...g.players.flatMap(q=>q.done)]),v=cards.filter(d=>!known.has(d.id)).map(d=>contextTaskValue(g,p,d.id,b,hand,w,prof,h)).sort((a,b)=>a-b);
+ let n=v.length,k=1+count(p,"skunk");if(!n)return 0;let total=0;for(let i=0;i<n;i++)total+=v[i]*(Math.pow((i+1)/n,k)-Math.pow(i/n,k));
+ return Math.max(0,total*.73-.33*p.tasks.length);
+}
+function contextWisDraw(g,p,prof,h){
+ let known=new Set([...p.hand,...g.players.flatMap(q=>q.used)]),v=wis.filter(d=>!known.has(d.id)).map(d=>contextWisValue(g,p,d.id,prof,h)).sort((a,b)=>a-b);
+ let n=v.length,k=1+count(p,"owl");if(!n)return 0;let total=0;for(let i=0;i<n;i++)total+=v[i]*(Math.pow((i+1)/n,k)-Math.pow(i/n,k));
+ return Math.max(.2,total*.85-.17*p.hand.length);
+}
