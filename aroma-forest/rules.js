@@ -3,7 +3,7 @@ function fieldActions(g){let p=player(g),pos=p.pos,f=fee(g,pos),w=p.water-f,out=
 if(g.board[pos]!==null)out.push({k:"collect"});
 switch(pos){
 case 0:out.push({k:"mountain"});break;
-case 1:if(w>=1&&g.deck.length)out.push({k:"task"});break;
+case 1:if((g.freeTask||w>=1)&&g.deck.length)out.push({k:"task"});break;
 case 2:if(w>=1&&g.pool.length)out.push({k:"stream"});if(g.water>0||f>0)out.push({k:"water"});break;
 case 3:if(g.wdeck.length)out.push({k:"drawWis"});break;
 case 4:for(let i=0;i<8;i++)if(g.board[i]!==null)out.push({k:"path",pos:i});for(const ids of subsets(p.bag))if(ids.length)out.push({k:"swap",ids});break;
@@ -29,7 +29,7 @@ payFee(g);g.acted=true;if(k==="collect")g.stats.collect++;else g.stats.fields[p.
 switch(k){
 case "collect":p.bag.push(g.board[p.pos]);note(g,"蒐集"+tokenName(g.board[p.pos]));g.board[p.pos]=null;overflow(g);break;
 case "mountain":{let n=0;for(let i=0;i<8;i++)if(g.board[i]===null&&g.pool.length){g.board[i]=pull(g,g.pool);n++}score(g,Math.floor(n/2),"mountain");note(g,"補充"+n+"香氣，＋"+Math.floor(n/2)+"分");break}
-case "task":case "drawWis":{let task=k==="task";if(task)payWater(g,1);let deck=task?g.deck:g.wdeck,ids=deck.splice(0,1+count(p,task?"skunk":"owl"));if(ids.length===1){(task?p.tasks:p.hand).push(ids[0]);note(g,task?"取得任務："+cards[ids[0]].name:"取得智慧卡")}else if(ids.length)g.pending={kind:task?"task":"wis",ids};break}
+case "task":case "drawWis":{let task=k==="task";if(task&&!g.freeTask)payWater(g,1);let deck=task?g.deck:g.wdeck,ids=deck.splice(0,1+count(p,task?"skunk":"owl"));if(ids.length===1){(task?p.tasks:p.hand).push(ids[0]);note(g,task?"取得任務："+cards[ids[0]].name:"取得智慧卡")}else if(ids.length)g.pending={kind:task?"task":"wis",ids};break}
 case "stream":payWater(g,1);drawTokens(g,2+count(p,"hedge"));note(g,"五彩溪流：抽取香氣");break;
 case "water":water(g,2);note(g,"取得水資源");break;
 case "path":p.pos=a.pos;p.bag.push(g.board[p.pos]);note(g,"小徑移動至"+places[p.pos]+"並蒐集"+tokenName(g.board[p.pos]));g.board[p.pos]=null;overflow(g);break;
@@ -39,4 +39,4 @@ case "moon":payWater(g,1);score(g,2+count(p,"deer"),"moon");note(g,"月光水潭
 case "garden":payPlan(g,a.plan);score(g,a.pts,"garden");g.stats.garden[a.n]++;note(g,"秘密花園："+a.n+"香氣，＋"+a.pts+"分");break;
 default:throw Error("unknown "+k)
 }}
-function desc(a){let k=a.k,labels={collect:"蒐集香氣",mountain:"補充香氣",task:"付1水抽動物任務",stream:"付1水抽香氣",water:"取得2水",drawWis:"抽智慧卡",moon:"付1水得分",end:"結束回合",move:"移動",path:"小徑移動＋蒐集",swap:"更換香氣",choose:"選擇",discard:"棄置"};if(k==="animal")return "完成 "+cards[a.id].name+"（"+cards[a.id].p+"分）";if(k==="garden")return "花園 "+(a.n?["同號","同色","同號同色"][a.typ]+" "+a.n+"個":"不支付")+"＋"+a.pts+"分";if(k==="wis")return "智慧卡："+reqName(a.effect)+(a.effect==="move"?" → "+places[a.pos]:"");return (labels[k]||k)+(a.pos!==undefined?" → "+places[a.pos]:"")+(a.ids?" "+a.ids.map(tokenName).join("、"):"")+(k==="discard"?" "+tokenName(a.id):"")}
+function desc(a){let k=a.k,labels={collect:"蒐集香氣",mountain:"補充香氣",task:"抽動物任務",stream:"付1水抽香氣",water:"取得2水",drawWis:"抽智慧卡",moon:"付1水得分",end:"結束回合",move:"移動",path:"小徑移動＋蒐集",swap:"更換香氣",choose:"選擇",discard:"棄置"};if(k==="animal")return "完成 "+cards[a.id].name+"（"+cards[a.id].p+"分）";if(k==="garden")return "花園 "+(a.n?["同號","同色","同號同色"][a.typ]+" "+a.n+"個":"不支付")+"＋"+a.pts+"分";if(k==="wis")return "智慧卡："+reqName(a.effect)+(a.effect==="move"?" → "+places[a.pos]:"");return (labels[k]||k)+(a.pos!==undefined?" → "+places[a.pos]:"")+(a.ids?" "+a.ids.map(tokenName).join("、"):"")+(k==="discard"?" "+tokenName(a.id):"")}
