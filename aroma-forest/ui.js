@@ -21,9 +21,11 @@ function render(){if(!game)return;let g=game,p=g.players[0],isHuman=g.turn===0&&
 set("status",g.finished?"遊戲結束｜"+g.players.filter(x=>total(x)===Math.max(...g.players.map(total))).map(who).join("、")+" 獲勝":"第 "+g.round+" 輪｜"+who(player(g))+" 的回合"+(g.endAt!==null?" · 終局倒數 "+(g.endAt-g.turns)+" 回合":""));
 set("scores",g.players.map(x=>'<div class="scorebox '+(x.id===g.turn&&!g.finished?"on ":"")+(x.id===0?"you":"")+'"><div class="name" style="color:'+playerColors[x.id]+'">'+esc(who(x))+'</div><strong>'+(g.finished?total(x):x.score)+'</strong><span>水 '+x.water+' · 香 '+x.bag.length+'</span></div>').join(""));
 set("supplies",(g.unlimited?"公共水 無上限":"公共水 "+g.water+" / 20")+"　全場持水 "+g.players.reduce((s,p)=>s+p.water,0)+"（峰值 "+g.waterLedger.peak+"）　香氣池 "+g.pool.length+" / 60　動物牌庫 "+g.deck.length+"　智慧牌庫 "+g.wdeck.length);
-const order=[1,2,3,4,0,7,6,5];
-set("board",order.map(pos=>{let a=actions.find(a=>a.k==="move"&&a.pos===pos),people=g.players.filter(x=>x.pos===pos),f=people.filter(x=>x.id!==0).length;return '<button class="tile '+(a?"legal ":"")+(p.pos===pos?"here ":"")+(g.board[pos]===null?"empty":"")+'" '+(a?'data-act="'+actions.indexOf(a)+'"':'aria-disabled="true"')+'><span class="num">'+(pos+1)+(f?" · "+f+"水":"")+'</span><span class="title">'+places[pos]+'</span><small>'+fieldHints[pos]+'</small>'+(g.board[pos]===null?'<span class="emptytext">空</span>':token(g.board[pos]))+'<span class="dots">'+people.map(x=>'<span class="dot" style="background:'+playerColors[x.id]+'">'+(x.id===0?"你":x.id+1)+'</span>').join("")+'</span></button>'}).join(""));
-set("moveHint",isHuman&&!g.moved&&!g.pending?"點選綠色場地移動；可免費跳過占用格。":isHuman?"你的所在場地："+places[p.pos]+"；執行行動需付同格費。":"電腦正在思考，地圖會隨行動更新。");
+const order=[0,1,2,3,4,5,6,7];
+set("board",order.map(pos=>{let a=actions.find(a=>(a.k==="move"||a.k==="path")&&a.pos===pos),people=g.players.filter(x=>x.pos===pos),f=people.filter(x=>x.id!==0).length;return '<button style="grid-area:p'+pos+'" class="tile '+(a?"legal ":"")+(p.pos===pos?"here ":"")+(g.board[pos]===null?"empty":"")+'" '+(a?'data-act="'+actions.indexOf(a)+'"':'aria-disabled="true"')+'><span class="num">'+(pos+1)+(f?" · "+f+"水":"")+'</span><span class="title">'+['⛰️','🏡','💧','🌳','🥾','🐾','🌙','🌷'][pos]+' '+places[pos]+'</span><small>'+fieldHints[pos]+'</small>'+(g.board[pos]===null?'<span class="emptytext">空</span>':token(g.board[pos]))+'<span class="dots">'+people.map(x=>'<span class="dot" style="background:'+playerColors[x.id]+'">'+(x.id===0?"你":x.id+1)+'</span>').join("")+'</span></button>'}).join(""));
+set("lastPlay",esc((g.log.at(-1)||"森林已就緒").replace(/([紫藍綠粉橘])([花葉木])/g,(_,c,k)=>c+S["花葉木".indexOf(k)])));
+set("moveHint",isHuman&&!g.moved&&!g.pending?"點選綠色場地移動；可免費跳過占用格。":isHuman&&actions.some(a=>a.k==="path")?"點選亮起的場地，移動並拿取該格香氣。":isHuman?"你的所在場地："+places[p.pos]+"；執行行動需付同格費。":"電腦正在思考，地圖會隨行動更新。");
+set("tableBag",'<strong>你的背包</strong>'+p.bag.map(token).join("")+'<span>💧 '+p.water+'</span>');
 set("bagLabel",p.bag.length+" / "+cap(p)+" 格　💧 "+p.water);
 set("bag",p.bag.length?p.bag.map(token).join(""):'<span class="emptytext">沒有香氣</span>');
 set("abilities",p.done.length?Object.keys(names).filter(t=>count(p,t)).map(t=>'<span class="pill">'+names[t]+' ×'+count(p,t)+'</span>').join(""):"");
@@ -49,11 +51,24 @@ let end=actions.find(a=>a.k==="end");if(end)html+='<div class="actiongroup">'+bt
 set("actions",(error?'<p role="alert" style="color:#a43b24">'+esc(error)+'</p>':"")+html);
 try{localStorage.setItem(saveKey,JSON.stringify({game,speed}))}catch(e){}
 }
-function perform(a){if(!a||!game||game.finished)return;try{act(game,a);invariant(game);error="";render();schedule()}catch(e){error="操作錯誤："+e.message;render();clearTimeout(timer)}}
+function perform(a){if(!a||!game||game.finished)return;try{const origin=player(game).pos;act(game,a);invariant(game);error="";render();const landing=$("board").querySelectorAll(".tile")[a.pos];if(landing && origin!==a.pos)landing.classList.add("arrived");schedule()}catch(e){error="操作錯誤："+e.message;render();clearTimeout(timer)}}
 function schedule(){clearTimeout(timer);if(!game||game.finished||game.turn===0)return;timer=setTimeout(()=>{let a=legal(game);if(!a.length){error="電腦沒有合法行動";render();return}perform(chooseAI(game,a))},speed)}
-function startGame(){clearTimeout(timer);let mode=$("opponents").value;speed=Number($("speed").value);let ss=mode==="mixed"?["balanced","task","garden","water"]:mode==="expertMix"?["balanced","expert","balanced","balanced"]:["balanced",mode,mode,mode];game=create(Date.now()>>>0,ss,Math.floor(Math.random()*4));error="";$("setup").close();render();schedule()}
+function startGame(){openTablePage("table",true);clearTimeout(timer);let mode=$("opponents").value;speed=Number($("speed").value);let ss=mode==="mixed"?["balanced","task","garden","water"]:mode==="expertMix"?["balanced","expert","balanced","balanced"]:["balanced",mode,mode,mode];game=create(Date.now()>>>0,ss,Math.floor(Math.random()*4));error="";$("setup").close();render();schedule()}
 document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.act!==undefined){if(game.turn!==0)return;perform(actions[Number(b.dataset.act)]);if(b.classList.contains("tile")&&window.innerWidth<700)$("actionPanel").scrollIntoView({block:"nearest",behavior:"smooth"})}else if(b.dataset.select){if(game.turn!==0)return;let el=$(b.dataset.select);if(el)perform(actions[Number(el.value)])}});
 $("newGame").addEventListener("click",()=>{$("setup").showModal()});$("cancel").addEventListener("click",()=>{$("setup").close();schedule()});$("start").addEventListener("click",startGame);
 try{let old=JSON.parse(localStorage.getItem(saveKey)||"null");if(old?.game){invariant(old.game);game=old.game;speed=old.speed||280}}catch(e){}
 if(!game){game=create(Date.now()>>>0,["balanced","expert","expert","expert"],0)}
 render();schedule();
+
+function openTablePage(page, jump=false){
+ document.body.dataset.page=page;
+ for(const button of document.querySelectorAll("[data-page]")) {
+  if(button.tagName==="BUTTON")button.setAttribute("aria-pressed",String(button.dataset.page===page));
+ }
+ if(jump)window.scrollTo({top:0,behavior:"instant"});
+}
+$("tableNav").addEventListener("click",e=>{
+ const button=e.target.closest("button[data-page]");
+ if(button)openTablePage(button.dataset.page,true);
+});
+openTablePage("table");
