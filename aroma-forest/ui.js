@@ -2,18 +2,58 @@
 const $=id=>document.getElementById(id);
 const playerColors=["#337a4b","#b48038","#397fa6","#a65b83"];
 const fieldHints=["補香氣／得分","免費抽任務","抽香氣／取水","抽智慧卡","移動蒐集／交換","完成公開任務","得分／取水","組合計分"];
-const icons={bear:"🐻",cham:"🦎",rabbit:"🐇",squirrel:"🐿️",elephant:"🐘",skunk:"🦨",hedge:"🦔",owl:"🦉",deer:"🦌",otter:"🦦",fox:"🦊",bird:"🐦"};
 let game=null, speed=280, timer=null, actions=[], error="", autoScroll=false;
 const saveKey="aroma-forest-v04-25";
 function esc(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch])}
 function who(p){return p.id===0?"你":(p.id+1)+"號 "+(strategyNames[p.strategy]||"電腦")}
-function token(t){return '<span class="token" style="background:'+CN[color(t)]+'" title="'+tokenName(t)+'">'+S[sym(t)]+'</span>'}
+function token(t){return '<span class="token" style="background:'+CN[color(t)]+'" aria-label="'+C[color(t)]+["花","葉","木"][sym(t)]+'">'+S[sym(t)]+'</span>'}
 function req(r){return '<span class="token" style="background:'+(r[0]==="c"?CN[+r[1]]:"#858d89")+'">'+(r[0]==="c"?C[+r[1]]:S[+r[1]])+'</span>'}
 function payText(plan){return plan.length?plan.map(t=>t.k==="real"?tokenName(t.id):t.k==="wis"?"智慧卡："+(C[t.c]+S[t.s]):"變色龍1水→"+C[t.c]).join("、"):"無額外支付"}
-function animalCard(id,ready=false){let d=cards[id];return '<div class="card '+(ready?"ready":"")+'"><span class="points">'+d.p+'分</span><strong>'+icons[d.t]+' '+d.name+'</strong><div class="tokens">'+d.r.map(req).join("")+'</div><p>'+effects[d.t]+'</p>'+(ready?'<span class="pill">目前可完成</span>':"")+'</div>'}
+function animalCard(id,ready=false){let d=cards[id];return '<div class="card '+(ready?"ready":"")+'"><span class="points">'+d.p+'分</span><strong>'+d.name+'</strong><div class="tokens">'+d.r.map(req).join("")+'</div><p>'+effects[d.t]+'</p>'+(ready?'<span class="pill">目前可完成</span>':"")+'</div>'}
 function wisdomEffect(k){return /^c\d$/.test(k)?reqName(k)+"＋任意符號":/^s\d$/.test(k)?reqName(k)+"＋任意顏色":reqName(k)}
 function wisdomCard(id){let d=wis[id];return '<div class="card"><strong>智慧卡</strong><p>'+esc(wisdomEffect(d.a))+' ／ '+esc(wisdomEffect(d.b))+'</p></div>'}
-function set(id,v){$(id).innerHTML=v}
+// Silhouettes traced from the aroma discs in the playtest component sheet.
+const glyphPaths={
+ 花:'<path fill-rule="evenodd" d="M16 9Q10 0 7 5Q5 8 10 12Q0 10 2 16Q3 20 10 19Q4 26 9 28Q13 30 16 22Q19 31 23 28Q27 25 22 19Q31 21 30 15Q29 11 22 12Q27 5 23 4Q19 2 16 9ZM19 16a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/>',
+ 葉:'<path fill-rule="evenodd" d="M4 26C-1 13 12 7 29 2C25 7 28 13 24 20C20 27 12 29 7 26L4 31L2 30L5 25ZM7 24Q15 17 21 9Q18 15 16 18L22 15L15 20L8 25ZM11 21L11 15L13 19Z"/>',
+ 木:'<path fill-rule="evenodd" d="M3 23L19 3Q23 1 29 7L13 27L16 28L13 30L9 28L6 30L5 27L2 26ZM20 5Q20 8 26 9L27 7Q24 3 20 5ZM6 23L14 13L8 23L7 26Z"/>',
+ 水:'<path fill-rule="evenodd" d="M16 2C13 9 5 16 5 22a11 11 0 0 0 22 0C27 16 19 8 16 2ZM9 19Q9 26 16 28Q7 28 9 19Z"/>'
+};
+function glyph(label){
+ return '<svg class="forestGlyph" role="img" aria-label="'+label+'" viewBox="0 0 32 32" fill="currentColor">'+glyphPaths[label]+'</svg>';
+}
+function glyphText(html){
+ return html.replace(/〔([花葉木水])〕|🌸|🍃|🪵/gu,(mark,key)=>glyph(key||({"🌸":"花","🍃":"葉","🪵":"木"})[mark]));
+}
+function set(id,v){
+ const box=$(id);
+ box.innerHTML=v;
+ // Native option labels cannot contain SVG. Keep the selection value in the
+ // original control and present the same choices as illustrated buttons.
+ for(const select of box.querySelectorAll("select")){
+  if(!/[〔🌸🍃🪵]/u.test(select.textContent))continue;
+  const picker=document.createElement("details");
+  picker.className="glyphPicker";
+  const summary=document.createElement("summary");
+  picker.append(summary);
+  const show=()=>summary.innerHTML=glyphText(esc(select.selectedOptions[0].textContent));
+  show();
+  for(const option of select.options){
+   const button=document.createElement("button");
+   button.type="button";button.innerHTML=glyphText(esc(option.textContent));
+   button.onclick=()=>{select.value=option.value;show();picker.open=false;summary.focus()};
+   picker.append(button);
+  }
+  select.hidden=true;select.after(picker);
+ }
+ const walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ while(walker.nextNode())if(!walker.currentNode.parentElement.closest("select,svg") && /〔[花葉木水]〕|🌸|🍃|🪵/u.test(walker.currentNode.data))nodes.push(walker.currentNode);
+ for(const node of nodes){
+  const range=document.createRange();range.selectNode(node);
+  node.replaceWith(range.createContextualFragment(glyphText(esc(node.data))));
+ }
+}
 function btn(a,label,secondary=false){let i=actions.indexOf(a);return '<button class="'+(secondary?"secondary":"primary")+'" data-act="'+i+'">'+esc(label)+'</button>'}
 function group(title,html){return html?'<div class="actiongroup"><h3>'+title+'</h3>'+html+'</div>':""}
 function paymentGroups(list){let m=new Map();for(let a of list){let key=a.k==="animal"?a.source+":"+a.id:"garden:"+a.typ+":"+a.n+":"+a.group;if(!m.has(key))m.set(key,[]);m.get(key).push(a)}let i=0;return [...m.values()].sort((a,b)=>(b[0].pts||cards[b[0].id]?.p||0)-(a[0].pts||cards[a[0].id]?.p||0)).map(as=>{let a=as[0],id="pay"+(i++)+"_"+a.k+"_"+(a.source||"");return '<div class="card actionchoice"><strong>'+esc(desc(a))+'</strong><div class="actionrow"><select aria-label="選擇支付方式" id="'+id+'">'+as.map(x=>'<option value="'+actions.indexOf(x)+'">'+esc(payText(x.plan))+'</option>').join("")+'</select><button data-select="'+id+'">確認</button></div></div>'}).join("")}
@@ -22,11 +62,11 @@ set("status",g.finished?"遊戲結束｜"+g.players.filter(x=>total(x)===Math.ma
 set("scores",g.players.map(x=>'<div class="scorebox '+(x.id===g.turn&&!g.finished?"on ":"")+(x.id===0?"you":"")+'"><div class="name" style="color:'+playerColors[x.id]+'">'+esc(who(x))+'</div><strong>'+(g.finished?total(x):x.score)+'</strong><span>水 '+x.water+' · 香 '+x.bag.length+'</span></div>').join(""));
 set("supplies",(g.unlimited?"公共水 無上限":"公共水 "+g.water+" / 20")+"　全場持水 "+g.players.reduce((s,p)=>s+p.water,0)+"（峰值 "+g.waterLedger.peak+"）　香氣池 "+g.pool.length+" / 60　動物牌庫 "+g.deck.length+"　智慧牌庫 "+g.wdeck.length);
 const order=[0,1,2,3,4,5,6,7];
-set("board",order.map(pos=>{let a=actions.find(a=>(a.k==="move"||a.k==="path")&&a.pos===pos),people=g.players.filter(x=>x.pos===pos),f=people.filter(x=>x.id!==0).length;return '<button style="grid-area:p'+pos+'" class="tile '+(a?"legal ":"")+(p.pos===pos?"here ":"")+(g.board[pos]===null?"empty":"")+'" '+(a?'data-act="'+actions.indexOf(a)+'"':'aria-disabled="true"')+'><span class="num">'+(pos+1)+(f?" · "+f+"水":"")+'</span><span class="title">'+['⛰️','🏡','💧','🌳','🥾','🐾','🌙','🌷'][pos]+' '+places[pos]+'</span><small>'+fieldHints[pos]+'</small>'+(g.board[pos]===null?'<span class="emptytext">空</span>':token(g.board[pos]))+'<span class="dots">'+people.map(x=>'<span class="dot" style="background:'+playerColors[x.id]+'">'+(x.id===0?"你":x.id+1)+'</span>').join("")+'</span></button>'}).join(""));
+set("board",order.map(pos=>{let a=actions.find(a=>(a.k==="move"||a.k==="path")&&a.pos===pos),people=g.players.filter(x=>x.pos===pos),f=people.filter(x=>x.id!==0).length;return '<button style="grid-area:p'+pos+'" class="tile '+(a?"legal ":"")+(p.pos===pos?"here ":"")+(g.board[pos]===null?"empty":"")+'" '+(a?'data-act="'+actions.indexOf(a)+'"':'aria-disabled="true"')+'><span class="num">'+(pos+1)+(f?" · "+f+"水":"")+'</span><span class="title">'+places[pos]+'</span><small>'+fieldHints[pos]+'</small>'+(g.board[pos]===null?'<span class="emptytext">空</span>':token(g.board[pos]))+'<span class="dots">'+people.map(x=>'<span class="dot" style="background:'+playerColors[x.id]+'">'+(x.id===0?"你":x.id+1)+'</span>').join("")+'</span></button>'}).join(""));
 set("lastPlay",esc((g.log.at(-1)||"森林已就緒").replace(/([紫藍綠粉橘])([花葉木])/g,(_,c,k)=>c+S["花葉木".indexOf(k)])));
 set("moveHint",isHuman&&!g.moved&&!g.pending?"點選綠色場地移動；可免費跳過占用格。":isHuman&&actions.some(a=>a.k==="path")?"點選亮起的場地，移動並拿取該格香氣。":isHuman?"你的所在場地："+places[p.pos]+"；執行行動需付同格費。":"電腦正在思考，地圖會隨行動更新。");
-set("tableBag",'<strong>你的背包</strong>'+p.bag.map(token).join("")+'<span>💧 '+p.water+'</span>');
-set("bagLabel",p.bag.length+" / "+cap(p)+" 格　💧 "+p.water);
+set("tableBag",'<strong>你的背包</strong>'+p.bag.map(token).join("")+'<span>〔水〕 '+p.water+'</span>');
+set("bagLabel",p.bag.length+" / "+cap(p)+" 格　〔水〕 "+p.water);
 set("bag",p.bag.length?p.bag.map(token).join(""):'<span class="emptytext">沒有香氣</span>');
 set("abilities",p.done.length?Object.keys(names).filter(t=>count(p,t)).map(t=>'<span class="pill">'+names[t]+' ×'+count(p,t)+'</span>').join(""):"");
 set("market",g.market.length?g.market.map(id=>animalCard(id,actions.some(a=>a.k==="animal"&&a.source==="market"&&a.id===id))).join(""):'<span class="emptytext">沒有公開動物</span>');

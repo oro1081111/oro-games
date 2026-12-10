@@ -1,5 +1,5 @@
 // Aroma Forest v0.1 — card catalogue
-const C=["紫","藍","綠","粉","橘"], S=["🌸","🍃","🪵"], CN=["#9272c0","#3297ad","#80a447","#d66c90","#dba146"];
+const C=["紫","藍","綠","粉","橘"], S=["〔花〕","〔葉〕","〔木〕"], CN=["#9272c0","#3297ad","#80a447","#d66c90","#dba146"];
 const places=["山神祝福","快樂小屋","五彩溪流","智慧之樹","森林小徑","動物樂園","月光水潭","秘密花園"];
 const names={bear:"焦慮小熊",cham:"悲傷變色龍",rabbit:"過動兔子",squirrel:"憂鬱松鼠",elephant:"憤怒大象",skunk:"害羞臭鼬",hedge:"健忘刺蝟",owl:"煩惱貓頭鷹",deer:"膽小馴鹿",otter:"忌妒水獺",fox:"自卑狐狸",bird:"孤單小鳥"};
 const points={bear:4,cham:7,rabbit:4,squirrel:6,elephant:10,skunk:5,hedge:5,owl:5,deer:5,otter:4,fox:5,bird:5};
