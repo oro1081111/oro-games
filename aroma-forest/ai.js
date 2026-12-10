@@ -22,7 +22,7 @@ if(k==="wis"){if(a.effect==="water")return Math.min(g.water,2)*wv-.85;if(a.effec
 if(k==="animal"){let d=cards[a.id],real=a.plan.filter(t=>t.k==="real").length,virtual=a.plan.filter(t=>t.k==="cham").length;v=d.p+ability(g,p,d)-real*(garden?1.6:1.05)-virtual*wv+(task?1.3:0)+(a.source==="task"?1.9:0);if(a.source==="task")return v+6}
 if(k==="collect")v=extraTokenValue(g,p,g.board[p.pos])+.6;
 if(k==="mountain")v=Math.floor(Math.min(g.pool.length,g.board.filter(x=>x===null).length)/2)+.2;
-if(k==="task"){let closest=g.market.length?Math.min(...g.market.map(id=>missing(p,cards[id]))):4;v=(task?3.3:2.2)+count(p,"skunk")*.5+(p.tasks.length===0?.5:0)+(closest>=2?.4:0)-wv-p.tasks.length*.35;if(end)v-=1.3}
+if(k==="task"){let closest=g.market.length?Math.min(...g.market.map(id=>missing(p,cards[id]))):4;v=(task?3.3:2.2)+count(p,"skunk")*.5+(p.tasks.length===0?.5:0)+(closest>=2?.4:0)-(g.freeTask?0:wv)-p.tasks.length*.35;if(end)v-=1.3}
 if(k==="stream"){let n=Math.min(g.pool.length,2+count(p,"hedge")),room=cap(p)-p.bag.length;v=n*.95+Math.min(n,room)*.8-wv+(garden?.45:0)}
 if(k==="water")v=Math.min(2,g.water)*wv+(waterStr?.7:0)+(w<=f?.5:0);
 if(k==="drawWis")v=2.4+count(p,"owl")*.3+count(p,"fox")*.8-p.hand.length*.27+(end&&g.used?-.9:0);
