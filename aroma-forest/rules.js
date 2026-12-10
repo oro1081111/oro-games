@@ -24,7 +24,7 @@ if(k==="choose"){let pending=g.pending,deck=pending.kind==="task"?g.deck:g.wdeck
 if(k==="move"){p.pos=a.pos;g.moved=true;note(g,"移動至"+places[p.pos]);return}
 if(k==="wis"){use(g,a.id);if(a.effect==="water")water(g,2);if(a.effect==="score")score(g,2,"wisdom");if(a.effect==="move")p.pos=a.pos;note(g,"智慧卡："+reqName(a.effect)+(a.effect==="move"?"至"+places[a.pos]:""));return}
 if(k==="animal"&&a.source==="task"){complete(g,a.id,a.plan,a.source);return}
-if(k==="end"){if(!g.acted)g.stats.skip++;while(g.market.length<3&&g.deck.length)g.market.push(g.deck.shift());g.turns++;if(g.endAt!==null&&g.turns>=g.endAt){g.finished=true;note(g,"遊戲結束");return}g.turn=(g.turn+1)%4;g.round=Math.floor(g.turns/4)+1;g.moved=false;g.acted=false;g.used=false;g.chams=[];return}
+if(k==="end"){if(!g.acted)g.stats.skip++;while(g.market.length<3&&g.deck.length)g.market.push(g.deck.shift());g.turns++;if(g.endAt!==null&&g.turns>=g.endAt){g.finished=true;note(g,"遊戲結束");return}g.turn=(g.turn+1)%4;g.round=Math.floor(g.turns/4)+1;if(g.endAt!==null&&g.turns%4===0)note(g,'終局倒數 '+endStage(g)+' 輪');g.moved=false;g.acted=false;g.used=false;g.chams=[];return}
 payFee(g);g.acted=true;if(k==="collect")g.stats.collect++;else g.stats.fields[p.pos]++;
 switch(k){
 case "collect":p.bag.push(g.board[p.pos]);note(g,"蒐集"+tokenName(g.board[p.pos]));g.board[p.pos]=null;overflow(g);break;
