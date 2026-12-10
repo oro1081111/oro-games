@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#244e39"><title>芳香森林物語｜遊戲測試版</title><link rel="stylesheet" href="style.css?v=disc2"></head>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#244e39"><title>芳香森林物語｜遊戲測試版</title><link rel="stylesheet" href="style.css?v=market3"></head>
 <body><header><div><small>AROMA FOREST</small><h1>芳香森林物語</h1></div><button id="newGame" class="light">新遊戲</button></header>
 <main><section class="panel status"><div id="status"></div><div id="scores" class="scores"></div><div id="supplies" class="subtle"></div></section>
 <section class="panel map" data-view="table"><div class="sectionhead"><h2>森林地圖</h2><span>順時針移動 →</span></div><div id="board" class="board"></div><div id="lastPlay" role="status"></div><p class="hint" id="moveHint"></p></section>
+<section class="panel marketPanel" data-view="table"><div class="sectionhead"><h2>動物樂園</h2><span>回合結束補牌</span></div><div id="market" tabindex="0" aria-label="公開動物卡，可左右滑動" class="cards"></div></section>
 <section class="panel" data-view="hand"><div class="sectionhead"><h2>你的背包</h2><span id="bagLabel"></span></div><div id="bag" class="tokens"></div><div id="abilities"></div></section>
 <section data-view="table" id="actionPanel" class="panel active"><div class="sectionhead"><h2>回合操作</h2><span id="phase"></span></div><div id="tableBag" class="tokens"></div><div id="actions"></div></section>
-<section class="panel" data-view="hand"><div class="sectionhead"><h2>動物樂園</h2><span>回合結束補牌</span></div><div id="market" class="cards"></div></section>
 <section class="panel" data-view="hand"><div class="sectionhead"><h2>個人動物任務</h2><span id="taskCount"></span></div><div id="tasks" class="cards"></div></section>
 <section class="panel" data-view="hand"><div class="sectionhead"><h2>智慧卡</h2><span id="wisCount"></span></div><div id="hand" class="cards"></div></section>
 <details data-view="record" class="panel"><summary>已完成動物及各玩家資源</summary><div id="playersDetail"></div></details>

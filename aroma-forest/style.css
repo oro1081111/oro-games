@@ -28,3 +28,11 @@ button:active{transform:translateY(1px)}
 #tableBag{padding:8px 10px;background:#f0ebda;border-radius:10px;margin-bottom:10px;font-size:12px}#tableBag .token{width:28px;height:28px;font-size:17px}#tableBag>span:last-child{margin-left:auto}
 @media(prefers-reduced-motion:no-preference){.tile.arrived{animation:landing .55s ease-out}@keyframes landing{0%{transform:translateY(-4px);outline:3px solid #ffa851}100%{transform:translateY(0)}}}
 .forestGlyph{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.23em;flex:none}.token .forestGlyph{width:78%;height:78%;color:white}.glyphPicker{flex:1;min-width:0;border:1px solid #b7b4a3;border-radius:8px;background:#fffdf6;padding:5px}.glyphPicker summary{padding:6px;cursor:pointer}.glyphPicker button{display:block;width:100%;text-align:left;margin:3px 0;color:#214936;background:#e8efdf;white-space:normal}.actionrow select[hidden]{display:none}
+.marketPanel{grid-column:1/-1;min-width:0}
+#market{display:flex;flex-flow:row nowrap;align-items:stretch;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 7px}
+#market .card{position:relative;flex:0 0 clamp(104px,calc((100% - 16px)/3),166px);padding:11px 9px 9px;min-height:143px;scroll-snap-align:start;border:1px solid #a38b60;border-top:5px solid #54725a;border-radius:9px;background:linear-gradient(145deg,#fffcf0,#f0e4c9);box-shadow:inset 0 0 0 3px #fff9e5,0 2px 2px #573d1b30}
+#market .card strong{display:block;white-space:nowrap;font-size:14px;font-family:Georgia,"Noto Serif TC",serif}
+#market .points{float:none;display:inline-block;background:#785936;color:white;border-radius:12px;padding:1px 7px;font-size:12px;margin-bottom:5px}
+#market .tokens{margin:7px 0;gap:2px}
+#market .card p{border-top:1px solid #cdbc97;padding-top:6px;line-height:1.45}
+#market .card.ready{border-color:#42794c;background:#eaf4df}
