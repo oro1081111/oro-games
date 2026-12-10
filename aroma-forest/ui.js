@@ -7,7 +7,11 @@ const saveKey="aroma-forest-v04-25";
 function esc(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch])}
 function who(p){return p.id===0?"你":(p.id+1)+"號 "+(strategyNames[p.strategy]||"電腦")}
 function token(t){return '<span class="token" style="background:'+CN[color(t)]+'" aria-label="'+C[color(t)]+["花","葉","木"][sym(t)]+'">'+S[sym(t)]+'</span>'}
-function req(r){return '<span class="token" style="background:'+(r[0]==="c"?CN[+r[1]]:"#858d89")+'">'+(r[0]==="c"?C[+r[1]]:S[+r[1]])+'</span>'}
+function req(r){
+ const index=Number(r[1]);
+ if(r[0]==="c")return '<span class="token" role="img" aria-label="'+C[index]+'色香氣" style="background:'+CN[index]+'"></span>';
+ return '<span class="token" style="background:#858d89">'+S[index]+'</span>';
+}
 function payText(plan){return plan.length?plan.map(t=>t.k==="real"?tokenName(t.id):t.k==="wis"?"智慧卡："+(C[t.c]+S[t.s]):"變色龍1水→"+C[t.c]).join("、"):"無額外支付"}
 function animalCard(id,ready=false){let d=cards[id];return '<div class="card '+(ready?"ready":"")+'"><span class="points">'+d.p+'分</span><strong>'+d.name+'</strong><div class="tokens">'+d.r.map(req).join("")+'</div><p>'+effects[d.t]+'</p>'+(ready?'<span class="pill">目前可完成</span>':"")+'</div>'}
 function wisdomEffect(k){return /^c\d$/.test(k)?reqName(k)+"＋任意符號":/^s\d$/.test(k)?reqName(k)+"＋任意顏色":reqName(k)}
