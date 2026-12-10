@@ -29,9 +29,18 @@
 .wisEffect button{width:100%;margin:5px 0 0;white-space:normal;text-align:left}
 .wisDestinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 .wisPay{border-top:1px solid #d6cbb4;padding:7px 0}.wisPay summary{font-size:13px;font-weight:650;cursor:pointer}
+
+#board{position:relative}
+#board .movingPawn{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-50%);width:26px;height:26px;font-size:12px;box-shadow:0 3px 8px #182d20a0;border:2px solid white;will-change:transform}
+#endBanner:not([hidden]){margin-top:8px;background:#f3e2bb;border:1px solid #b9944e;border-radius:8px;color:#674c20;padding:8px 10px;font-weight:700;font-size:13px}
+#endDialog{text-align:center;background:#fffcf0;border:2px solid #b9944e;padding:24px}
+#endDialog h2{font-size:22px;margin:12px 0 8px}
+#endDialog p{line-height:1.65}
+#endDialog button{width:100%;margin:4px 0 0}
+.endNoticeNumber{width:66px;height:66px;border-radius:50%;background:#785936;color:#fff6dc;border:4px solid #e4c789;display:grid;place-items:center;margin:auto;font-size:34px;font-weight:750}
 </style></head>
 <body><header><div><small>AROMA FOREST</small><h1>芳香森林物語</h1></div><button id="newGame" class="light">新遊戲</button></header>
-<main><section class="panel status"><div id="status"></div><div id="scores" class="scores"></div><div id="supplies" class="subtle"></div></section>
+<main><section class="panel status"><div id="status"></div><div id="endBanner" hidden role="status" aria-live="polite"></div><div id="scores" class="scores"></div><div id="supplies" class="subtle"></div></section>
 <section class="panel map" data-view="table"><div class="sectionhead"><h2>森林地圖</h2><span>順時針移動 →</span></div><div id="board" class="board"></div><div id="lastPlay" role="status"></div><p class="hint" id="moveHint"></p></section>
 <section class="panel marketPanel" data-view="table"><div class="sectionhead"><h2>動物樂園</h2><span>回合結束補牌</span></div><div id="market" tabindex="0" aria-label="公開動物卡，可左右滑動" class="cards"></div></section>
 <section class="panel" data-view="hand"><div class="sectionhead"><h2>你的背包</h2><span id="bagLabel"></span></div><div id="bag" class="tokens"></div></section>
@@ -46,9 +55,10 @@
 <p>智慧卡每回合至多使用一張，手牌無上限。指定顏色可任選符號，指定符號可任選顏色；只用於支付，不占背包。變色龍每張每回合可各自以1水替代指定色（無符號）。自由移動智慧卡仍需正常移動；森林小徑的移動蒐集不須支付目的地費用。背包初始4格；每位玩家起始隨機取得2個香氣、2水。公共水資源無上限，取得水不受供應量限制。</p>
 <p>山神祝福：補充所有空格香氣，每2個得1分。快樂小屋：免費抽1張個人任務（仍須支付同格費）。五彩溪流：1水抽2香氣或取2水。智慧之樹：抽智慧卡。森林小徑：任意場地蒐集或等量交換香氣。動物樂園：當場完成1動物，回合結束才補牌。月光水潭：1水得2分或取2水。秘密花園：必得1分，可另支付2–5個同類香氣。</p>
 <table><thead><tr><th>花園額外分數</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>同號</td><td>1</td><td>3</td><td>6</td><td>9</td></tr><tr><td>同色</td><td>2</td><td>5</td><td>9</td><td>13</td></tr><tr><td>同號同色</td><td>3</td><td>7</td><td>12</td><td>16</td></tr></tbody></table>
-<p><b>終局：</b>任一玩家即時分數超過25（26分起），完成該輪，再完整進行一輪。剩餘水每2水1分，水獺改為每水×水獺數；狐狸每用過一張智慧卡加分，小鳥每完成一張動物加分。平手共同獲勝。暫定資源回收至供應區、任務無上限、牌庫耗盡不重洗、無合法行動可結束回合。</p>
+<p><b>終局：</b>任一玩家即時分數超過25（26分起），完成該輪，再完整進行兩輪（各玩家再行動兩次）。剩餘水每2水1分，水獺改為每水×水獺數；狐狸每用過一張智慧卡加分，小鳥每完成一張動物加分。平手共同獲勝。暫定資源回收至供應區、任務無上限、牌庫耗盡不重洗、無合法行動可結束回合。</p>
 <p><b>強力 AI 1.0：</b>使用資源及長期能力估值，從候選行動進行抽樣回合搜尋，不讀取實際牌庫順序。未來預設模擬使用四位強力型；原均衡型仍可選擇。<a href="expert-holdout.json">查看獨立對照測試</a>。</p><p><b>強力 AI 加速版：</b>使用香氣直方圖與單次決策快取，維持原本搜尋深度；新版依持有資源評估抽選動物及智慧卡。<a href="expert-optimized-validation.json">查看驗證</a>。</p><p><b>競爭前瞻型（實驗）：</b>平常沿用強力 AI 1.0；公開動物競爭或接近終局時，分階段模擬對手回合與下一次自身回合。尚未證明勝率優於原強力型，不作預設基準。<a href="expert-adaptive-live-test.json">查看現行規則實驗</a>。</p><p>本版為機制原型，使用圖示與文字，不包含正式美術。<a href="initial-resources-experiment.json">查看模擬原始數據</a>。</p></details>
-<footer>測試版 0.4 · 強力 AI 1.0（加速版） · 25分門檻 · 本機自動存檔</footer></main><nav id="tableNav" aria-label="遊戲區域"><button data-page="table">棋盤與行動</button><button data-page="hand">背包與卡牌</button><button data-page="record">紀錄與規則</button></nav>
+<footer>測試版 0.4 · 強力 AI 1.0（加速版） · 25分門檻 · 終局兩輪 · 本機自動存檔</footer></main><nav id="tableNav" aria-label="遊戲區域"><button data-page="table">棋盤與行動</button><button data-page="hand">背包與卡牌</button><button data-page="record">紀錄與規則</button></nav>
+<dialog id="endDialog" aria-labelledby="endDialogTitle"><div class="endNoticeNumber" id="endDialogNumber"></div><h2 id="endDialogTitle"></h2><p id="endDialogBody"></p><button type="button" id="closeEndDialog">繼續遊戲</button></dialog>
 <dialog id="wisDialog" aria-labelledby="wisDialogTitle"><div class="sectionhead"><h2 id="wisDialogTitle">選擇智慧卡效果</h2><button type="button" id="closeWisDialog" class="secondary" aria-label="關閉智慧卡">關閉</button></div><div id="wisDialogBody"></div></dialog>
 <dialog id="setup"><h2>開始新遊戲</h2><p>你與三位電腦玩家。選擇對手策略：</p><label>對手配置<select id="opponents"><option value="expert" selected>三位強力型（固定基準）</option><option value="adaptive">三位競爭前瞻型（實驗）</option><option value="expertMix">一位強力型＋兩位均衡型</option><option value="mixed">混合：任務／花園／蓄水</option><option value="balanced">三位均衡型</option><option value="random">三位隨機型</option></select></label><label>電腦速度<select id="speed"><option value="280">一般</option><option value="70">快速</option><option value="650">慢速</option></select></label><button id="start">開始</button><button id="cancel" class="secondary">取消</button></dialog>
-<script src="data.js?v=disc2"></script><script src="state.js?v=04"></script><script src="rules.js?v=04"></script><script src="ai.js?v=ai14"></script><script src="expert-candidates.js?v=14"></script><script src="expert-search.js?v=10"></script><script src="expert.js?v=10"></script><script src="expert-adaptive.js?v=11"></script><script src="expert-optimized.js?v=13"></script><script src="ui.js?v=wisdom2"></script></body></html>
+<script src="data.js?v=disc2"></script><script src="state.js?v=end2"></script><script src="rules.js?v=end2"></script><script src="ai.js?v=ai14"></script><script src="expert-candidates.js?v=14"></script><script src="expert-search.js?v=10"></script><script src="expert.js?v=10"></script><script src="expert-adaptive.js?v=11"></script><script src="expert-optimized.js?v=13"></script><script src="ui.js?v=end2"></script></body></html>
