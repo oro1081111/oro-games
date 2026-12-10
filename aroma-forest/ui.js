@@ -1,10 +1,10 @@
 // Mobile-first interface. All choices come from the shared legal-action engine.
 const $=id=>document.getElementById(id);
 const playerColors=["#337a4b","#b48038","#397fa6","#a65b83"];
-const fieldHints=["補香氣／得分","1水抽任務","抽香氣／取水","抽智慧卡","移動蒐集／交換","完成公開任務","得分／取水","組合計分"];
+const fieldHints=["補香氣／得分","免費抽任務","抽香氣／取水","抽智慧卡","移動蒐集／交換","完成公開任務","得分／取水","組合計分"];
 const icons={bear:"🐻",cham:"🦎",rabbit:"🐇",squirrel:"🐿️",elephant:"🐘",skunk:"🦨",hedge:"🦔",owl:"🦉",deer:"🦌",otter:"🦦",fox:"🦊",bird:"🐦"};
 let game=null, speed=280, timer=null, actions=[], error="", autoScroll=false;
-const saveKey="aroma-forest-v03-25";
+const saveKey="aroma-forest-v04-25";
 function esc(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch])}
 function who(p){return p.id===0?"你":(p.id+1)+"號 "+(strategyNames[p.strategy]||"電腦")}
 function token(t){return '<span class="token" style="background:'+CN[color(t)]+'" title="'+tokenName(t)+'">'+S[sym(t)]+'</span>'}
@@ -20,7 +20,7 @@ function paymentGroups(list){let m=new Map();for(let a of list){let key=a.k==="a
 function render(){if(!game)return;let g=game,p=g.players[0],isHuman=g.turn===0&&!g.finished;actions=isHuman?legal(g):[];
 set("status",g.finished?"遊戲結束｜"+g.players.filter(x=>total(x)===Math.max(...g.players.map(total))).map(who).join("、")+" 獲勝":"第 "+g.round+" 輪｜"+who(player(g))+" 的回合"+(g.endAt!==null?" · 終局倒數 "+(g.endAt-g.turns)+" 回合":""));
 set("scores",g.players.map(x=>'<div class="scorebox '+(x.id===g.turn&&!g.finished?"on ":"")+(x.id===0?"you":"")+'"><div class="name" style="color:'+playerColors[x.id]+'">'+esc(who(x))+'</div><strong>'+(g.finished?total(x):x.score)+'</strong><span>水 '+x.water+' · 香 '+x.bag.length+'</span></div>').join(""));
-set("supplies","公共水 "+g.water+" / 20　香氣池 "+g.pool.length+" / 60　動物牌庫 "+g.deck.length+"　智慧牌庫 "+g.wdeck.length);
+set("supplies",(g.unlimited?"公共水 無上限":"公共水 "+g.water+" / 20")+"　全場持水 "+g.players.reduce((s,p)=>s+p.water,0)+"（峰值 "+g.waterLedger.peak+"）　香氣池 "+g.pool.length+" / 60　動物牌庫 "+g.deck.length+"　智慧牌庫 "+g.wdeck.length);
 const order=[1,2,3,4,0,7,6,5];
 set("board",order.map(pos=>{let a=actions.find(a=>a.k==="move"&&a.pos===pos),people=g.players.filter(x=>x.pos===pos),f=people.filter(x=>x.id!==0).length;return '<button class="tile '+(a?"legal ":"")+(p.pos===pos?"here ":"")+(g.board[pos]===null?"empty":"")+'" '+(a?'data-act="'+actions.indexOf(a)+'"':'aria-disabled="true"')+'><span class="num">'+(pos+1)+(f?" · "+f+"水":"")+'</span><span class="title">'+places[pos]+'</span><small>'+fieldHints[pos]+'</small>'+(g.board[pos]===null?'<span class="emptytext">空</span>':token(g.board[pos]))+'<span class="dots">'+people.map(x=>'<span class="dot" style="background:'+playerColors[x.id]+'">'+(x.id===0?"你":x.id+1)+'</span>').join("")+'</span></button>'}).join(""));
 set("moveHint",isHuman&&!g.moved&&!g.pending?"點選綠色場地移動；可免費跳過占用格。":isHuman?"你的所在場地："+places[p.pos]+"；執行行動需付同格費。":"電腦正在思考，地圖會隨行動更新。");
