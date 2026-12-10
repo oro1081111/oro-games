@@ -10,6 +10,25 @@
 .completedHeading{font-size:13px;margin:10px 0 3px}
 #playersDetail>.card{margin:8px 0}
 #abilities .emptytext{display:block;padding:4px 0}
+
+.wisHand{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;align-items:center;padding:4px 2px 8px;min-width:0}
+.wisHand .wisCard,.wisCard{flex:0 0 92px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2px;width:92px;min-width:92px;height:56px;padding:5px;border:1px solid #a89b7a;border-top:4px solid #a89b7a;border-radius:8px;background:#f6eedb;color:#31543e;box-shadow:0 2px 2px #573d1b25;text-align:center}
+.wisCard.available{border-color:#50794d;border-top-color:#50794d;background:#fffdf1}
+.wisHalf{display:flex;justify-content:center;align-items:center;min-width:0}
+.wisOr{font-size:11px;color:#8d816b}
+.wisSymbol{display:inline-flex;align-items:center;justify-content:center;position:relative;width:29px;height:29px;flex:none;border-radius:50%;color:#fff;box-shadow:0 2px 0 #0003}
+.wisSymbol.neutral{background:#858d89}.wisSymbol.water{background:#3282ae}.wisSymbol.score{background:#ac782d}.wisSymbol.move{background:#48795b}
+.wisSymbol svg,.wisSymbol .forestGlyph{width:21px;height:21px;flex:none}
+.wisSymbol b{position:absolute;bottom:-4px;right:-4px;background:#fffdf3;color:#284b38;border:1px solid #b9ad91;font-size:11px;line-height:14px;min-width:15px;text-align:center;border-radius:8px}
+.tableWis{margin:3px 0 10px}.tableWis h3{font-size:13px;margin:0}.tableWis .sectionhead{margin-bottom:2px}
+#hand,#tableWisHand{min-height:37px}
+#wisDialog{max-width:420px;max-height:85dvh;overflow:auto;padding:15px}
+#wisDialog .sectionhead button{font-size:12px;padding:6px 9px;min-height:36px;margin:0;flex:none}
+.wisEffect{border:1px solid #cfc3a8;background:#faf5e7;border-radius:10px;padding:12px;margin-top:10px}
+.wisEffectTitle{display:flex;gap:9px;align-items:center;margin:0 0 9px;font-size:14px}
+.wisEffect button{width:100%;margin:5px 0 0;white-space:normal;text-align:left}
+.wisDestinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.wisPay{border-top:1px solid #d6cbb4;padding:7px 0}.wisPay summary{font-size:13px;font-weight:650;cursor:pointer}
 </style></head>
 <body><header><div><small>AROMA FOREST</small><h1>芳香森林物語</h1></div><button id="newGame" class="light">新遊戲</button></header>
 <main><section class="panel status"><div id="status"></div><div id="scores" class="scores"></div><div id="supplies" class="subtle"></div></section>
@@ -17,9 +36,9 @@
 <section class="panel marketPanel" data-view="table"><div class="sectionhead"><h2>動物樂園</h2><span>回合結束補牌</span></div><div id="market" tabindex="0" aria-label="公開動物卡，可左右滑動" class="cards"></div></section>
 <section class="panel" data-view="hand"><div class="sectionhead"><h2>你的背包</h2><span id="bagLabel"></span></div><div id="bag" class="tokens"></div></section>
 <section class="panel completedPanel" data-view="hand"><div class="sectionhead"><h2>我的已完成動物</h2><span id="completedCount">0 張</span></div><div id="abilities"></div></section>
-<section data-view="table" id="actionPanel" class="panel active"><div class="sectionhead"><h2>回合操作</h2><span id="phase"></span></div><div id="tableBag" class="tokens"></div><div id="actions"></div></section>
+<section data-view="table" id="actionPanel" class="panel active"><div class="sectionhead"><h2>回合操作</h2><span id="phase"></span></div><div id="tableBag" class="tokens"></div><div class="tableWis"><div class="sectionhead"><h3>智慧卡</h3><span id="tableWisCount"></span></div><div id="tableWisHand" class="wisHand"></div></div><div id="actions"></div></section>
 <section class="panel" data-view="hand"><div class="sectionhead"><h2>個人動物任務</h2><span id="taskCount"></span></div><div id="tasks" class="cards"></div></section>
-<section class="panel" data-view="hand"><div class="sectionhead"><h2>智慧卡</h2><span id="wisCount"></span></div><div id="hand" class="cards"></div></section>
+<section class="panel" data-view="hand"><div class="sectionhead"><h2>智慧卡</h2><span id="wisCount"></span></div><div id="hand" class="wisHand"></div></section>
 <details data-view="record" class="panel"><summary>已完成動物及各玩家資源</summary><div id="playersDetail"></div></details>
 <details data-view="record" class="panel" open><summary>遊戲紀錄</summary><div id="log" class="log"></div></details>
 <details data-view="record" class="panel"><summary>遊戲規則與測試版說明</summary>
@@ -30,5 +49,6 @@
 <p><b>終局：</b>任一玩家即時分數超過25（26分起），完成該輪，再完整進行一輪。剩餘水每2水1分，水獺改為每水×水獺數；狐狸每用過一張智慧卡加分，小鳥每完成一張動物加分。平手共同獲勝。暫定資源回收至供應區、任務無上限、牌庫耗盡不重洗、無合法行動可結束回合。</p>
 <p><b>強力 AI 1.0：</b>使用資源及長期能力估值，從候選行動進行抽樣回合搜尋，不讀取實際牌庫順序。未來預設模擬使用四位強力型；原均衡型仍可選擇。<a href="expert-holdout.json">查看獨立對照測試</a>。</p><p><b>強力 AI 加速版：</b>使用香氣直方圖與單次決策快取，維持原本搜尋深度；新版依持有資源評估抽選動物及智慧卡。<a href="expert-optimized-validation.json">查看驗證</a>。</p><p><b>競爭前瞻型（實驗）：</b>平常沿用強力 AI 1.0；公開動物競爭或接近終局時，分階段模擬對手回合與下一次自身回合。尚未證明勝率優於原強力型，不作預設基準。<a href="expert-adaptive-live-test.json">查看現行規則實驗</a>。</p><p>本版為機制原型，使用圖示與文字，不包含正式美術。<a href="initial-resources-experiment.json">查看模擬原始數據</a>。</p></details>
 <footer>測試版 0.4 · 強力 AI 1.0（加速版） · 25分門檻 · 本機自動存檔</footer></main><nav id="tableNav" aria-label="遊戲區域"><button data-page="table">棋盤與行動</button><button data-page="hand">背包與卡牌</button><button data-page="record">紀錄與規則</button></nav>
+<dialog id="wisDialog" aria-labelledby="wisDialogTitle"><div class="sectionhead"><h2 id="wisDialogTitle">選擇智慧卡效果</h2><button type="button" id="closeWisDialog" class="secondary" aria-label="關閉智慧卡">關閉</button></div><div id="wisDialogBody"></div></dialog>
 <dialog id="setup"><h2>開始新遊戲</h2><p>你與三位電腦玩家。選擇對手策略：</p><label>對手配置<select id="opponents"><option value="expert" selected>三位強力型（固定基準）</option><option value="adaptive">三位競爭前瞻型（實驗）</option><option value="expertMix">一位強力型＋兩位均衡型</option><option value="mixed">混合：任務／花園／蓄水</option><option value="balanced">三位均衡型</option><option value="random">三位隨機型</option></select></label><label>電腦速度<select id="speed"><option value="280">一般</option><option value="70">快速</option><option value="650">慢速</option></select></label><button id="start">開始</button><button id="cancel" class="secondary">取消</button></dialog>
-<script src="data.js?v=disc2"></script><script src="state.js?v=04"></script><script src="rules.js?v=04"></script><script src="ai.js?v=ai14"></script><script src="expert-candidates.js?v=14"></script><script src="expert-search.js?v=10"></script><script src="expert.js?v=10"></script><script src="expert-adaptive.js?v=11"></script><script src="expert-optimized.js?v=13"></script><script src="ui.js?v=completed1"></script></body></html>
+<script src="data.js?v=disc2"></script><script src="state.js?v=04"></script><script src="rules.js?v=04"></script><script src="ai.js?v=ai14"></script><script src="expert-candidates.js?v=14"></script><script src="expert-search.js?v=10"></script><script src="expert.js?v=10"></script><script src="expert-adaptive.js?v=11"></script><script src="expert-optimized.js?v=13"></script><script src="ui.js?v=wisdom2"></script></body></html>
