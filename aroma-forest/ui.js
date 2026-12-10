@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const playerColors=["#337a4b","#b48038","#397fa6","#a65b83"];
 const fieldHints=["補香氣／得分","免費抽任務","抽香氣／取水","抽智慧卡","移動蒐集／交換","完成公開任務","得分／取水","組合計分"];
-let game=null, speed=280, timer=null, actions=[], error="", autoScroll=false;
+let game=null, speed=280, timer=null, actions=[], error="", autoScroll=false, moving=false;
 const saveKey="aroma-forest-v04-25";
 function esc(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch])}
 function who(p){return p.id===0?"你":(p.id+1)+"號 "+(strategyNames[p.strategy]||"電腦")}
@@ -104,11 +104,13 @@ function btn(a,label,secondary=false){let i=actions.indexOf(a);return '<button c
 function group(title,html){return html?'<div class="actiongroup"><h3>'+title+'</h3>'+html+'</div>':""}
 function paymentGroups(list){let m=new Map();for(let a of list){let key=a.k==="animal"?a.source+":"+a.id:"garden:"+a.typ+":"+a.n+":"+a.group;if(!m.has(key))m.set(key,[]);m.get(key).push(a)}let i=0;return [...m.values()].sort((a,b)=>(b[0].pts||cards[b[0].id]?.p||0)-(a[0].pts||cards[a[0].id]?.p||0)).map(as=>{let a=as[0],id="pay"+(i++)+"_"+a.k+"_"+(a.source||"");return '<div class="card actionchoice"><strong>'+esc(desc(a))+'</strong><div class="actionrow"><select aria-label="選擇支付方式" id="'+id+'">'+as.map(x=>'<option value="'+actions.indexOf(x)+'">'+esc(payText(x.plan))+'</option>').join("")+'</select><button data-select="'+id+'">確認</button></div></div>'}).join("")}
 function render(){if(!game)return;if($("wisDialog")?.open)$("wisDialog").close();let g=game,p=g.players[0],isHuman=g.turn===0&&!g.finished;actions=isHuman?legal(g):[];
-set("status",g.finished?"遊戲結束｜"+g.players.filter(x=>total(x)===Math.max(...g.players.map(total))).map(who).join("、")+" 獲勝":"第 "+g.round+" 輪｜"+who(player(g))+" 的回合"+(g.endAt!==null?" · 終局倒數 "+(g.endAt-g.turns)+" 回合":""));
+set("status",g.finished?"遊戲結束｜"+g.players.filter(x=>total(x)===Math.max(...g.players.map(total))).map(who).join("、")+" 獲勝":"第 "+g.round+" 輪｜"+who(player(g))+" 的回合"+"");
 set("scores",g.players.map(x=>'<div class="scorebox '+(x.id===g.turn&&!g.finished?"on ":"")+(x.id===0?"you":"")+'"><div class="name" style="color:'+playerColors[x.id]+'">'+esc(who(x))+'</div><strong>'+(g.finished?total(x):x.score)+'</strong><span>水 '+x.water+' · 香 '+x.bag.length+'</span></div>').join(""));
+const stage=endStage(g);
+if($("endBanner")){$("endBanner").hidden=stage===null||stage===0;set("endBanner",stage===3?"終局已觸發｜完成本輪後，再進行 2 輪":stage===2?"終局倒數 2 輪｜本輪與下一輪":stage===1?"終局倒數 1 輪｜最後一輪":"");}
 set("supplies",(g.unlimited?"公共水 無上限":"公共水 "+g.water+" / 20")+"　全場持水 "+g.players.reduce((s,p)=>s+p.water,0)+"（峰值 "+g.waterLedger.peak+"）　香氣池 "+g.pool.length+" / 60　動物牌庫 "+g.deck.length+"　智慧牌庫 "+g.wdeck.length);
 const order=[0,1,2,3,4,5,6,7];
-set("board",order.map(pos=>{let a=actions.find(a=>(a.k==="move"||a.k==="path")&&a.pos===pos),people=g.players.filter(x=>x.pos===pos),f=people.filter(x=>x.id!==0).length;return '<button style="grid-area:p'+pos+'" class="tile '+(a?"legal ":"")+(p.pos===pos?"here ":"")+(g.board[pos]===null?"empty":"")+'" '+(a?'data-act="'+actions.indexOf(a)+'"':'aria-disabled="true"')+'><span class="num">'+(pos+1)+(f?" · "+f+"水":"")+'</span><span class="title">'+places[pos]+'</span><small>'+fieldHints[pos]+'</small>'+(g.board[pos]===null?'<span class="emptytext">空</span>':token(g.board[pos]))+'<span class="dots">'+people.map(x=>'<span class="dot" style="background:'+playerColors[x.id]+'">'+(x.id===0?"你":x.id+1)+'</span>').join("")+'</span></button>'}).join(""));
+set("board",order.map(pos=>{let a=actions.find(a=>(a.k==="move"||a.k==="path")&&a.pos===pos),people=g.players.filter(x=>x.pos===pos),f=people.filter(x=>x.id!==0).length;return '<button style="grid-area:p'+pos+'" data-pos="'+pos+'" class="tile '+(a?"legal ":"")+(p.pos===pos?"here ":"")+(g.board[pos]===null?"empty":"")+'" '+(a?'data-act="'+actions.indexOf(a)+'"':'aria-disabled="true"')+'><span class="num">'+(pos+1)+(f?" · "+f+"水":"")+'</span><span class="title">'+places[pos]+'</span><small>'+fieldHints[pos]+'</small>'+(g.board[pos]===null?'<span class="emptytext">空</span>':token(g.board[pos]))+'<span class="dots">'+people.map(x=>'<span class="dot" data-player="'+x.id+'" style="background:'+playerColors[x.id]+'">'+(x.id===0?"你":x.id+1)+'</span>').join("")+'</span></button>'}).join(""));
 set("lastPlay",esc((g.log.at(-1)||"森林已就緒").replace(/([紫藍綠粉橘])([花葉木])/g,(_,c,k)=>c+S["花葉木".indexOf(k)])));
 set("moveHint",isHuman&&!g.moved&&!g.pending?"點選綠色場地移動；可免費跳過占用格。":isHuman&&actions.some(a=>a.k==="path")?"點選亮起的場地，移動並拿取該格香氣。":isHuman?"你的所在場地："+places[p.pos]+"；執行行動需付同格費。":"電腦正在思考，地圖會隨行動更新。");
 set("tableBag",'<strong>你的背包</strong>'+p.bag.map(token).join("")+'<span>〔水〕 '+p.water+'</span>');
@@ -139,12 +141,48 @@ let end=actions.find(a=>a.k==="end");if(end)html+='<div class="actiongroup">'+bt
 set("actions",(error?'<p role="alert" style="color:#a43b24">'+esc(error)+'</p>':"")+html);
 try{localStorage.setItem(saveKey,JSON.stringify({game,speed}))}catch(e){}
 }
-function perform(a){if(!a||!game||game.finished)return;try{const origin=player(game).pos;act(game,a);invariant(game);error="";render();const landing=$("board").querySelectorAll(".tile")[a.pos];if(landing && origin!==a.pos)landing.classList.add("arrived");schedule()}catch(e){error="操作錯誤："+e.message;render();clearTimeout(timer)}}
-function schedule(){clearTimeout(timer);if(!game||game.finished||game.turn===0)return;timer=setTimeout(()=>{let a=legal(game);if(!a.length){error="電腦沒有合法行動";render();return}perform(chooseAI(game,a))},speed)}
+function roundNotice(before,g){
+ const stage=endStage(g);
+ if(before===null&&stage!==null&&stage>0){const t=g.endTrigger;return {title:"終局觸發",body:(t?who(g.players[t.id])+" 達到 "+t.score+" 分。":"有玩家達到終局門檻。")+"完成本輪後，所有玩家再進行完整的 2 輪。",number:2}}
+ if(stage!==null&&stage>0&&stage<=2&&stage!==before)return {title:"終局倒數 "+stage+" 輪",body:stage===2?"從現在開始，每位玩家還有兩個完整回合。":"這是最後一輪，每位玩家再行動一次後進行終局計分。",number:stage};
+ return null;
+}
+function showRoundNotice(notice){
+ if(!notice||!$("endDialog"))return false;
+ if($("wisDialog")?.open)$("wisDialog").close();
+ set("endDialogTitle",esc(notice.title));set("endDialogBody",esc(notice.body));set("endDialogNumber",String(notice.number));
+ $("endDialog").showModal();return true;
+}
+function pawnPosition(id){const board=$("board"),dot=board.querySelector('.dot[data-player="'+id+'"]');if(!dot||!board.getClientRects().length)return null;const b=board.getBoundingClientRect(),d=dot.getBoundingClientRect();return {x:d.left-b.left-board.clientLeft+d.width/2,y:d.top-b.top-board.clientTop+d.height/2,dot}}
+function animatePawn(id,origin,dest,kind,start,done){
+ const board=$("board"),target=pawnPosition(id);
+ if(!start||!target||window.matchMedia("(prefers-reduced-motion: reduce)").matches||!Element.prototype.animate){done();return}
+ moving=true;
+ const marker=target.dot.cloneNode(true);marker.classList.add("movingPawn");marker.removeAttribute("data-player");marker.setAttribute("aria-hidden","true");marker.style.left=start.x+"px";marker.style.top=start.y+"px";
+ target.dot.style.visibility="hidden";board.append(marker);
+ const frame=(x,y)=>({transform:"translate("+ (x-start.x)+"px,"+(y-start.y)+"px) translate(-50%,-50%)"});
+ const frames=[frame(start.x,start.y)];
+ if(kind==="move"){const b=board.getBoundingClientRect();for(let pos=(origin+1)%8;pos!==dest;pos=(pos+1)%8){const tile=board.querySelector('.tile[data-pos="'+pos+'"]');if(tile){const r=tile.getBoundingClientRect();frames.push(frame(r.left-b.left-board.clientLeft+r.width/2,r.bottom-b.top-board.clientTop-13))}}}
+ frames.push(frame(target.x,target.y));
+ const duration=Math.max(220,Math.min(720, speed+190+(frames.length-2)*60));
+ const animation=marker.animate(frames,{duration,easing:"ease-in-out",fill:"forwards"});
+ let complete=false;const finish=()=>{if(complete)return;complete=true;marker.remove();target.dot.style.visibility="";moving=false;done()};
+ animation.onfinish=finish;animation.oncancel=finish;setTimeout(finish,duration+100);
+}
+function perform(a){if(!a||!game||game.finished||moving||$("endDialog")?.open||$("setup")?.open)return;try{
+ const p=player(game),id=p.id,origin=p.pos,stage=endStage(game),start=pawnPosition(id);
+ act(game,a);invariant(game);error="";const dest=game.players[id].pos,notice=roundNotice(stage,game);render();
+ const finish=()=>{if(!showRoundNotice(notice))schedule();if(id===0&&origin!==dest&&window.innerWidth<700&&!notice&&document.body.dataset.page==="table")$("actionPanel").scrollIntoView({block:"nearest",behavior:"smooth"})};
+ if(origin!==dest){const landing=$("board").querySelector('.tile[data-pos="'+dest+'"]');if(landing)landing.classList.add("arrived");animatePawn(id,origin,dest,a.k,start,finish)}else finish();
+ }catch(e){moving=false;error="操作錯誤："+e.message;render();clearTimeout(timer)}}
+function schedule(){clearTimeout(timer);if(!game||game.finished||game.turn===0||moving||$("endDialog")?.open||$("setup")?.open)return;timer=setTimeout(()=>{let a=legal(game);if(!a.length){error="電腦沒有合法行動";render();return}perform(chooseAI(game,a))},speed)}
 function startGame(){openTablePage("table",true);clearTimeout(timer);let mode=$("opponents").value;speed=Number($("speed").value);let ss=mode==="mixed"?["balanced","task","garden","water"]:mode==="expertMix"?["balanced","expert","balanced","balanced"]:["balanced",mode,mode,mode];game=create(Date.now()>>>0,ss,Math.floor(Math.random()*4));error="";$("setup").close();render();schedule()}
-document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.wis!==undefined){showWisdom(Number(b.dataset.wis));return}if(b.id==="closeWisDialog"){$("wisDialog").close();return}if(b.dataset.act!==undefined){if(game.turn!==0)return;if($("wisDialog")?.open){$("wisDialog").close();openTablePage("table")}perform(actions[Number(b.dataset.act)]);if(b.classList.contains("tile")&&window.innerWidth<700)$("actionPanel").scrollIntoView({block:"nearest",behavior:"smooth"})}else if(b.dataset.select){if(game.turn!==0)return;let el=$(b.dataset.select);if(el)perform(actions[Number(el.value)])}});
-$("newGame").addEventListener("click",()=>{$("setup").showModal()});$("cancel").addEventListener("click",()=>{$("setup").close();schedule()});$("start").addEventListener("click",startGame);
-try{let old=JSON.parse(localStorage.getItem(saveKey)||"null");if(old?.game){invariant(old.game);game=old.game;speed=old.speed||280}}catch(e){}
+document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(moving)return;if(b.dataset.wis!==undefined){showWisdom(Number(b.dataset.wis));return}if(b.id==="closeWisDialog"){$("wisDialog").close();return}if(b.dataset.act!==undefined){if(game.turn!==0)return;if($("wisDialog")?.open){$("wisDialog").close();openTablePage("table")}perform(actions[Number(b.dataset.act)]);}else if(b.dataset.select){if(game.turn!==0)return;let el=$(b.dataset.select);if(el)perform(actions[Number(el.value)])}});
+$("newGame").addEventListener("click",()=>{if(moving||$("endDialog")?.open)return;clearTimeout(timer);$("setup").showModal()});$("cancel").addEventListener("click",()=>{$("setup").close();schedule()});$("start").addEventListener("click",startGame);
+$("setup").addEventListener("close",schedule);
+$("endDialog")?.addEventListener("close",schedule);
+$("closeEndDialog")?.addEventListener("click",()=>$("endDialog").close());
+try{let old=JSON.parse(localStorage.getItem(saveKey)||"null");if(old?.game){invariant(old.game);game=old.game;if(game.endRounds!==2){if(!game.finished&&game.endAt!==null)game.endAt+=4;game.endRounds=2}speed=old.speed||280}}catch(e){}
 if(!game){game=create(Date.now()>>>0,["balanced","expert","expert","expert"],0)}
 render();schedule();
 
