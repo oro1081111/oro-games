@@ -14,6 +14,15 @@ function req(r){
 }
 function payText(plan){return plan.length?plan.map(t=>t.k==="real"?tokenName(t.id):t.k==="wis"?"智慧卡："+(C[t.c]+S[t.s]):"變色龍1水→"+C[t.c]).join("、"):"無額外支付"}
 function animalCard(id,ready=false){let d=cards[id];return '<div class="card '+(ready?"ready":"")+'"><span class="points">'+d.p+'分</span><strong>'+d.name+'</strong><div class="tokens">'+d.r.map(req).join("")+'</div><p>'+effects[d.t]+'</p>'+(ready?'<span class="pill">目前可完成</span>':"")+'</div>'}
+function completedAnimalCards(p){
+ const groups=new Map();
+ for(const id of p.done){const d=cards[id];groups.set(d.t,(groups.get(d.t)||0)+1)}
+ if(!groups.size)return '<span class="emptytext">尚無已完成動物</span>';
+ return '<div class="completedCards" tabindex="0" aria-label="已完成動物效果，可左右滑動">'+[...groups].map(([t,n])=>{
+  const timing=t==="squirrel"||t==="elephant"?"立即效果（已觸發）":["otter","fox","bird"].includes(t)?"終局計分":"持續能力";
+  return '<article class="card completedCard"><div class="completedMeta"><span>'+timing+'</span><span>'+points[t]*n+' 分</span></div><strong>'+esc(names[t])+(n>1?' ×'+n:'')+'</strong><p>'+esc(effects[t])+'</p></article>';
+ }).join("")+'</div>';
+}
 function wisdomEffect(k){return /^c\d$/.test(k)?reqName(k)+"＋任意符號":/^s\d$/.test(k)?reqName(k)+"＋任意顏色":reqName(k)}
 function wisdomCard(id){let d=wis[id];return '<div class="card"><strong>智慧卡</strong><p>'+esc(wisdomEffect(d.a))+' ／ '+esc(wisdomEffect(d.b))+'</p></div>'}
 // Silhouettes traced from the aroma discs in the playtest component sheet.
@@ -72,13 +81,14 @@ set("moveHint",isHuman&&!g.moved&&!g.pending?"點選綠色場地移動；可免�
 set("tableBag",'<strong>你的背包</strong>'+p.bag.map(token).join("")+'<span>〔水〕 '+p.water+'</span>');
 set("bagLabel",p.bag.length+" / "+cap(p)+" 格　〔水〕 "+p.water);
 set("bag",p.bag.length?p.bag.map(token).join(""):'<span class="emptytext">沒有香氣</span>');
-set("abilities",p.done.length?Object.keys(names).filter(t=>count(p,t)).map(t=>'<span class="pill">'+names[t]+' ×'+count(p,t)+'</span>').join(""):"");
+set("abilities",completedAnimalCards(p));
+if($("completedCount"))set("completedCount",p.done.length+" 張");
 set("market",g.market.length?g.market.map(id=>animalCard(id,actions.some(a=>a.k==="animal"&&a.source==="market"&&a.id===id))).join(""):'<span class="emptytext">沒有公開動物</span>');
 set("taskCount",p.tasks.length+"張");
 set("tasks",p.tasks.length?p.tasks.map(id=>animalCard(id,actions.some(a=>a.k==="animal"&&a.source==="task"&&a.id===id))).join(""):'<span class="emptytext">尚無個人任務</span>');
 set("wisCount",p.hand.length+"張 · "+(isHuman?(g.used?"本回合已用":"本回合未用"):"已用 "+p.used.length+"張"));
 set("hand",p.hand.length?p.hand.map(wisdomCard).join(""):'<span class="emptytext">尚無智慧卡</span>');
-set("playersDetail",g.players.map(x=>'<div class="card"><strong>'+esc(who(x))+'</strong><p>即時 '+x.score+'分｜水 '+x.water+'｜背包 '+x.bag.length+'/'+cap(x)+'｜智慧卡 '+x.hand.length+'｜任務 '+x.tasks.length+'</p><div class="tokens">'+x.bag.map(token).join("")+'</div><p>已完成：'+(x.done.map(id=>names[cards[id].t]).join("、")||"無")+'</p></div>').join(""));
+set("playersDetail",g.players.map(x=>'<div class="card"><strong>'+esc(who(x))+'</strong><p>即時 '+x.score+'分｜水 '+x.water+'｜背包 '+x.bag.length+'/'+cap(x)+'｜智慧卡 '+x.hand.length+'｜任務 '+x.tasks.length+'</p><div class="tokens">'+x.bag.map(token).join("")+'</div><h3 class="completedHeading">已完成動物（'+x.done.length+' 張）</h3>'+completedAnimalCards(x)+'</div>').join(""));
 set("log",g.log.slice(-30).reverse().map(s=>'<div>'+esc(s)+'</div>').join("")||"遊戲開始");
 let html="";
 if(g.finished){set("phase","終局結算");html='<table><thead><tr><th>玩家</th><th>即時</th><th>水</th><th>狐</th><th>鳥</th><th>總分</th></tr></thead><tbody>'+g.players.slice().sort((a,b)=>total(b)-total(a)).map(x=>{let z=finalParts(x);return '<tr><td>'+esc(who(x))+'</td><td>'+z.base+'</td><td>'+z.water+'</td><td>'+z.fox+'</td><td>'+z.bird+'</td><td><b>'+total(x)+'</b></td></tr>'}).join("")+'</tbody></table><p>可點右上方開始新遊戲。</p>'}
