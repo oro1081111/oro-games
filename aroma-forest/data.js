@@ -2,7 +2,8 @@
 const C=["紫","藍","綠","粉","橘"], S=["〔花〕","〔葉〕","〔木〕"], CN=["#9272c0","#3297ad","#80a447","#d66c90","#dba146"];
 const places=["山神祝福","快樂小屋","五彩溪流","智慧之樹","森林小徑","動物樂園","月光水潭","秘密花園"];
 const names={bear:"焦慮小熊",cham:"悲傷變色龍",rabbit:"過動兔子",squirrel:"憂鬱松鼠",elephant:"憤怒大象",skunk:"害羞臭鼬",hedge:"健忘刺蝟",owl:"煩惱貓頭鷹",deer:"膽小馴鹿",otter:"忌妒水獺",fox:"自卑狐狸",bird:"孤單小鳥"};
-const points={bear:4,cham:7,rabbit:4,squirrel:6,elephant:10,skunk:5,hedge:5,owl:5,deer:5,otter:4,fox:5,bird:5};
+const END_SCORE=30;
+const points={bear:4,cham:7,rabbit:5,squirrel:5,elephant:10,skunk:6,hedge:5,owl:5,deer:5,otter:3,fox:4,bird:5};
 const effects={bear:"背包容量＋1",cham:"每張每回合一次，1水替代指定色（無符號）",rabbit:"正常移動上限＋1",squirrel:"立即取得3水",elephant:"立即隨機取得3香氣",skunk:"快樂小屋多抽1張選1張",hedge:"五彩溪流付水多抽1個",owl:"智慧之樹多抽1張選1張",deer:"月光水潭付水得分時＋1",otter:"終局每水1分；兩張每水2分",fox:"終局每張已用智慧卡＋1分",bird:"終局每張已完成動物＋1分（含自己）"};
 const cards=[],wis=[];
 function make(t,r){cards.push({id:cards.length,t,r,p:points[t],name:names[t]})}
