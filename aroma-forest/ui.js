@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const playerColors=["#337a4b","#b48038","#397fa6","#a65b83"];
 const fieldHints=["補香氣／得分","免費抽任務","抽香氣／取水","抽智慧卡","移動蒐集／交換","完成公開任務","得分／取水","組合計分"];
 let game=null, speed=280, timer=null, actions=[], error="", autoScroll=false, moving=false;
-const saveKey="aroma-forest-v04-25";
+const saveKey="aroma-forest-v05-30";
 function esc(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch])}
 function who(p){return p.id===0?"你":(p.id+1)+"號 "+(strategyNames[p.strategy]||"電腦")}
 function token(t){return '<span class="token" style="background:'+CN[color(t)]+'" aria-label="'+C[color(t)]+["花","葉","木"][sym(t)]+'">'+S[sym(t)]+'</span>'}
