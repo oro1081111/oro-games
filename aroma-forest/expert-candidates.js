@@ -6,7 +6,7 @@ const expertProfiles={
  e3:{resource:1.12,goal:1.3,pos:1.15,water:.95,engine:1.15,reserve:1.3,task:.8},
  e4:{resource:.72,goal:.9,pos:.65,water:1.25,engine:.8,reserve:.8,task:.4}
 };
-function expertRemain(g,p){if(g.endAt!==null){let d=(p.id-g.turn+4)%4;return Math.max(0,Math.ceil((g.endAt-g.turns-d)/4)-(d===0&&g.acted?1:0))}let lead=Math.max(...g.players.map(q=>q.score));return Math.max(1,Math.min(12,(26-lead)/1.7))}
+function expertRemain(g,p){if(g.endAt!==null){let d=(p.id-g.turn+4)%4;return Math.max(0,Math.ceil((g.endAt-g.turns-d)/4)-(d===0&&g.acted?1:0))}let lead=Math.max(...g.players.map(q=>q.score));return Math.max(1,Math.min(12,(END_SCORE-lead)/1.7))}
 function expertWater(p,n,h){let v=0,ot=count(p,"otter");for(let i=1;i<=n;i++)v+=(ot||.48)+(h>1?(i===1?1.25:i===2?.65:i===3?.22:0):0);return v}
 function expertMatch(p,d,bag,hand,water){let need=0,match=0,options=[];for(let r of new Set(d.r)){let n=d.r.filter(k=>k===r).length;let has=bag.filter(t=>r[0]==="c"?color(t)===+r[1]:sym(t)===+r[1]).length;let cham=r[0]==="c"&&water>0&&p.done.some(id=>cards[id].t==="cham"&&cards[id].r[0]===r)?1:0;let missing=Math.max(0,n-has-cham);need+=missing;match+=Math.min(n,has);if(missing&&hand.some(id=>[wis[id].a,wis[id].b].some(k=>/^[cs]\d$/.test(k)&&(k===r||k[0]!==r[0]))))options.push(r)}return {need:Math.max(0,need-(options.length?1:0)),match}}
 function expertPotential(g,p,bag,hand,water,prof,h){if(h<=0)return 0;let cs=Array(5).fill(0),ss=Array(3).fill(0),bs=Array(15).fill(0);for(let t of bag){cs[color(t)]++;ss[sym(t)]++;bs[Math.floor(t/4)]++}let cv=[0,0,1,2.9,5.4,8.0],sv=[0,0,.5,1.8,3.9,6.3],bv=[0,0,1.6,4.3,7.1,10.2];let set=Math.max(...cs.map(n=>cv[Math.min(n,5)]),...ss.map(n=>sv[Math.min(n,5)]),...bs.map(n=>bv[Math.min(n,5)]));
