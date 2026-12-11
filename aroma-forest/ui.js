@@ -113,7 +113,6 @@ const order=[0,1,2,3,4,5,6,7];
 set("board",order.map(pos=>{let a=actions.find(a=>(a.k==="move"||a.k==="path")&&a.pos===pos),people=g.players.filter(x=>x.pos===pos),f=people.filter(x=>x.id!==0).length;return '<button style="grid-area:p'+pos+'" data-pos="'+pos+'" class="tile '+(a?"legal ":"")+(p.pos===pos?"here ":"")+(g.board[pos]===null?"empty":"")+'" '+(a?'data-act="'+actions.indexOf(a)+'"':'aria-disabled="true"')+'><span class="num">'+(pos+1)+(f?" · "+f+"水":"")+'</span><span class="title">'+places[pos]+'</span><small>'+fieldHints[pos]+'</small>'+(g.board[pos]===null?'<span class="emptytext">空</span>':token(g.board[pos]))+'<span class="dots">'+people.map(x=>'<span class="dot" data-player="'+x.id+'" style="background:'+playerColors[x.id]+'">'+(x.id===0?"你":x.id+1)+'</span>').join("")+'</span></button>'}).join(""));
 set("lastPlay",esc((g.log.at(-1)||"森林已就緒").replace(/([紫藍綠粉橘])([花葉木])/g,(_,c,k)=>c+S["花葉木".indexOf(k)])));
 set("moveHint",isHuman&&!g.moved&&!g.pending?"點選綠色場地移動；可免費跳過占用格。":isHuman&&actions.some(a=>a.k==="path")?"點選亮起的場地，移動並拿取該格香氣。":isHuman?"你的所在場地："+places[p.pos]+"；執行行動需付同格費。":"電腦正在思考，地圖會隨行動更新。");
-set("tableBag",'<strong>你的背包</strong>'+p.bag.map(token).join("")+'<span>〔水〕 '+p.water+'</span>');
 set("bagLabel",p.bag.length+" / "+cap(p)+" 格　〔水〕 "+p.water);
 set("bag",p.bag.length?p.bag.map(token).join(""):'<span class="emptytext">沒有香氣</span>');
 set("abilities",completedAnimalCards(p));
@@ -123,7 +122,6 @@ set("taskCount",p.tasks.length+"張");
 set("tasks",p.tasks.length?p.tasks.map(id=>animalCard(id,actions.some(a=>a.k==="animal"&&a.source==="task"&&a.id===id))).join(""):'<span class="emptytext">尚無個人任務</span>');
 set("wisCount",p.hand.length+"張 · "+(isHuman?(g.used?"本回合已用":"本回合未用"):"已用 "+p.used.length+"張"));
 set("hand",wisdomHand(p));
-if($("tableWisHand")){set("tableWisHand",wisdomHand(p));set("tableWisCount",p.hand.length+" 張"+(g.used&&isHuman?" · 本回合已用":""));}
 set("playersDetail",g.players.map(x=>'<div class="card"><strong>'+esc(who(x))+'</strong><p>即時 '+x.score+'分｜水 '+x.water+'｜背包 '+x.bag.length+'/'+cap(x)+'｜智慧卡 '+x.hand.length+'｜任務 '+x.tasks.length+'</p><div class="tokens">'+x.bag.map(token).join("")+'</div><h3 class="completedHeading">已完成動物（'+x.done.length+' 張）</h3>'+completedAnimalCards(x)+'</div>').join(""));
 set("log",g.log.slice(-30).reverse().map(s=>'<div>'+esc(s)+'</div>').join("")||"遊戲開始");
 let html="";
@@ -136,7 +134,7 @@ if(moves.length)html+=group("選擇移動目的地",'<div class="actiongrid">'+m
 if(g.moved&&!g.acted){html+=group("場地行動 · "+places[p.pos]+"（同格費 "+fee(g,p.pos)+"水）",'<div class="actiongrid">'+simple.map(a=>btn(a,desc(a))).join("")+'</div>'+paymentGroups(pay)+(swap.length?'<div class="actionrow"><select id="swap-choice" aria-label="選擇交換香氣">'+swap.map(a=>'<option value="'+actions.indexOf(a)+'">'+esc(desc(a))+'</option>').join("")+'</select><button data-select="swap-choice">更換</button></div>':""));if(!field.length)html+='<p class="hint">目前無合法場地行動，可以結束回合或先使用智慧卡。</p>'}
 html+=group("額外完成個人任務",paymentGroups(tasks));
 
-if(p.hand.length&&!g.used)html+='<p class="hint">點選上方智慧卡即可選擇效果；香氣也可在任務或花園的支付方式中使用。</p>';
+if(p.hand.length&&!g.used)html+='<p class="hint">點選下方「我的資源與卡牌」中的智慧卡即可選擇效果；香氣也可在任務或花園的支付方式中使用。</p>';
 let end=actions.find(a=>a.k==="end");if(end)html+='<div class="actiongroup">'+btn(end,g.acted?"結束回合":"放棄場地行動並結束")+'</div>'}
 set("actions",(error?'<p role="alert" style="color:#a43b24">'+esc(error)+'</p>':"")+html);
 try{localStorage.setItem(saveKey,JSON.stringify({game,speed}))}catch(e){}
