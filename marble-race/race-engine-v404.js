@@ -73,7 +73,7 @@ for(const m of modules){if(!['hairpin','helix'].includes(m.type))continue;for(le
 for(const m of modules){if(m.type==='ziggate'){let z=m.end-5.5,k=m.sign; baffles.push({ax:-k*(half(z)+.05),az:z,bx:-k*(half(z+1.7)-1.3),bz:z+1.7,r:.20,h:1.0,e:.72,type:'short'})}}
 for(const m of modules){if(m.type==='neck'||m.type==='offsetgate'){let z=m.start+m.len*(m.type==='neck'?.72:.50),x=laneCenter(z),w=half(z);gates.push({z,x,w,r:.18,h:1.1,period:6.5,phase:pick(0,6.5)})}}
 const nearby=Array.from({length:END+3},(_,i)=>({p:posts.filter(p=>Math.abs(i-p.z)<4),r:rotors.filter(r=>Math.abs(i-r.z)<r.arm+4),b:baffles.filter(b=>i>b.az-4&&i<b.bz+4),s:sliders.filter(p=>Math.abs(i-p.z)<4),g:gates.filter(g=>Math.abs(i-g.z)<4),sh:shapes.filter(p=>Math.abs(i-p.z)<4)}));
-const CATCHUP_MAX=.30,CATCHUP_GAP=20;
+const CATCHUP_MAX=.10,CATCHUP_GAP=20;
 function applyCatchup(s,dt){
  if(!s.catchupEnabled)return;
  let lead=0;for(const b of s.balls)lead=Math.max(lead,progress(b));
