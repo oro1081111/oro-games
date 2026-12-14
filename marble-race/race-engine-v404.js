@@ -74,17 +74,23 @@ for(const m of modules){if(m.type==='ziggate'){let z=m.end-5.5,k=m.sign; baffles
 for(const m of modules){if(m.type==='neck'||m.type==='offsetgate'){let z=m.start+m.len*(m.type==='neck'?.72:.50),x=laneCenter(z),w=half(z);gates.push({z,x,w,r:.18,h:1.1,period:6.5,phase:pick(0,6.5)})}}
 const nearby=Array.from({length:END+3},(_,i)=>({p:posts.filter(p=>Math.abs(i-p.z)<4),r:rotors.filter(r=>Math.abs(i-r.z)<r.arm+4),b:baffles.filter(b=>i>b.az-4&&i<b.bz+4),s:sliders.filter(p=>Math.abs(i-p.z)<4),g:gates.filter(g=>Math.abs(i-g.z)<4),sh:shapes.filter(p=>Math.abs(i-p.z)<4)}));
 const CATCHUP_MAX=.10,CATCHUP_GAP=20;
+const catchupBoundaries=modules.filter(m=>!['start','finish','runout'].includes(m.type)).map(m=>m.start);
 function applyCatchup(s,dt){
  if(!s.catchupEnabled)return;
- let lead=0;for(const b of s.balls)lead=Math.max(lead,progress(b));
+ const rank=ranked(s),lead=progress(rank[0]);
+ while(s.catchupNext<catchupBoundaries.length&&lead>=catchupBoundaries[s.catchupNext]){
+  s.catchupNext++;
+  s.catchupEligible=new Set(rank.slice(Math.ceil(s.n/2)).filter(b=>b.finish===null).map(b=>b.id));
+ }
  const phase=clamp((lead-modules[0].end)/(L-modules[0].end),0,1),fade=1-smooth((phase-.75)/.25),alpha=1-Math.exp(-dt/0.8);
- for(const b of s.balls){
-  const target=b.finish!==null||lead<modules[0].end?0:s.catchupMax*clamp((lead-progress(b))/CATCHUP_GAP,0,1)*fade;
-  b.catchupTarget=target;b.catchup=fade<=0||b.finish!==null?0:b.catchup+(target-b.catchup)*alpha;
+ for(let i=0;i<rank.length;i++){
+  const b=rank[i],eligible=i>=Math.ceil(s.n/2)&&s.catchupEligible.has(b.id)&&b.finish===null;
+  const target=eligible?s.catchupMax*clamp((lead-progress(b))/CATCHUP_GAP,0,1)*fade:0;
+  b.catchupTarget=target;b.catchup=!eligible||fade<=0?0:b.catchup+(target-b.catchup)*alpha;
   b.catchupPeak=Math.max(b.catchupPeak,b.catchup);
  }
 }
-function create(n,seed,catchupEnabled=true,catchupMax=CATCHUP_MAX){let rr=random(seed),ids=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=Math.floor(rr()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}return{n,seed,time:0,order:[],complete:false,contacts:0,first:null,catchupEnabled,catchupMax:clamp(catchupMax,0,.5),balls:ids.map((id,i)=>{let x=(i-(n-1)/2)*1.15;return{id,mass:1,catchup:0,catchupTarget:0,catchupPeak:0,startHits:0,jumpRise:0,jumpAir:0,x,y:floor(3,x)+R,z:3,vx:(rr()-.5)*.18,vy:0,vz:0,q:[0,0,0,1],finish:null,dnf:false,prevZ:3,collisions:0,obstacleHits:0,bowl:null,drained:new Set(),fork:null,forks:[],airtime:0,bowlTime:0,bowlTurns:0,lastAngle:0,uphillRise:0,uphillWallHits:0,uphillTime:0,uphillBack:0,mazeReverse:0,mazeBack:0}})}}
+function create(n,seed,catchupEnabled=true,catchupMax=CATCHUP_MAX){let rr=random(seed),ids=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=Math.floor(rr()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}return{n,seed,time:0,order:[],complete:false,contacts:0,first:null,catchupEnabled,catchupMax:clamp(catchupMax,0,.5),catchupNext:0,catchupEligible:new Set(),balls:ids.map((id,i)=>{let x=(i-(n-1)/2)*1.15;return{id,mass:1,catchup:0,catchupTarget:0,catchupPeak:0,startHits:0,jumpRise:0,jumpAir:0,x,y:floor(3,x)+R,z:3,vx:(rr()-.5)*.18,vy:0,vz:0,q:[0,0,0,1],finish:null,dnf:false,prevZ:3,collisions:0,obstacleHits:0,bowl:null,drained:new Set(),fork:null,forks:[],airtime:0,bowlTime:0,bowlTurns:0,lastAngle:0,uphillRise:0,uphillWallHits:0,uphillTime:0,uphillBack:0,mazeReverse:0,mazeBack:0}})}}
 function impulse(b,nx,ny,nz,rvx=0,rvz=0,e=.42){let v=(b.vx-rvx)*nx+b.vy*ny+(b.vz-rvz)*nz;if(v<0){let j=-(1+e)*v;b.vx+=j*nx;b.vy+=j*ny;b.vz+=j*nz;return -v}return 0}
 function capsule(b,ax,az,bx,bz,rad,h,omega=0,cx=0,cz=0,extraV=0,restitution=.54){if(b.y-R>floor(b.z,b.x)+h)return;let met=metric(b.x,b.z),dx=bx-ax,dz=(bz-az)*met,t=clamp(((b.x-ax)*dx+(b.z-az)*met*dz)/(dx*dx+dz*dz||1),0,1),px=ax+t*dx,pz=az+t*(bz-az),x=b.x-px,z=(b.z-pz)*met,d=Math.hypot(x,z),want=R+rad;if(d>=want)return;let nx=d>1e-8?x/d:1,nz=d>1e-8?z/d:0;b.x+=nx*(want-d+.0001);b.z+=nz*(want-d+.0001)/metric(b.x,b.z);if(impulse(b,nx,0,nz,extraV-omega*(pz-cz),omega*(px-cx),restitution)>.2){b.collisions++;b.obstacleHits++;if(mod(b.z).type==='start')b.startHits++;return true}return false}
 function wall(b,side,bound,derivative,outer){let v=side*b.x-bound+R;if(!outer)v=bound+R-side*b.x;if(v<=0)return;let nx=outer?-side:side,nz=outer?derivative:-derivative,d=Math.hypot(nx,nz);b.x+=nx*v/(d*d);b.z+=nz*v/(d*d)/metric(b.x,b.z);let hit=impulse(b,nx/d,0,nz/d,0,0,.35);if(outer&&mod(b.z).type==='upturn'&&side===-mod(b.z).sign&&hit>.2)b.uphillWallHits++}
