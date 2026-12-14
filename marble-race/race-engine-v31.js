@@ -10,13 +10,13 @@ let modules=[],L=0;for(const type of ['start',...types,'finish']){let a=specs[ty
 const END=L+10;modules.push({id:modules.length,type:'runout',start:L,end:END,len:10,name:'完賽緩衝區',color:'#a9c5c9',width:4.7,grade:.08,sign:1,drops:[]});
 const at=Array.from({length:END*4+1},(_,i)=>modules.find(m=>i/4<m.end)||modules[modules.length-1]);
 const mod=z=>at[clamp(Math.floor(z*4),0,at.length-1)];
-function pwidth(m,t){if(m.type==='start')return 6.8;if(m.type==='finish'||m.type==='runout')return 4.7;if(m.type==='funnel'){let z=m.start+t*m.len;return z<m.entry?mix(3.0,1.15,smooth((z-m.start)/(m.entry-m.start))):2.5};if(m.type==='split')return 5.5+3.5*Math.sin(Math.PI*t)**2;if(m.type==='pegs'||m.type==='rotor')return 3.9+1.5*Math.cos(2*Math.PI*t);return m.type==='slalom'?2.1+2.9*Math.cos(t*2*Math.PI)**2:m.type==='waves'?2.2+2.7*Math.cos(t*3*Math.PI)**2:m.width+.55*Math.sin(t*2*Math.PI)**2}
+function pwidth(m,t){if(m.type==='start')return 6.8;if(m.type==='finish'||m.type==='runout')return 4.7;if(m.type==='funnel'){let z=m.start+t*m.len;return z<m.entry?mix(3.0,1.15,smooth((z-m.start)/(m.entry-m.start))):2.5};if(m.type==='split')return 5.5+3.5*Math.sin(Math.PI*t)**2;if(m.type==='pegs'||m.type==='rotor')return 4.4+1.2*Math.cos(2*Math.PI*t);return m.type==='slalom'?2.9+2.1*Math.cos(t*2*Math.PI)**2:m.type==='waves'?2.6+2.3*Math.cos(t*3*Math.PI)**2:m.width+.55*Math.sin(t*2*Math.PI)**2}
 function grade(m,t){switch(m.type){case'start':return -.25;case'stairs':return -.16;case'jump':return t>.38&&t<.46?.08:-.43;case'funnel':return -.22;case'waves':return -.36-.28*Math.sin(t*6*Math.PI);case'finish':return -.48;case'runout':return -.08;case'helix':return -.36;default:return -m.grade-.075*Math.sin(2*Math.PI*t)}}
 function kappa(m,t){let a=0;if(m.type==='hairpin')a=Math.PI;if(m.type==='helix')a=2*Math.PI;if(m.type==='slalom')return m.sign*.052*Math.sin(2*Math.PI*t);if(m.type==='helix'){let ramp=.15;return m.sign*a/(m.len*(1-ramp))*Math.min(1,t/ramp,(1-t)/ramp)}return m.sign*a/m.len*(1-Math.cos(2*Math.PI*t))}
 const samples=[],drops=[];let cx=0,cy=0,cz=0,ang=0;for(const m of modules)for(const d of m.drops)drops.push(d);
 for(let i=0;i<=END*4;i++){let z=i/4,m=mod(z),t=clamp((z-m.start)/m.len,0,1);if(i){let mid=z-.125,mm=mod(mid),u=(mid-mm.start)/mm.len,kk=kappa(mm,u),a=ang+.125*kk;cx+=.25*Math.sin(a);cz+=.25*Math.cos(a);cy+=.25*grade(mm,u);ang+=.25*kk}
 let prev=modules[Math.max(0,m.id-1)],next=modules[Math.min(modules.length-1,m.id+1)],w=pwidth(m,t);if(t<.16)w=mix((pwidth(prev,1)+pwidth(m,0))/2,w,smooth(t/.16));if(t>.84)w=mix(w,(pwidth(m,1)+pwidth(next,0))/2,smooth((t-.84)/.16));if(m.type==='start')w=6.8;
-let k=kappa(m,t),bank=clamp(-k*4,-.32,.32),trough=m.type==='waves'?1.15:m.type==='funnel'?.10:m.type==='split'?.12:0;
+let k=kappa(m,t),bank=clamp(-k*4,-.32,.32),trough=m.type==='waves'?1.15:0;
 trough*=.35+.65*Math.sin(Math.PI*t)**2;
 let gap=m.type==='split'?3.3*Math.sin(Math.PI*clamp((t-.13)/.74,0,1))**2:0;
 samples.push([cx,cy,cz,ang,k,bank,grade(m,t),w,trough,gap])}
@@ -38,7 +38,7 @@ for(const m of modules){if(m.type==='pegs'||m.type==='start'){let rows=m.type===
 if(m.type==='rotor')for(let j=0;j<2;j++){let z=m.start+m.len*(.3+j*.42);rotors.push({x:0,z,arm:half(z)-1.6,r:.2,omega:m.sign*(j? -1.65:1.35),phase:pick(0,6.28)})}
 if(m.type==='split')for(let j=0;j<3;j++){let z=m.start+m.len*(.30+.18*j),side=m.sign;addPost(side*(gap(z)+(half(z)-gap(z))*.5),z,.37,1.4,'gate')}
 if(m.type==='slalom')for(let j=0;j<6;j++){let z=m.start+6+j*(m.len-12)/5;addPost((j%2?1:-1)*half(z)*.46,z,.65,1.5,'gate')}}
-for(const m of modules){if(!['pegs','hairpin','rotor','start','slalom','waves','helix'].includes(m.type))continue;for(let z=m.start+7,j=0;z<m.end-5;z+=11,j++){let k=(j%2?1:-1)*m.sign,az=z,bz=z+2.5,ax=k*(half(az)+.1),bx=k*(half(bz)-Math.min(1.4,half(bz)*.38));baffles.push({ax,az,bx,bz,r:.19,h:1.05});}}
+for(const m of modules){if(!['hairpin','waves','helix'].includes(m.type))continue;for(let z=m.start+7,j=0;z<m.end-5;z+=11,j++){let k=(j%2?1:-1)*m.sign,az=z,bz=z+2.5,ax=k*(half(az)+.1),bx=k*(half(bz)-1.25);baffles.push({ax,az,bx,bz,r:.19,h:1.05});}}
 const nearby=Array.from({length:END+3},(_,i)=>({p:posts.filter(p=>Math.abs(i-p.z)<4),r:rotors.filter(r=>Math.abs(i-r.z)<r.arm+4),b:baffles.filter(b=>i>b.az-3&&i<b.bz+3)}));
 function create(n,seed){let rr=random(seed),ids=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=Math.floor(rr()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}return{n,seed,time:0,order:[],complete:false,contacts:0,first:null,balls:ids.map((id,i)=>{let x=(i-(n-1)/2)*1.15;return{id,x,y:floor(3,x)+R,z:3,vx:(rr()-.5)*.18,vy:0,vz:0,q:[0,0,0,1],finish:null,dnf:false,prevZ:3,collisions:0,obstacleHits:0,bowl:null,drained:new Set(),fork:null,forks:[],airtime:0,bowlTime:0,bowlTurns:0,lastAngle:0}})}}
 function impulse(b,nx,ny,nz,rvx=0,rvz=0,e=.42){let v=(b.vx-rvx)*nx+b.vy*ny+(b.vz-rvz)*nz;if(v<0){let j=-(1+e)*v;b.vx+=j*nx;b.vy+=j*ny;b.vz+=j*nz;return -v}return 0}
