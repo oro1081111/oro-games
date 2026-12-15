@@ -77,7 +77,7 @@ function mechHeight(m,z,x,t=mechanicTime){
  if(!m.mechanical)return 0;
  for(let p of m.cells||[]){let u=(z-p.z)/(p.len*.5);if(Math.abs(u)>=1)continue;
  let env=(1-u*u)**2;
- if(m.type==='seesaw'){let taper=1-smooth((Math.abs(u)-.58)/.42);return taper*u*p.len*.5*p.tilt;}
+ if(m.type==='seesaw'){return env*u*p.len*.5*p.tilt;}
  if(m.type==='liftfloor')return env*(.78+.73*Math.sin(t*2.6+p.i*1.8+x*.52));
  if(m.type==='spring')return env*(.25-(m.compress?.[p.i]||0));
  }
