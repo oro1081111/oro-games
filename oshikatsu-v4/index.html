@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fffaf0"><title>今天也為我推！｜四人樣品版 V4.22</title><link rel="stylesheet" href="./cards-422.css"></head><body><main class="shell">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fffaf0"><title>今天也為我推！｜四人樣品版 V4.22</title><link rel="stylesheet" href="./cards-422.css?v=2e8ae4f887"></head><body><main class="shell">
 <section class="setup" id="setup"><div class="setup-card"><div class="cover">
 <div class="eyebrow">四人樣品版　·　V4.22</div>
 <h1>今天也為我推！</h1>
@@ -30,11 +30,24 @@
  <section class="score-strip"><div class="stage-label"><h2>偶像人氣</h2><button type="button" data-cmd="see:track" class="track-link">查看遊戲板</button></div><div id="idols" class="idols"></div><div id="news" hidden></div></section>
 
  <aside id="trackPanel"></aside>
- <div class="work-zone"><div class="job-row"><div id="job"></div><div id="rest"></div></div>
- <div id="events"></div><div id="sns"></div></div>
- <div class="shop-zone"><div class="checkout"><h2>購買周邊</h2><div id="queue"></div><p id="shopHint"></p></div>
- <section class="table-card shop-card" id="shop"><div id="supply"></div><div class="market" id="market"></div><div class="deck" id="deck"></div></section>
-</div>
+ <div class="action-zones">
+  <section class="work-zone" aria-labelledby="workTitle">
+   <div class="zone-title"><h2 id="workTitle">打工</h2></div>
+   <div class="job-row"><div id="job"></div><div id="rest"></div></div>
+  </section>
+
+  <section class="shop-zone" aria-labelledby="shopTitle">
+   <div class="zone-title"><h2 id="shopTitle">購買周邊</h2><p id="shopHint"></p></div>
+   <div id="queue" role="group" aria-label="周邊排隊順位，由左至右" aria-describedby="shopHint"></div>
+   <div class="table-card shop-card" id="shop"><div id="supply"></div><div class="market" id="market"></div><div class="deck" id="deck"></div></div>
+  </section>
+
+  <section class="support-zone" aria-labelledby="supportTitle">
+   <div class="zone-title"><h2 id="supportTitle">應援活動</h2></div>
+   <div class="support-row"><div id="events"></div><div id="sns"></div></div>
+  </section>
+
+ </div>
 </section>
 
 <section class="page" id="collectionPage" hidden><div id="collection"></div></section>
