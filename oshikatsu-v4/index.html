@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fffaf0"><title>今天也為我推！｜四人樣品版 V4.22</title><link rel="stylesheet" href="./cards-422.css?v=2e8ae4f887"></head><body><main class="shell">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fffaf0"><title>今天也為我推！｜四人樣品版 V4.23</title><link rel="stylesheet" href="./cards-423.css"></head><body><main class="shell">
 <section class="setup" id="setup"><div class="setup-card"><div class="cover">
-<div class="eyebrow">四人樣品版　·　V4.22</div>
+<div class="eyebrow">四人樣品版　·　V4.23</div>
 <h1>今天也為我推！</h1>
 <p>每人 3 名工人　·　最多 7 週　·　84 張牌</p>
 <div class="fan" id="fan"></div>
@@ -9,13 +9,13 @@
 <label class="pickhumans">玩家組合<select id="h"><option value="1">1 位真人 ＋ 3 位電腦</option><option value="2">2 位真人 ＋ 2 位電腦</option><option value="3">3 位真人 ＋ 1 位電腦</option><option value="4">4 位真人輪流操作</option><option value="0">4 位電腦觀戰</option></select></label>
 <div class="checks"><label><input type="checkbox" id="fast" checked>加速播放</label><label><input type="checkbox" id="manual">逐項手動確認</label></div>
 <button type="button" class="primary" data-cmd="start">開始遊戲</button>
-<div class="quicknav"><button type="button" data-cmd="rules" class="secondary">遊戲規則</button><button type="button" id="openAtlas" class="secondary">樣品卡圖鑑</button></div>
-<div id="setupRules" hidden></div><div id="atlas" hidden></div>
+<div class="quicknav"><button type="button" data-cmd="rules" class="secondary">玩法教學</button><button type="button" id="openAtlas" class="secondary">樣品卡圖鑑</button></div>
+<div id="setupRules"></div><div id="atlas" hidden></div>
 <details id="kit">
 <summary>四人局配件試算</summary>
 <div class="kitbuttons"><button type="button" data-kit="6,13">一般局最低</button><button type="button" data-kit="10,16">含貼紙策略</button><button type="button" data-kit="44,16">含極端存錢</button></div>
 <table><thead><tr><th>配件</th><th>面額 1</th><th>面額 5</th><th>總面額</th></tr></thead>
-<tbody><tr><th>錢幣</th><td><input id="m1" type="number" aria-label="1 元數量" min="0" max="999" value="16"></td><td><input id="m5" aria-label="5 元數量" type="number" min="0" max="999" value="10"></td><td id="moneyTotal"></td></tr>
+<tbody><tr><th>錢幣</th><td><input id="m1" type="number" aria-label="1 元數量" min="0" max="999" value="22"></td><td><input id="m5" aria-label="5 元數量" type="number" min="0" max="999" value="10"></td><td id="moneyTotal"></td></tr>
 <tr><th>分數貼紙</th><td><input id="s1" type="number" aria-label="1 分數量" min="0" max="999" value="16"></td><td><input id="s5" aria-label="5 分數量" type="number" min="0" max="999" value="16"></td><td id="stickerTotal"></td></tr></tbody></table>
 <p class="kitresult" aria-live="polite" id="fail"></p>
 <p>按四人同時持有的數量計算，允許銀行隨時換零。錢和貼紙各自獨立，終局加分用記分表結算。低面額最多每人需 4 個，四人同時需要 16 個。</p>
@@ -58,20 +58,30 @@
 <div class="active-line"><div class="activeToken" id="activeToken"></div><div class="active-data"><b id="activeTitle"></b><div id="activeInfo"></div></div><div class="workers" id="workers"></div></div><div class="footerActions" id="footerActions"></div><nav class="nav" aria-label="遊戲畫面"><button id="boardTab" data-cmd="tab:board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 10h18m-11 0v11"/></svg>桌面</button><button id="collectionTab" data-cmd="tab:collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m12 7 1.5 3 3.5.5-2.5 2.5.5 3.5-3-1.5-3 1.5.5-3.5L7 10.5l3.5-.5z"/></svg>收藏</button><button id="historyTab" data-cmd="tab:history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h8"/></svg>紀錄</button></nav></footer></section>
 <div id="overlay" class="overlay" hidden>
 <section class="modal" id="modalBody" role="dialog" aria-modal="true"></section>
-</div><div id="rulesText" hidden><h3>如何操作</h3><p>點卡面上有綠色加號的白格放置工人。點卡名或插圖可放大，也可從放大畫面選格。先按「排隊」，輪到你購物時，再按周邊下方的「購買」。按「查看遊戲板」或左側圖板可放大查看人氣、幸福與排隊順位。</p><h3>四人開局</h3>
-<p>每人 3 名工人與 1 張不同的本命偶像卡。依首週順位領取 2、3、4、5 元。輪到你時可按「看本命」私下查看。選擇 0 位真人可觀戰電腦對局。</p>
-<h3>每週流程</h3>
-<p>公開 1 張打工卡，依右下角每個符號為對應偶像加 1 人氣。週初依人氣鎖定本週加價，0～3 不加價、4～7 加 1、8～11 加 2、12 以上加 3。公開 2 張應援活動，活動牌用盡再洗。</p>
-<p>從 54 張商品與 2 張事件組成的牌庫翻 6 張。「大補貨」占本次 1 張，另外翻 2 張。「缺貨中」占 1 張且不可買，照常翻完其他張。兩張事件同週出現會剛好抵銷。沒人買的商品於週末移除。</p>
-<p>按順位各放 1 名工人，輪流三輪。先領打工和休息收入，再依排隊順序購物，接著逐張結算活動，最後處理社群媒體與娃娃。每人每週限排隊一次，可連買多張。整次未購物或放棄一個活動格，領 1 元。休息存錢領 2 元，社群媒體給任選人氣 1 和幸福 1。</p>
-<h3>幸福與週序</h3>
-<p>每週幸福上限 10，首次到達或越過 4 得 1 張貼紙，6 再得 2 張。每張娃娃每週結算時加 1 幸福，也會觸發獎勵。下週依幸福由高到低行動，平手時本週較晚者優先。幸福歸零，貼紙保留。</p>
-<h3>終局與計分</h3>
-<p>人氣首次達 12 後再玩完整一週，最晚第 7 週結束。人氣依序每件對應周邊得 8、6、4、2 分。末週幸福排名另得 8、6、4、2 分。並列平均分配所占名次。每張貼紙 1 分，剩餘金錢不計分。</p>
-<p>每張本命對應周邊另得 1 分。立可拍終局自動選擇得分最高的偶像，若本命並列最高則計入本命。第 1、2、3、4 張以上生寫真合計加 2、5、9、14 分。每本集卡冊每張收藏小卡加 2 分，每個痛包每張其他周邊加 1 分。</p>
-<h3>周邊與活動</h3>
-<p>購買壓克力立牌選 1 貼紙或 1 幸福，購買手燈加 1 對應人氣。每個徽章使同偶像商品折 1 元，最低價 1 元。中立周邊不漲價。一番賞抽 1 張商品，不觸發購買效果。若遇周邊事件先跳過，留到下次補貨。</p>
-<div id="eventGuide"></div>
-<p>以實體樣品卡面為準，卡面未載明的結算、放棄、平手與週序採上述試玩設定。</p>
-</div></main><script src="./game-422.js"></script><script src="./table-422.js"></script></body></html>
+</div><div id="rulesText" hidden><div class="play-guide">
+<div class="guide-heading"><h2>一分鐘學會推活</h2><p>每人有 3 枚工人和 1 張秘密本命卡。把工人派去打工、買周邊、參加應援，最後總分最高就獲勝！</p></div>
+<div class="guide-week"><b>每週先放人，再結算</b><p>翻開 1 張打工、6 張周邊、2 張活動。打工卡右下角的偶像先加人氣，再鎖定本週價格。輪流放工人，每次 1 枚，共 3 輪。全部放完後依下列順序結算。</p></div>
+<section class="guide-action guide-work"><h3><span>1</span> 打工 <small>賺錢</small></h3>
+<div class="guide-wide"><img src="./cards-423/j3.png" alt="外送，6 元或 4 元" loading="lazy"><img src="./cards-423/rest.png" alt="休息存錢，每枚工人 2 元" loading="lazy"></div>
+<p><b>選空格放工人，結算時領錢。</b> 外送的兩格分別賺 6、4 元；休息存錢不限工人，每枚領 2 元。薪水本週就能花。</p></section>
+<section class="guide-action guide-buy"><h3><span>2</span> 購買周邊 <small>累積收藏</small></h3><div class="guide-queue" aria-label="排隊順序"><b>第 1 位</b><i>→</i><b>第 2 位</b><i>→</i><b>第 3 位</b><i>→</i><b>第 4 位</b></div><div class="guide-merch"><img src="./cards-423/2-0.png" alt="星野手燈" loading="lazy"><img src="./cards-423/0-3.png" alt="海音立牌" loading="lazy"><img src="./cards-423/4-2.png" alt="花咲娃娃" loading="lazy"><img src="./cards-423/6--1.png" alt="集卡冊" loading="lazy"></div>
+<p><b>每週最多排隊一次。</b> 輪到你時可連買多件，買完換下一位。整次都沒有買，就領 1 元。</p>
+<table class="guide-price"><thead><tr><th>週初人氣</th><th>0–3</th><th>4–7</th><th>8–11</th><th>12+</th></tr></thead><tbody><tr><th>加價</th><td>0</td><td>+1</td><td>+2</td><td>+3</td></tr></tbody></table>
+<p>基本價＋本週加價－同偶像徽章數，最低 1 元。特殊周邊固定原價。</p></section>
+<section class="guide-action guide-support"><h3><span>3</span> 應援活動 <small>人氣・幸福・貼紙</small></h3><div class="guide-merch three"><img src="./cards-423/e0.png" alt="演唱會" loading="lazy"><img src="./cards-423/e3.png" alt="生日祭" loading="lazy"><img src="./cards-423/sns.png" alt="社群媒體" loading="lazy"></div>
+<p><b>選卡上的一個空格，付費取得該格獎勵。</b> 依左卡、右卡、社群媒體結算。拿到的周邊可以立刻用在本週活動，例如演唱會有對應手燈就多拿 2 點貼紙。</p>
+<p>放棄或付不起，改領 1 元。社群媒體免費且不限工人，每枚任選人氣＋1、幸福＋1。</p></section>
+<section class="guide-end"><h3>週末與遊戲結束</h3><div class="guide-end-row"><img src="./cards-423/4-0.png" alt="每週末加幸福的星野娃娃" loading="lazy"><div><p>每張娃娃加 1 幸福。每週第一次到 4 幸福拿 1 點貼紙，到 6 再拿 2 點。</p><p>幸福最高者下週先行動，同分時本週較晚者優先。下週幸福歸零。</p></div></div><p><b>任一偶像人氣達 12，再玩一週，最晚第 7 週結束。</b></p>
+<div class="guide-ranking"><b>第 1 名<br><strong>8 分</strong></b><b>第 2 名<br><strong>6 分</strong></b><b>第 3 名<br><strong>4 分</strong></b><b>第 4 名<br><strong>2 分</strong></b></div>
+<p>每件專屬周邊按偶像的人氣名次得分，末週幸福也按名次得分。再加特殊周邊、收藏組合、本命每件＋1 分及每點貼紙 1 分。並列取平均，錢不計分。</p></section>
+<details class="guide-extra"><summary>操作方式與完整補充規則</summary>
+<p>點卡面綠色＋放工人，點卡名或插圖可放大。先按「排隊」，結算輪到你時按商品「購買」。按「看本命」查看秘密本命。首週按順位領 2、3、4、5 元。</p>
+<p>白格每格限 1 枚，可占同張卡不同格。放下不能移動，放置時不必已經有錢。活動卡按每排由左到右、由上到下結算。灰圓點可任選偶像，彩色圖示指定偶像。幸福上限 10，跨過門檻也領貼紙。週末棄掉未售周邊，活動牌用完洗回再抽。</p>
+<div class="guide-stock"><img src="./cards-423/boost.png" alt="大補貨" loading="lazy"><img src="./cards-423/short.png" alt="缺貨中" loading="lazy"><p><b>大補貨</b> 占一張，再翻兩張（單獨出現時 7 件商品）。<br><b>缺貨中</b> 占一張，不補牌（單獨出現時 5 件商品）。兩張同時出現則共 6 件。事件處理後棄掉。</p></div>
+<p>購買立牌選 1 貼紙或 1 幸福，買手燈加對應人氣 1。新買的徽章從下一件開始減價。一番賞從牌庫抽 1 件，跳過事件且不觸發購買效果。</p>
+<p>生寫真 1／2／3／4 張以上整組加 2／5／9／14 分。每本集卡冊每張收藏小卡加 2 分，每個痛包每張其他周邊加 1 分。立可拍終局視為得分最高的偶像周邊，若本命並列最高則也加本命分。</p>
+</details>
+<details class="guide-extra"><summary>12 張應援活動圖文速查</summary><div id="eventGuide" class="guide-cards"></div></details>
+</div>
+</div></main><script src="./game-423.js"></script><script src="./table-423.js"></script></body></html>
 
